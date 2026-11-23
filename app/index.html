@@ -211,6 +211,9 @@ button.primary:disabled{opacity:.45;cursor:not-allowed}
 .gate-steps span{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--muted)}
 .gate-steps span.done{background:var(--sage-soft);color:var(--sage)}
 .gate-steps span.cur{background:var(--ink);color:var(--panel)}
+.gate-hd{display:flex;flex-direction:column;gap:6px}
+.gate-hd-t{display:inline-block;align-self:flex-start;background:var(--lima);color:#272727;border-radius:6px;padding:4px 12px;font-size:15.5px;font-weight:700;letter-spacing:-.005em}
+.gate-hd-o{font-size:14.5px;line-height:1.45;color:var(--ink)}
 .gate-note{font-size:12.5px;color:var(--muted)}
 .crit-list{display:flex;flex-direction:column}
 .crit{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
@@ -344,6 +347,7 @@ dialog form{display:flex;flex-direction:column;max-height:calc(100vh - 50px)}
 .pc-main{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 320px}
 .pc-t{font-weight:700;font-size:14.5px;overflow-wrap:anywhere}
 .pc-t .num-n{font-family:var(--f-mono);font-weight:500;color:var(--muted);font-size:12.5px;margin-right:8px}
+.pc-tt{background:var(--lima);color:#272727;border-radius:6px;padding:2px 10px;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:1.7}
 .pc-m{font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 12px}
 .pc-m .money{font-family:var(--f-mono);font-variant-numeric:tabular-nums;color:var(--ink)}
 .pc-cambio{font-size:13px;background:color-mix(in srgb,var(--warn) 10%,transparent);border-radius:6px;padding:6px 10px;overflow-wrap:anywhere}
@@ -459,7 +463,16 @@ html,body{overflow-x:clip}
 .conc-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .conc-top h3{margin:0}
 .conc-read{display:flex;flex-direction:column;gap:16px}
-.cf .ck{font-size:13px;font-weight:500;color:var(--muted);margin-bottom:3px}
+.cf .ck{display:inline-block;font-size:13.5px;font-weight:600;color:#272727;background:var(--lima);padding:3px 10px;border-radius:6px;margin-bottom:6px;letter-spacing:0}
+.pf-sec .ag-sec,.pf-sec .kv .k,.fab-grid .conc-f>label{display:inline-flex;align-self:flex-start;width:fit-content;font-size:13.5px;font-weight:600;color:#272727;background:var(--lima);padding:3px 10px;border-radius:6px;letter-spacing:0;text-transform:none;margin:0}
+.pf-sec .ag-sec{margin-top:8px}
+.pf-hr{border:0;border-top:1px solid var(--line);margin:4px 0;width:100%;align-self:stretch}
+.pf-sec .kv>div{display:flex;flex-direction:column;gap:6px}
+.pf-sec .ag-sec+*{margin-top:0}
+.pf-sec details.more>summary{font-size:13.5px;font-weight:600;color:#272727;background:var(--lima);padding:3px 10px;border-radius:6px;display:inline-block;width:fit-content}
+.hl-row .hl-task{font-weight:600}
+.cf{padding-bottom:14px;border-bottom:1px solid var(--line)}.cf:last-of-type{border-bottom:0}
+.conc-edit .conc-f>label{display:inline-flex;align-self:flex-start;font-size:13.5px;font-weight:600;color:#272727;background:var(--lima);padding:3px 10px;border-radius:6px}
 .cf .cv{font-size:15px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
 .cf .cv.none{color:var(--muted);font-style:italic}
 .conc-edit{display:flex;flex-direction:column;gap:14px}
@@ -479,7 +492,20 @@ html,body{overflow-x:clip}
 .hl-m{font-size:13px;color:var(--muted)}
 /* Formulador */
 .fz-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.fz-sub .ptab{font-size:13px;padding:5px 12px}
+.fz-sub .ptab{font-size:13px;padding:5px 12px;background:color-mix(in srgb,var(--lima) 30%,var(--panel));border-color:var(--lima);color:var(--ink)}
+.fz-sub .ptab[aria-selected="true"]{background:var(--lima);border-color:#272727;color:#272727;font-weight:600}
+.fz-sub{padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--lima) 12%,transparent)}
+.est-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px 16px;flex-wrap:wrap}
+.est-head p{margin:2px 0 0;font-size:13.5px;color:var(--muted);max-width:70ch}
+.est-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.est-bar select{font:inherit;font-size:14px;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-width:0}
+.est-grp{display:flex;flex-direction:column;gap:10px}
+.est-grp>h4{margin:6px 0 0;font-size:15px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.est-card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;background:var(--panel)}
+.est-card .t{font-weight:600;font-size:14.5px}
+.est-card .m{font-size:12.5px;color:var(--muted)}
+.est-card .r{font-size:13.5px;white-space:pre-wrap}
+.est-card .acts{display:flex;gap:14px;flex-wrap:wrap}
 .fz-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
 .fz-bar-r{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
 .fz select,.fz input,.fz textarea,.fz-bar select,.fz-v select{font:inherit;font-size:13.5px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-width:0}
@@ -522,7 +548,7 @@ html,body{overflow-x:clip}
 .fz-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px 20px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .fz-meta .k{font-size:12.5px;color:var(--muted);font-weight:500}.fz-meta .v{font-size:14.5px;overflow-wrap:anywhere}
 .tbl.sm.fz-t table{min-width:560px}
-.tbl.sm.fz-et table{min-width:860px}
+.tbl.sm.fz-et table{min-width:940px}
 .fz-t td{padding:10px 14px;vertical-align:top}
 .fz-t tr.exc td{color:var(--muted)}
 .fz-n{font-weight:600}.fz-s{font-size:12.5px;color:var(--muted);white-space:pre-wrap;margin-top:2px}
@@ -553,7 +579,7 @@ html,body{overflow-x:clip}
 .fz-del{text-align:right;white-space:nowrap}
 .fz-det{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px 14px;margin-bottom:10px}
 .fz-ficha{display:flex;flex-direction:column;gap:4px;font-size:13.5px}
-.fz-act table{min-width:640px}
+.fz-act table{min-width:780px}
 .fz-act td{padding:6px 8px;vertical-align:middle}
 .fz-add{display:flex;gap:18px;padding:2px 2px 6px}
 .fz-res{display:flex;flex-direction:column;gap:10px}
@@ -604,17 +630,18 @@ html,body{overflow-x:clip}
     </div>
     <div class="ptabs" role="tablist" aria-label="Productos del radar" style="margin-bottom:14px">
       <button type="button" class="ptab" role="tab" id="rs-comp" data-rsub="comp" aria-selected="true">Competencia</button>
+      <button type="button" class="ptab" role="tab" id="rs-rev" data-rsub="rev" aria-selected="false">Por revisar</button>
       <button type="button" class="ptab" role="tab" id="rs-viteba" data-rsub="viteba" aria-selected="false">Referencias Viteba</button>
     </div>
     <div id="pend-box"></div>
-    <div class="filters">
+    <div class="filters" id="radar-filters">
       <input type="search" id="f-q" placeholder="Buscar producto, ingrediente, claim…" aria-label="Buscar">
       <select id="f-marca" aria-label="Marca"><option value="">Todas las marcas</option></select>
       <select id="f-cat" aria-label="Categoría"><option value="">Todas las categorías</option></select>
       <select id="f-rel" aria-label="Relevancia"><option value="">Cualquier relevancia</option><option>Alta</option><option>Media</option><option>Baja</option></select>
       <select id="f-nov" aria-label="Novedad"><option value="">Novedades y referencias</option><option value="1">Solo novedades</option></select>
     </div>
-    <div class="tbl"><table>
+    <div class="tbl" id="radar-tbl"><table>
       <thead><tr><th>Marca</th><th>Producto</th><th>Categoría</th><th>Formato</th><th class="num">Precio</th><th class="num">€/día</th><th>Canal</th><th>Relevancia</th><th>Detectado</th></tr></thead>
       <tbody id="radar-body"></tbody>
     </table></div>
@@ -810,6 +837,10 @@ const PROV_COMMON_BOTTOM=[
   {k:"valoracion",l:"Valoración",t:"select",o:VALORACION},{k:"proyectos",l:"Proyectos en los que nos puede interesar",t:"text",list:"proyectos",ph:"Separados por comas"},
   {k:"notas",l:"Notas (condiciones, precios orientativos, impresiones)",t:"area",full:1}];
 const ING_SECTIONS=[["veredicto","Veredicto"],["evidencia","Evidencia clínica"],["dosis","Dosis"],["regulatorio","Claims y novel food"],["seguridad","Seguridad y advertencias"],["formato","Formato"],["mercado","Productos que lo usan"],["coste","Proveedor y coste"],["alternativas","Alternativas"],["fuentes","Fuentes"]];
+const TIPOS_EST=["Metaanálisis","Revisión sistemática","Ensayo clínico aleatorizado","Ensayo clínico no aleatorizado","Estudio observacional","Estudio en animales","Estudio in vitro","Revisión narrativa","Otro"];
+const ESTADOS_CLAIM=["Autorizado","Autorizado con condiciones de público","No autorizado","Botánico en espera (on hold)","Por verificar"];
+const NIVELES_PACK=["Primario","Secundario"];
+const TIPOS_MAT_PACK={Primario:["Tarro","Tapa","Pildorero","Bote","Stick","Sobre","Vial","Blíster","Precinto / sello de inducción","Desecante","Otro"],Secundario:["Estuche","Etiqueta","Prospecto","Caja de transporte","Separadores","Retráctil","Display","Otro"]};
 const SCHEMAS={
   pipeline:{name:"proyecto",key:"nombre",fields:[
     {k:"nombre",l:"Nombre del proyecto",t:"text",req:1,full:1},
@@ -899,6 +930,28 @@ const SCHEMAS={
     {k:"fecha_fabricacion",l:"Fecha de fabricación",t:"date"},{k:"fecha_liberacion",l:"Fecha de liberación",t:"date"},
     {k:"lote",l:"Lote",t:"text"},{k:"caducidad",l:"Fecha de caducidad",t:"date"},
     {k:"notas",l:"Notas",t:"area",full:1}]},
+  estudios:{name:"estudio clínico",key:"titulo",fields:[
+    {k:"ingrediente",l:"Ingrediente de la fórmula",t:"text",req:1,list:"ing-est"},{k:"tipo",l:"Tipo de estudio",t:"select",o:TIPOS_EST},
+    {k:"titulo",l:"Título del estudio",t:"text",req:1,full:1},
+    {k:"referencia",l:"Autores, revista y año",t:"text",full:1,ph:"p. ej. Knapen et al., Osteoporos Int, 2013"},
+    {k:"poblacion",l:"Población",t:"text",ph:"p. ej. mujeres posmenopáusicas sanas"},{k:"n",l:"Participantes (n)",t:"num"},
+    {k:"dosis",l:"Dosis y forma",t:"text",ph:"p. ej. 180 µg/día de MK-7"},{k:"duracion",l:"Duración",t:"text",ph:"p. ej. 3 años"},
+    {k:"resultado",l:"Resultado principal",t:"area",full:1},
+    {k:"relevancia",l:"Relevancia para la fórmula (dosis, público, claim)",t:"area",full:1},
+    {k:"solidez",l:"Solidez de la evidencia",t:"select",o:REL},{k:"url",l:"Enlace (PubMed, DOI)",t:"url"}]},
+  claims:{name:"claim",key:"declaracion",fields:[
+    {k:"ingrediente",l:"Ingrediente o nutriente",t:"text",req:1,list:"ing-est"},{k:"estado",l:"Situación en la UE",t:"select",o:ESTADOS_CLAIM},
+    {k:"declaracion",l:"Declaración",t:"area",req:1,full:1},
+    {k:"condiciones",l:"Condiciones de uso",t:"text",full:1,ph:"p. ej. ≥15 % VRN por dosis diaria"},
+    {k:"base_legal",l:"Base legal",t:"text",ph:"p. ej. Reg. (UE) 432/2012"},
+    {k:"observaciones",l:"Observaciones y riesgo regulatorio",t:"area",full:1}]},
+  materiales_pack:{name:"material de acondicionamiento",key:"material",docs:1,fields:[
+    {k:"nivel",l:"Packaging",t:"select",o:NIVELES_PACK,req:1},{k:"material",l:"Material",t:"text",req:1,list:"tipos-mat-pack",ph:"p. ej. Tarro, Tapa, Estuche"},
+    {k:"descripcion",l:"Descripción (material, capacidad, medidas, color, acabado)",t:"text",full:1},
+    {k:"proveedor",l:"Fabricante / proveedor",t:"text",list:"provs-pack"},{k:"aporta",l:"¿Quién lo aporta?",t:"select",o:["Viteba","CMO"]},
+    {k:"coste_unidad",l:"Coste por unidad, última compra (€)",t:"num"},{k:"fecha_compra",l:"Fecha de la última compra",t:"date"},
+    {k:"cantidad_compra",l:"Unidades de la última compra",t:"num"},{k:"moq",l:"MOQ",t:"text"},
+    {k:"notas",l:"Notas",t:"area",full:1}]},
   documentos:{name:"documento",key:"nombre",fields:[
     {k:"nombre",l:"Nombre",t:"text",req:1,full:1},{k:"tipo",l:"Tipo",t:"select",o:TIPOS_DOC},{k:"fecha",l:"Fecha",t:"date"},
     {k:"url",l:"Enlace (SharePoint, web…)",t:"url",full:1},{k:"notas",l:"Notas",t:"area",full:1}]}
@@ -909,7 +962,7 @@ const TABS=["pipeline","radar","competidores","tendencias","ingredientes","cmo",
 let provSub="packaging";
 const data={};COLS.forEach(c=>data[c]=[]);
 const all={};COLS.forEach(c=>all[c]=[]);
-const COL_LABEL={eventos_proyecto:"Registro del historial",benchmarks:"Benchmark",fabricaciones:"Fabricación",concepto_producto:"Concepto de producto",stage_gate:"Criterios de fase (sistema anterior)",pasos_fase:"Pasos de fase",cambios_fase:"Cambio de fase",formulas:"Versión de fórmula",propuestas_cmo:"Propuesta de CMO",documentos:"Documento",formulacion_proyecto:"Estado de formulación",pipeline:"Proyecto",radar:"Producto del radar",competidores:"Competidor",tendencias:"Tendencia",ingredientes:"Ingrediente",cmo:"Fabricante",packaging:"Proveedor de packaging",prov_ingredientes:"Proveedor de ingredientes",comites:"Sesión del comité",agenda:"Punto de la agenda",acuerdos:"Acuerdo"};
+const COL_LABEL={materiales_pack:"Material de acondicionamiento",claims:"Claim",estudios:"Estudio clínico",eventos_proyecto:"Registro del historial",benchmarks:"Benchmark",fabricaciones:"Fabricación",concepto_producto:"Concepto de producto",stage_gate:"Criterios de fase (sistema anterior)",pasos_fase:"Pasos de fase",cambios_fase:"Cambio de fase",formulas:"Versión de fórmula",propuestas_cmo:"Propuesta de CMO",documentos:"Documento",formulacion_proyecto:"Estado de formulación",pipeline:"Proyecto",radar:"Producto del radar",competidores:"Competidor",tendencias:"Tendencia",ingredientes:"Ingrediente",cmo:"Fabricante",packaging:"Proveedor de packaging",prov_ingredientes:"Proveedor de ingredientes",comites:"Sesión del comité",agenda:"Punto de la agenda",acuerdos:"Acuerdo"};
 const COL_TAB={pipeline:"pipeline",radar:"radar",competidores:"competidores",tendencias:"tendencias",ingredientes:"ingredientes",cmo:"cmo",packaging:"packaging",prov_ingredientes:"packaging",comites:"comite",agenda:"comite",acuerdos:"comite"};
 const COL_SECCION={formulas:"Estado del pipeline",propuestas_cmo:"CMO y packaging",documentos:"Estado del pipeline",pipeline:"Estado del pipeline",radar:"Novedades de la competencia",competidores:"Novedades de la competencia",tendencias:"Tendencias e ingredientes",ingredientes:"Tendencias e ingredientes",cmo:"CMO y packaging",packaging:"CMO y packaging",prov_ingredientes:"CMO y packaging"};
 const recTitle=(col,d)=>!d?"—":col==="radar"?(d.marca+" · "+d.producto):col==="formulas"?(((data.pipeline.find(p=>p.id===d.proyecto_id)||{}).nombre||"Proyecto")+" · "+(d.etiqueta||"versión")):col==="propuestas_cmo"?("Propuesta "+(((data.cmo.find(c=>c.id===d.cmo_id)||{}).empresa)||"de CMO")+(d.referencia?" · "+d.referencia:"")):(d[SCHEMAS[col].key]||d.nombre||d.titulo||d.empresa||d.id);
@@ -980,17 +1033,19 @@ function fillSelect(sel,values,label){const cur=sel.value;sel.replaceChildren(h(
 /* Pestañas del radar: competencia y referencias propias de Viteba (marca = Viteba) */
 let radarSub="comp";
 const isVit=r=>/^viteba$/i.test(String(r.marca||"").trim());
-function setRadarSub(s){radarSub=s;openDetail=null;["comp","viteba"].forEach(k=>$("rs-"+k).setAttribute("aria-selected",k===s?"true":"false"));
+function setRadarSub(s){radarSub=s;openDetail=null;["comp","rev","viteba"].forEach(k=>$("rs-"+k).setAttribute("aria-selected",k===s?"true":"false"));
   $("f-marca").value="";renderPend();renderRadar();}
 document.querySelectorAll("[data-rsub]").forEach(b=>b.addEventListener("click",()=>setRadarSub(b.dataset.rsub)));
 $("radar-new").addEventListener("click",()=>radarSub==="viteba"?openForm("radar",null,{marca:"Viteba",canal:"viteba.com"}):openForm("radar",null));
 function renderRadar(){
+  const rev=radarSub==="rev";$("radar-filters").hidden=rev;$("radar-tbl").hidden=rev;$("radar-new").hidden=rev;
+  $("rs-comp").textContent="Competencia";$("rs-viteba").textContent="Referencias Viteba";renderTabBadge();
+  if(rev){$("radar-intro").textContent="Propuestas del radar semanal pendientes de revisar. Lo que apruebes pasa a Competencia; lo que descartes no se vuelve a proponer.";return;}
   const vit=radarSub==="viteba";
   const base=data.radar.filter(r=>isVit(r)===vit);
   $("radar-new").textContent=vit?"Añadir referencia Viteba":"Añadir lanzamiento";
   $("radar-intro").textContent=vit?"Productos propios con su PVP sin descuentos, para comparar el precio por día con la competencia. No se mezclan con los lanzamientos del radar.":"Productos y lanzamientos de la competencia. Pulsa una fila para ver ingredientes, claims y por qué importa.";
   const nv=data.radar.filter(isVit).length,nc=data.radar.length-nv;
-  $("rs-comp").textContent="Competencia ("+nc+")";$("rs-viteba").textContent="Referencias Viteba ("+nv+")";
   $("f-marca").hidden=vit;$("f-rel").hidden=vit;$("f-nov").hidden=vit;
   const marcas=[...new Set(base.map(r=>r.marca).filter(Boolean))].sort();
   fillSelect($("f-marca"),marcas,"Todas las marcas");
@@ -1029,10 +1084,12 @@ const isPend=c=>!c.decision||c.decision==="pendiente";
 const pendCount=()=>pendDocs.reduce((n,d)=>n+(d.candidatos||[]).filter(isPend).length,0);
 const slugId=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,60)||"producto";
 const blank=v=>v==null||v==="";
-function renderTabBadge(){const n=pendCount(),b=$("radar-n");if(!b)return;b.hidden=!n;b.textContent=n;b.title=n?n+" propuestas del radar pendientes de revisión":"";}
+function renderTabBadge(){const n=pendCount(),b=$("radar-n");const rr=$("rs-rev");if(rr)rr.textContent="Por revisar ("+(pendLoaded?n:"…")+")";if(!b)return;b.hidden=!n;b.textContent=n;b.title=n?n+" propuestas del radar pendientes de revisión":"";}
 function renderPend(){
   const box=$("pend-box");if(!box)return;box.replaceChildren();renderTabBadge();
-  if(!pendLoaded||!pendDocs.length||radarSub==="viteba")return;
+  if(radarSub!=="rev")return;
+  if(!pendLoaded){box.append(h("div",{class:"empty"},"Cargando…"));return;}
+  if(!pendDocs.length){box.append(h("div",{class:"notice"},"No hay propuestas del radar semanal por revisar."));return;}
   const docs=[...pendDocs].sort((a,b)=>(b.fecha_ejecucion||b.id).localeCompare(a.fecha_ejecucion||a.id));
   const open=docs.filter(d=>(d.candidatos||[]).some(isPend));
   if(!open.length){const last=docs[0];
@@ -1061,7 +1118,7 @@ function renderPend(){
             h("div",{class:"pc-main"},
               h("div",{class:"chips"},h("span",{class:"chip tipo"},cambio?"Cambio":"Nuevo"),relChip(c.relevancia),
                 c.es_novedad?h("span",{class:"chip nov"},"Novedad"):null,!c.fecha?h("span",{class:"chip media"},"Fecha sin verificar"):null),
-              h("div",{class:"pc-t"},h("span",{class:"num-n"},"Nº "+(c.num??"—")),(c.marca||"—")+" · "+(c.producto||"—")),
+              h("div",{class:"pc-t"},h("span",{class:"num-n"},"Nº "+(c.num??"—")),h("span",{class:"pc-tt"},(c.marca||"—")+" · "+(c.producto||"—"))),
               h("div",{class:"pc-m"},
                 c.categoria?h("span",null,c.categoria):null,c.formato?h("span",null,c.formato):null,
                 h("span",null,"Envase ",h("span",{class:"money"},eur(c.precio))),h("span",null,"Por día ",h("span",{class:"money"},eur(c.precio_dia))),
@@ -1201,7 +1258,7 @@ function renderProv(col){
 /* ---------- documentos adjuntos (brochures, catálogos, cotizaciones…) ---------- */
 function renderAdj(col,doc,box){box.replaceChildren();
   ap(box,h("div",{class:"adj-h"},"Documentos"),h("div",{class:"adj-n"},"Brochures, catálogos, cotizaciones, fichas técnicas… Se pueden subir PDF e imágenes (máx. 20 MB). Para Word, Excel o PowerPoint, guarda el enlace de SharePoint u OneDrive."));
-  if(!doc){ap(box,h("div",{class:"empty"},"Guarda primero "+(col==="ingredientes"?"la ficha":"el proveedor")+" para poder adjuntar documentos."));return;}
+  if(!doc){ap(box,h("div",{class:"empty"},"Guarda primero "+(col==="ingredientes"?"la ficha":col==="materiales_pack"?"el material":"el proveedor")+" para poder adjuntar "+(col==="materiales_pack"?"el presupuesto.":"documentos.")));return;}
   const cur=findRec(col,doc.id)||doc;const list=cur.adjuntos||[];
   ap(box,list.length?h("div",null,list.map(a=>{const href=a.asset_id?"/_blob/"+a.asset_id:safeUrl(a.url);
       return h("div",{class:"deck"},h("span",{style:"min-width:0;overflow-wrap:anywhere"},h("strong",null,a.nombre||"Documento"),h("span",{style:"color:var(--muted);font-size:12.5px"}," · "+[a.tipo,fdate(a.fecha)].filter(x=>x&&x!=="—").join(" · "))),
@@ -1486,7 +1543,7 @@ function fPasos(p,sec){
   const last=!N;
   const advBtn=canWrite&&!p.lanzado?h("button",{type:"button",class:"primary",disabled:pend>0,title:pend?"Quedan pasos por completar":null,onclick:()=>last?openLanzado(p):openAvance(p,1)},last?"Marcar como lanzado":"Avanzar a "+N.l):null;
   ap(sec,h("div",{class:"gate"},
-    h("div",null,h("div",{class:"ag-sec"},"Fase actual: "+F.l),h("div",{class:"gate-obj",style:"margin-top:4px"},F.obj)),
+    h("div",{class:"gate-hd"},h("div",{class:"gate-hd-t"},"Fase actual: "+F.l),h("div",{class:"gate-hd-o"},F.obj)),
     h("div",{class:"pasos"},rows),
     canWrite?h("div",{class:"crit-add"},inp,h("button",{type:"button",onclick:add},"Añadir")):null,
     p.lanzado?h("div",{class:"gate-obj"},"Lanzado el "+fdate(p.fecha_lanzamiento)+"."):
@@ -1537,6 +1594,7 @@ function renderFicha(p){
   const tabs=h("div",{class:"ptabs",role:"tablist"},PTABS.map(([k,l])=>h("button",{type:"button",class:"ptab",role:"tab","aria-selected":proj.tab===k?"true":"false",onclick:()=>{proj.tab=k;proj.concEdit=false;proj.fzEdit=false;renderPipeline();}},l)));
   const sec=h("div",{class:"pf-sec"});
   ({resumen:fResumen,concepto:fConcepto,formulacion:fFormulacion,benchmark:fBenchmark,cmo:fCmo,packaging:fPackaging,fabricacion:fFabricacion,documentos:fDocumentos,historial:fHistorial}[proj.tab]||fResumen)(p,sec);
+  if(["resumen","cmo","packaging","fabricacion","documentos","historial"].includes(proj.tab))sec.querySelectorAll(":scope>.ag-sec,:scope>details.more").forEach(el=>{const pv=el.previousElementSibling;if(pv&&pv.tagName!=="H3"&&!pv.classList.contains("pf-hr"))el.before(h("hr",{class:"pf-hr"}));});
   ap(box,h("div",{class:"pf"},
     h("button",{type:"button",class:"pf-back",onclick:closeProject},"← Volver al pipeline"),
     h("div",{class:"pf-head"},h("div",null,h("h2",null,p.nombre),h("div",{class:"sub"},[p.linea==="Nueva línea"&&(p.linea_nueva||"").trim()?p.linea_nueva:p.linea,p.responsable].filter(Boolean).join(" · "))),
@@ -1665,13 +1723,16 @@ function fzDraft(v){if(!v)return null;const k=v.id||"nuevo";if(!FZD[k]||(v.id&&!
    igual que «Concepto de producto». Los borradores en edición viven en FZD hasta guardar o cancelar. */
 const FZ_NOUN={"Cápsulas":["cápsula","cápsulas"],"Comprimidos":["comprimido","comprimidos"],"Sticks":["stick","sticks"],"Sobres":["sobre","sobres"],"Viales":["vial","viales"],"Polvo":["dosis","dosis"],"Líquido":["dosis","dosis"]};
 const fzMerc=v=>v==="España"?"España":v==="Italia"?"Italia":v==="Ambos"?"España e Italia":"";
-function fzDosisTxt(doc,orig){if(numOk(doc.unidades_dia)){const n=Number(doc.unidades_dia);const w=FZ_NOUN[doc.formato_tipo]||["unidad","unidades"];
-  return n.toLocaleString("es-ES")+" "+(n===1?w[0]:w[1])+" al día";}return (orig&&orig.dosis_diaria_texto)||"";}
+/* dosis diaria variable: unidades_dia es el mínimo y unidades_dia_max el máximo */
+function fzUdMax(doc){return numOk(doc.unidades_dia)&&numOk(doc.unidades_dia_max)&&Number(doc.unidades_dia_max)>Number(doc.unidades_dia)?Number(doc.unidades_dia_max):null;}
+function fzUdLbl(doc,n){const w=FZ_NOUN[doc.formato_tipo]||["unidad","unidades"];return Number(n).toLocaleString("es-ES")+" "+(Number(n)===1?w[0]:w[1]);}
+function fzDosisTxt(doc,orig){if(numOk(doc.unidades_dia)){const n=Number(doc.unidades_dia),mx=fzUdMax(doc);const w=FZ_NOUN[doc.formato_tipo]||["unidad","unidades"];
+  return mx?n.toLocaleString("es-ES")+" a "+fzUdLbl(doc,mx)+" al día":n.toLocaleString("es-ES")+" "+(n===1?w[0]:w[1])+" al día";}return (orig&&orig.dosis_diaria_texto)||"";}
 const fzNa=t=>h("span",{class:"na",title:t||"Faltan datos para calcularlo"},"—");
 const fmtMl=v=>Number(v).toLocaleString("es-ES",{maximumFractionDigits:2})+" mL";
 /* vista de una versión anterior al Formulador: se convierte solo para mostrarla; el documento no cambia */
 function fzView(p,v){if(!v||v.materias)return v;const d=fzNuevaBase(p,v);
-  return Object.assign(d,{id:v.id,etiqueta:v.etiqueta,estado:v.estado,fecha:v.fecha,paises:v.paises||"",motivo:v.motivo||"",notas:v.notas||"",basada_en:v.basada_en||"",legacy:true});}
+  return Object.assign(d,{id:v.id,etiqueta:v.etiqueta,estado:v.estado,fecha:v.fecha,paises:v.paises||"",motivo:v.motivo||"",notas:v.notas||"",basada_en:v.basada_en||"",responsable:v.responsable||d.responsable,dosis_diaria_texto:v.dosis_diaria_texto||"",legacy:true});}
 /* cantidades de una materia prima: por unidad y por dosis diaria */
 function fzMpAmounts(m,mc,ud){const udOk=numOk(ud)&&Number(ud)>0;
   if(mc.raw_mg!=null||mc.raw_ml!=null){const ml=m.unidad==="mL";
@@ -1683,19 +1744,22 @@ function fzMpAmounts(m,mc,ud){const udOk=numOk(ud)&&Number(ud)>0;
 function fzActList(mc,single){if(mc.tipo==="Excipiente")return h("span",{class:"m"},"Excipiente");if(single)return null;
   const acts=(mc.activos||[]);if(!acts.length)return h("span",{class:"m"},"—");
   return h("div",{class:"fz-alist"},acts.map(a=>h("div",{class:"fz-a"},h("span",null,a.nombre||"Activo"),a.dia_mg!=null?h("span",{class:"q"},fqA(a,a.dia_mg)):fzNa(a.motivo))));}
-/* resultados: resumen nutricional y peso */
+/* % VRN de una materia prima, para la columna de la tabla principal */
+function fzVrnAct(a){const vr=a.nutriente&&VRN_MAP[a.nutriente];if(!vr)return null;
+  const tip="VRN: "+vr.v.toLocaleString("es-ES")+" "+vr.u;
+  if(a.dia_mg!=null)return h("strong",{title:tip},Math.round((vr.u==="µg"?a.dia_mg*1000:a.dia_mg)/vr.v*100)+" %");
+  if(numOk(a.vrn_hist))return h("span",{class:"hist",title:"Valor histórico sin verificar · "+tip},a.vrn_hist+" % †");
+  return fzNa(a.motivo||"No se puede calcular hasta tener la cantidad diaria");}
+function fzVrnCell(mc){if(mc.tipo==="Excipiente")return h("span",{class:"m"},"—");
+  const acts=(mc.activos||[]).filter(a=>a.nutriente&&VRN_MAP[a.nutriente]);if(!acts.length)return h("span",{class:"m",title:"Sin VRN establecido"},"—");
+  if(acts.length===1)return fzVrnAct(acts[0]);
+  return h("div",{class:"fz-alist"},acts.map(a=>h("div",{class:"fz-a"},h("span",null,a.nombre||VRN_MAP[a.nutriente].l),h("span",{class:"q"},fzVrnAct(a)))));}
+/* resultados: totales de nutrientes con varias fuentes y peso (el % VRN va en la tabla principal) */
 function fzResults(doc,C){const out=[];
-  const hasHist=C.nutrientes.some(n=>n.pct==null&&n.hist&&n.hist.length);
-  const rows=C.nutrientes.map(n=>h("tr",null,h("td",{title:(n.fuentes||[]).join(" + ")},n.label),
-      h("td",{class:"num"},n.dia!=null?n.dia.toLocaleString("es-ES",{maximumFractionDigits:3})+" "+n.unidad+(n.completo?"":" *"):fzNa("Falta la concentración o la cantidad de alguna materia prima")),
-      h("td",{class:"num m"},n.vrn.toLocaleString("es-ES")+" "+n.unidad),
-      h("td",{class:"num"},n.pct!=null?h("strong",null,Math.round(n.pct)+" %"):n.hist&&n.hist.length?h("span",{class:"hist",title:"Valor histórico sin verificar"},n.hist.join(" + ")+" % †"):fzNa("No se puede calcular hasta tener la cantidad diaria"))))
-    .concat(C.otros.map(o=>h("tr",null,h("td",{title:(o.fuentes||[]).join(" + ")},o.nombre||"Activo"),
-      h("td",{class:"num"},o.dia_mg!=null?fq(o.dia_mg)+(o.completo?"":" *"):fzNa("Falta la concentración o la cantidad")),h("td",{class:"num m"},"—"),h("td",{class:"num m"},"—"))));
-  out.push(h("div",{class:"fz-h4"},"Resumen nutricional por dosis diaria"));
-  out.push(rows.length?h("div",{class:"tbl sm fz-t"},h("table",null,h("thead",null,h("tr",null,h("th",null,"Nutriente o activo"),h("th",{class:"num"},"Por dosis diaria"),h("th",{class:"num"},"VRN"),h("th",{class:"num"},"% VRN"))),h("tbody",null,rows)))
-    :h("div",{class:"empty"},"Sin activos todavía."));
-  const notes=[];if(C.nutrientes.some(n=>!n.completo&&n.dia!=null)||C.otros.some(o=>!o.completo&&o.dia_mg!=null))notes.push("* Suma parcial: falta algún dato.");
+  const hasHist=C.nutrientes.some(n=>n.pct==null&&n.hist&&n.hist.length)||(C.materias||[]).some(m=>(m.activos||[]).some(a=>a.dia_mg==null&&numOk(a.vrn_hist)));
+  const multi=C.nutrientes.filter(n=>(n.fuentes||[]).length>1);
+  if(multi.length)out.push(h("div",{class:"fz-note"},"Total por dosis diaria de nutrientes con varias fuentes: "+multi.map(n=>n.label+" "+(n.dia!=null?n.dia.toLocaleString("es-ES",{maximumFractionDigits:3})+" "+n.unidad+(n.pct!=null?" ("+Math.round(n.pct)+" % VRN)":"")+(n.completo?"":" *"):"pendiente de datos")+" = "+n.fuentes.join(" + ")).join(" · ")+"."));
+  const notes=[];if(multi.some(n=>!n.completo&&n.dia!=null))notes.push("* Suma parcial: falta algún dato.");
   if(hasHist)notes.push("† Valor histórico introducido a mano, sin verificar.");
   if(notes.length)out.push(h("div",{class:"fz-note"},notes.join(" ")));
   const P=C.peso||{};const ud=doc.unidades_dia;const why=[];if(!P.hayExc)why.push("faltan los excipientes");if(P.faltan)why.push(P.faltan===1?"1 materia prima sin cantidad":P.faltan+" materias primas sin cantidad");
@@ -1709,12 +1773,76 @@ function fzResults(doc,C){const out=[];
 /* ---------- estructura de la pestaña ---------- */
 function fFormulacion(p,sec){
   proj.fsub=proj.fsub||"disenar";
-  const sub=h("div",{class:"ptabs fz-sub",role:"tablist"},[["disenar","Diseñar fórmula"],["claims","Claims y regulación"],["versiones","Versiones"]].map(([k,l])=>
+  const sub=h("div",{class:"ptabs fz-sub",role:"tablist"},[["disenar","Diseñar fórmula"],["versiones","Versiones"],["estudios","Estudios clínicos"],["claims","Claims y regulación"]].map(([k,l])=>
     h("button",{type:"button",class:"ptab",role:"tab","aria-selected":proj.fsub===k?"true":"false",onclick:()=>{proj.fsub=k;proj.fzEdit=false;renderFicha(p);}},l)));
   ap(sec,sub);
-  if(proj.fsub==="claims"){ap(sec,h("div",{class:"conc-top"},h("h3",null,"Claims y regulación")),h("p",{class:"m"},"Reservado para la Fase B: claims EFSA, seguridad y regulación."));return;}
+  if(proj.fsub==="claims"){fzClaims(p,sec);return;}
   if(proj.fsub==="versiones"){fzVersiones(p,sec);return;}
+  if(proj.fsub==="estudios"){fzEstudios(p,sec);return;}
   fzDisenar(p,sec);
+}
+/* ---------- Estudios clínicos: evidencia resumida por ingrediente de la fórmula ---------- */
+function estIngs(pid){const seen=new Map();const add=n=>{n=String(n||"").trim();if(n&&!seen.has(normName(n)))seen.set(normName(n),n);};
+  for(const v of versionsOf(pid)){if(v.materias)v.materias.filter(m=>m.tipo!=="Excipiente").forEach(m=>add(m.nombre));else (v.ingredientes||[]).forEach(i=>add(i.nombre));}
+  data.estudios.filter(e=>e.proyecto_id===pid).forEach(e=>add(e.ingrediente));
+  return [...seen.values()].sort((a,b)=>a.localeCompare(b));}
+function fzEstudios(p,sec){
+  const all=data.estudios.filter(e=>e.proyecto_id===p.id);
+  const ings=estIngs(p.id);if(proj.estIng&&!ings.some(x=>normName(x)===normName(proj.estIng)))proj.estIng="";
+  const nuevo=ing=>openForm("estudios",null,{ingrediente:ing||proj.estIng||""},{proyecto_id:p.id});
+  const sel=h("select",{"aria-label":"Ingrediente",onchange:e=>{proj.estIng=e.target.value;renderFicha(p);}},
+    h("option",{value:""},"Todos los ingredientes ("+all.length+")"),
+    ings.map(x=>{const n=all.filter(e=>normName(e.ingrediente)===normName(x)).length;return h("option",{value:x,selected:proj.estIng===x},x+" ("+n+")");}));
+  ap(sec,h("div",{class:"est-head"},h("div",null,h("h3",{style:"margin:0"},"Estudios clínicos"),
+      h("p",null,"Evidencia científica resumida de cada ingrediente de la fórmula. También puedes pedir en el chat del Proyecto «busca estudios clínicos de [ingrediente] para "+p.nombre+"» y se guardarán aquí.")),
+    canWrite?h("button",{type:"button",class:"primary",onclick:()=>nuevo()},"Añadir estudio"):null),
+    h("div",{class:"est-bar"},sel));
+  const rows=all.filter(e=>!proj.estIng||normName(e.ingrediente)===normName(proj.estIng));
+  if(!loaded.estudios){ap(sec,h("div",{class:"empty"},"Cargando…"));return;}
+  if(!rows.length){ap(sec,h("div",{class:"notice"},proj.estIng?"Aún no hay estudios de "+proj.estIng+".":"Aún no hay estudios guardados para este proyecto."));return;}
+  const ORD={"Metaanálisis":0,"Revisión sistemática":1,"Ensayo clínico aleatorizado":2,"Ensayo clínico no aleatorizado":3,"Estudio observacional":4,"Revisión narrativa":5,"Estudio en animales":6,"Estudio in vitro":7,"Otro":8};
+  const groups=new Map();for(const e of rows){const k=normName(e.ingrediente)||"?";if(!groups.has(k))groups.set(k,{n:e.ingrediente||"Sin ingrediente",items:[]});groups.get(k).items.push(e);}
+  for(const g of [...groups.values()].sort((a,b)=>a.n.localeCompare(b.n))){
+    g.items.sort((a,b)=>(ORD[a.tipo]??9)-(ORD[b.tipo]??9)||(a.titulo||"").localeCompare(b.titulo||""));
+    ap(sec,h("div",{class:"est-grp"},h("h4",null,h("span",null,g.n+" · "+g.items.length+(g.items.length===1?" estudio":" estudios")),
+        canWrite?h("button",{type:"button",class:"linkbtn",onclick:()=>nuevo(g.n)},"+ Añadir estudio"):null),
+      g.items.map(e=>{const u=safeUrl(e.url);const meta=[e.poblacion,numOk(e.n)?"n = "+Number(e.n).toLocaleString("es-ES"):"",e.dosis,e.duracion].filter(Boolean).join(" · ");
+        return h("article",{class:"est-card"},
+          h("div",{class:"chips"},e.tipo?h("span",{class:"chip sage"},e.tipo):null,e.solidez?h("span",{class:"chip "+(e.solidez==="Alta"?"ok":e.solidez==="Media"?"media":"baja")},"Evidencia "+e.solidez.toLowerCase()):null),
+          h("div",{class:"t"},e.titulo||"Sin título"),e.referencia?h("div",{class:"m"},e.referencia):null,meta?h("div",{class:"m"},meta):null,
+          e.resultado?h("div",{class:"r"},h("strong",null,"Resultado: "),e.resultado):null,
+          e.relevancia?h("div",{class:"r"},h("strong",null,"Relevancia: "),e.relevancia):null,
+          h("div",{class:"acts"},u?h("a",{href:u,target:"_blank",rel:"noopener",style:"font-size:13px;font-weight:600"},"Ver estudio"):null,
+            h("button",{type:"button",class:"linkbtn",onclick:()=>openForm("estudios",e)},canWrite?"Editar":"Ver")));})));}
+}
+/* ---------- Claims y regulación ---------- */
+const CLAIM_CLS={"Autorizado":"ok","Autorizado con condiciones de público":"media","No autorizado":"alta","Botánico en espera (on hold)":"alta","Por verificar":"baja"};
+function fzClaims(p,sec){
+  const all=data.claims.filter(c=>c.proyecto_id===p.id);
+  const ings=estIngs(p.id);all.forEach(c=>{if(c.ingrediente&&!ings.some(x=>normName(x)===normName(c.ingrediente)))ings.push(c.ingrediente);});ings.sort((a,b)=>a.localeCompare(b));
+  if(proj.clIng&&!ings.some(x=>normName(x)===normName(proj.clIng)))proj.clIng="";
+  const nuevo=ing=>openForm("claims",null,{ingrediente:ing||proj.clIng||"",estado:"Por verificar"},{proyecto_id:p.id});
+  const cnt=k=>all.filter(c=>c.estado===k).length;
+  const sel=h("select",{"aria-label":"Ingrediente",onchange:e=>{proj.clIng=e.target.value;renderFicha(p);}},h("option",{value:""},"Todos los ingredientes ("+all.length+")"),
+    ings.map(x=>h("option",{value:x,selected:proj.clIng===x},x+" ("+all.filter(c=>normName(c.ingrediente)===normName(x)).length+")")));
+  const selE=h("select",{"aria-label":"Situación",onchange:e=>{proj.clEst=e.target.value;renderFicha(p);}},h("option",{value:""},"Cualquier situación"),ESTADOS_CLAIM.map(x=>h("option",{value:x,selected:proj.clEst===x},x+" ("+cnt(x)+")")));
+  ap(sec,h("div",{class:"est-head"},h("div",null,h("h3",{style:"margin:0"},"Claims y regulación"),
+      h("p",null,"Declaraciones de salud por ingrediente y su situación en la UE. Los claims del Reg. (UE) 432/2012 exigen, salvo otra condición, al menos un 15 % VRN por dosis diaria.")),
+    canWrite?h("button",{type:"button",class:"primary",onclick:()=>nuevo()},"Añadir claim"):null),h("div",{class:"est-bar"},sel,selE));
+  if(!loaded.claims){ap(sec,h("div",{class:"empty"},"Cargando…"));return;}
+  const rows=all.filter(c=>(!proj.clIng||normName(c.ingrediente)===normName(proj.clIng))&&(!proj.clEst||c.estado===proj.clEst));
+  if(!rows.length)ap(sec,h("div",{class:"notice"},all.length?"Ningún claim coincide con los filtros.":"Aún no hay claims guardados para este proyecto."));
+  const groups=new Map();for(const c of rows){const k=normName(c.ingrediente)||"?";if(!groups.has(k))groups.set(k,{n:c.ingrediente||"Sin ingrediente",items:[]});groups.get(k).items.push(c);}
+  for(const g of [...groups.values()].sort((a,b)=>a.n.localeCompare(b.n))){
+    g.items.sort((a,b)=>ESTADOS_CLAIM.indexOf(a.estado)-ESTADOS_CLAIM.indexOf(b.estado)||(a.orden??99)-(b.orden??99));
+    ap(sec,h("div",{class:"est-grp"},h("h4",null,h("span",null,g.n),canWrite?h("button",{type:"button",class:"linkbtn",onclick:()=>nuevo(g.n)},"+ Añadir claim"):null),
+      g.items.map(c=>h("article",{class:"est-card"},
+        h("div",{class:"chips"},c.estado?h("span",{class:"chip "+(CLAIM_CLS[c.estado]||"")},c.estado):null,c.base_legal?h("span",{class:"chip"},c.base_legal):null),
+        h("div",{class:"r"},c.declaracion||"—"),
+        c.condiciones?h("div",{class:"m"},"Condiciones: "+c.condiciones):null,
+        c.observaciones?h("div",{class:"r",style:"color:var(--warn)"},c.observaciones):null,
+        h("div",{class:"acts"},h("button",{type:"button",class:"linkbtn",onclick:()=>openForm("claims",c)},canWrite?"Editar":"Ver"))))));}
+  if((p.claims_opciones||"").trim())ap(sec,h("details",{class:"more"},h("summary",null,"Estrategia de claims del proyecto"),h("div",{class:"long"},p.claims_opciones)));
 }
 function fzVersionActual(p){const vs=versionsOf(p.id),st=fState(p.id);
   if(proj.fsel==="nuevo"){if(proj.fzEdit&&FZD.nuevo&&FZD.nuevo.doc.proyecto_id===p.id)return FZD.nuevo.doc;proj.fsel=proj.fprev||null;}
@@ -1724,14 +1852,15 @@ function fzEmpezarNueva(p,base){proj.fprev=proj.fsel&&proj.fsel!=="nuevo"?proj.f
   FZD.nuevo={doc:fzNuevaBase(p,base),dirty:true};proj.fsel="nuevo";proj.fsub="disenar";proj.fzEdit=true;proj.fzOpen={};renderFicha(p);}
 function fzDisenar(p,sec){
   const v=fzVersionActual(p);
-  if(proj.fzEdit&&v&&(v.id?fzEditable(v)||(FZD[v.id]&&FZD[v.id].dirty):true)&&canWrite){fzEditar(p,sec,v);return;}
+  if(proj.fzEdit&&v&&canWrite){fzEditar(p,sec,v.id?fzView(p,v):v);return;}
   proj.fzEdit=false;fzConsulta(p,sec,v);}
 /* ---------- modo consulta ---------- */
 function fzConsulta(p,sec,v){
   const vs=versionsOf(p.id),st=fState(p.id);
   const open=v&&v.materias&&fzEditable(v);
-  const btn=!canWrite||!v?null:open?h("button",{type:"button",onclick:()=>{if(FZD[v.id]&&!FZD[v.id].dirty)delete FZD[v.id];proj.fzEdit=true;proj.fzOpen={};renderFicha(p);}},"Editar formulación")
-    :h("button",{type:"button",onclick:()=>fzEmpezarNueva(p,v)},"Nueva versión a partir de esta");
+  const btn=!canWrite||!v?null:h("span",{style:"display:flex;gap:8px;flex-wrap:wrap"},
+    h("button",{type:"button",onclick:()=>fzEmpezarNueva(p,v)},"Nueva versión a partir de esta"),
+    h("button",{type:"button",class:"primary",onclick:()=>{if(FZD[v.id]&&!FZD[v.id].dirty)delete FZD[v.id];proj.fzEdit=true;proj.fzOpen={};renderFicha(p);}},"Editar versión"));
   const msg=proj.fzMsg?h("span",{class:"conc-msg fz-ok"},proj.fzMsg):null;if(proj.fzMsg){const m=proj.fzMsg;setTimeout(()=>{if(proj&&proj.fzMsg===m){proj.fzMsg=null;const e=document.querySelector(".fz-ok");if(e)e.remove();}},3500);}
   ap(sec,h("div",{class:"conc-top"},h("h3",null,"Composición"),h("div",{class:"conc-acts"},msg,btn)));
   if(!v){ap(sec,h("p",{class:"m"},loaded.formulas?"Este proyecto aún no tiene fórmulas.":"Cargando…"),
@@ -1747,17 +1876,21 @@ function fzConsulta(p,sec,v){
   ap(sec,h("div",{class:"fz-vbar"},sel,h("span",{class:"chips"},fvChip(Object.assign({},v,{estado:fzEstadoTxt(v.estado)}),st)),
     canWrite?h("button",{type:"button",class:"linkbtn",onclick:()=>fzEmpezarNueva(p,null)},"Nueva versión vacía"):null));
   const doc=fzView(p,v);
-  const C=!FZ_ABIERTOS.includes(v.estado||"Borrador")&&v.calculo?v.calculo:fzCalc(doc);
+  const C=fzCalc(doc);
+  const ud2=fzUdMax(doc);const C2=ud2?fzCalc(Object.assign({},doc,{unidades_dia:ud2})):null;
   ap(sec,h("div",{class:"fz-meta"},[["Proyecto",p.nombre],["Versión",v.etiqueta],["Estado",fzEstadoTxt(v.estado)],["Formato",doc.formato_tipo||v.formato],["Dosis diaria",fzDosisTxt(doc,v)],["Mercados",fzMerc(doc.paises)]]
     .map(([k,x])=>h("div",null,h("div",{class:"k"},k),h("div",{class:"v"},x||"—")))));
   /* composición */
   const tb=h("tbody");
   for(const m of doc.materias){const mc=C.materias.find(x=>x.id===m.id)||fzCalcMateria(m,doc.unidades_dia);mc.tipo=m.tipo;
-    const am=fzMpAmounts(m,mc,doc.unidades_dia);const nota=(m.activos||[]).map(a=>a.notas).filter(Boolean).join(" · ");
+    const am=fzMpAmounts(m,mc,doc.unidades_dia);const nota=[m.notas,...(m.activos||[]).map(a=>a.notas)].filter(Boolean).join(" · ");
     const sub=[m.materia_prima&&m.materia_prima!==m.nombre?m.materia_prima:"",m.proveedor].filter(Boolean).join(" · ");
     ap(tb,h("tr",{class:m.tipo==="Excipiente"?"exc":""},h("td",null,h("div",{class:"fz-n"},m.nombre||"Sin nombre"),sub?h("div",{class:"fz-s"},sub):null,nota?h("div",{class:"fz-s"},nota):null),
-      h("td",{class:"num"},am.u),h("td",{class:"num"},am.d),h("td",null,fzActList(mc,am.single))));}
-  ap(sec,doc.materias.length?h("div",{class:"tbl sm fz-t"},h("table",null,h("thead",null,h("tr",null,h("th",null,"Materia prima"),h("th",{class:"num"},"Por unidad"),h("th",{class:"num"},"Por dosis diaria"),h("th",null,"Activos por día"))),tb))
+      h("td",{class:"num"},am.u),h("td",{class:"num"},am.d),h("td",{class:"num"},fzVrnCell(mc)),
+      ...(C2?(()=>{const mc2=C2.materias.find(x=>x.id===m.id)||fzCalcMateria(m,ud2);mc2.tipo=m.tipo;const am2=fzMpAmounts(m,mc2,ud2);return [h("td",{class:"num"},am2.d),h("td",{class:"num"},fzVrnCell(mc2))];})():[]),
+      h("td",null,fzActList(mc,am.single))));}
+  ap(sec,doc.materias.length?h("div",{class:"tbl sm fz-t"},h("table",null,h("thead",null,h("tr",null,h("th",null,"Materia prima"),h("th",{class:"num"},"Por unidad"),h("th",{class:"num"},C2?"Por día · "+fzUdLbl(doc,doc.unidades_dia):"Por dosis diaria"),h("th",{class:"num",title:"Porcentaje del valor de referencia de nutrientes (Reglamento (UE) 1169/2011)"},C2?"% VRN · "+fzUdLbl(doc,doc.unidades_dia):"% VRN"),
+    ...(C2?[h("th",{class:"num"},"Por día · "+fzUdLbl(doc,ud2)),h("th",{class:"num"},"% VRN · "+fzUdLbl(doc,ud2))]:[]),h("th",null,"Activos por día"))),tb))
     :h("div",{class:"empty"},"Sin materias primas."+(open&&canWrite?" Pulsa «Editar formulación» para añadirlas.":"")));
   ap(sec,fzResults(doc,C));
   /* información técnica y secundaria, plegada */
@@ -1767,17 +1900,13 @@ function fzConsulta(p,sec,v){
     return h("div",{class:"fz-spec"},h("div",{class:"fz-n"},m.nombre||"Sin nombre",m.tipo==="Excipiente"?h("span",{class:"m"}," · excipiente"):null),
       rows.length||acts.length?h("div",{class:"fz-s"},rows.map(([k,x])=>k+": "+x).concat(acts).join("\n")):h("div",{class:"fz-s"},"Sin especificaciones registradas."),
       f?h("button",{type:"button",class:"linkbtn",onclick:()=>{openIng=f.id;location.hash="ingredientes";}},"Ver ficha de ingrediente"):null);});
-  const sec2=[["Objetivo",doc.objetivo],["Público objetivo",doc.publico],["Motivo del cambio",doc.motivo],["Notas",doc.notas],["Basada en",doc.basada_en?(findRec("formulas",doc.basada_en)||{}).etiqueta:""],["Fecha",doc.fecha?fdmy(doc.fecha):""],
-    ["Capacidad por unidad",numOk(doc.capacidad_valor)?fmtNum(doc.capacidad_valor)+" "+(doc.capacidad_unidad||""):""],["Densidad del producto",numOk(doc.densidad)?doc.densidad+" g/mL":""]].filter(([,x])=>x);
-  ap(sec,h("div",{class:"fz-more"},
-    doc.materias.length?h("details",{class:"more"},h("summary",null,"Especificaciones técnicas"),h("div",{class:"fz-specs"},spec)):null,
-    sec2.length?h("details",{class:"more"},h("summary",null,"Objetivo, público y motivo"),kv(sec2)):null),
-    h("div",{class:"fz-ref"},(doc.legacy?"Versión anterior al Formulador: se muestra como se guardó y no se modifica. ":"")+(v.calculo&&!FZ_ABIERTOS.includes(v.estado||"Borrador")?"Cálculos conservados al cerrar la versión el "+fdmy(v.calculo.fecha)+". ":"")
-      +"VRN: "+VRN_REF.norma+", verificado el "+fdmy(VRN_REF.verificado)+". Los VRN son valores de referencia de etiquetado, no dosis recomendadas ni límites de seguridad."));
+  ap(sec,h("div",{class:"cf"},h("div",{class:"ck"},"Motivo del cambio"),doc.motivo&&String(doc.motivo).trim()?h("div",{class:"cv"},doc.motivo):h("div",{class:"cv none"},"Sin definir")),
+    doc.materias.length?h("div",{class:"fz-more"},h("details",{class:"more"},h("summary",null,"Especificaciones técnicas"),h("div",{class:"fz-specs"},spec))):null);
 }
 /* ---------- modo edición ---------- */
 function fzEditar(p,sec,v){
   const k=v.id||"nuevo";if(!FZD[k])FZD[k]={doc:JSON.parse(JSON.stringify(v)),dirty:false};const D=FZD[k],doc=D.doc;doc.materias=doc.materias||[];
+  for(const m of doc.materias)if(m.notas===undefined){m.notas=(m.activos||[]).map(a=>a.notas).filter(Boolean).join(" · ");(m.activos||[]).forEach(a=>{if(a.notas)a.notas="";});}
   proj.fzOpen=proj.fzOpen||{};
   const msg=h("span",{class:"err"});
   const salir=()=>{delete FZD[k];proj.fzEdit=false;if(k==="nuevo")proj.fsel=proj.fprev||null;renderPipeline();};
@@ -1799,17 +1928,22 @@ function fzEditar(p,sec,v){
   const area=(key,l)=>{const t=h("textarea",{rows:"2"});t.value=doc[key]||"";t.addEventListener("input",()=>{doc[key]=t.value;markDirty();});return h("label",null,l,t);};
   /* configuración */
   const liq=FZ_LIQ(doc.formato_tipo);const capU=liq?["mL","mg","g"]:["mg","g"];if(!capU.includes(doc.capacidad_unidad))doc.capacidad_unidad=capU[0];
-  const estados=FZ_ESTADOS.filter(e=>FZ_ABIERTOS.includes(e));if(doc.estado==="En revisión")doc.estado="En evaluación";
+  const estados=FZ_ESTADOS.concat(doc.estado==="Sustituida"?["Sustituida"]:[]);if(doc.estado==="En revisión")doc.estado="En evaluación";
   ap(box,h("div",{class:"fz-cfg"},
     h("label",null,"Versión",txt(doc,"etiqueta",{class:"w-s"})),
     h("label",null,"Formato",sel(doc,"formato_tipo",[["","—"],...FZ_FORMATOS.map(f=>[f,f])],true)),
     h("label",null,"Unidades por dosis diaria",num(doc,"unidades_dia",{class:"w-s"})),
+    h("label",null,"Máximo por día (si la dosis es variable)",num(doc,"unidades_dia_max",{class:"w-s",placeholder:"—"})),
     h("label",null,"Capacidad por unidad",h("span",{class:"pair"},num(doc,"capacidad_valor"),sel(doc,"capacidad_unidad",capU))),
     liq?h("label",null,"Densidad (g/mL)",num(doc,"densidad",{class:"w-s"})):null,
     h("label",null,"Mercados",sel(doc,"paises",[["Ambos","España e Italia"],["España","España"],["Italia","Italia"]])),
-    h("label",null,"Estado",sel(doc,"estado",estados))),
-    h("details",{class:"more fz-sec2"},h("summary",null,"Objetivo, público y motivo"),
-      h("div",{class:"fz-cfg fz-cfg2"},area("objetivo","Objetivo de la fórmula"),area("publico","Público objetivo"),area("motivo","Motivo de la versión"+(doc.basada_en&&!doc.id?" *":"")),area("notas","Notas"))));
+    h("label",null,"Estado",sel(doc,"estado",estados)),
+    h("label",null,"Fecha",(()=>{const el=h("input",{type:"date",value:doc.fecha||""});el.addEventListener("input",()=>{doc.fecha=el.value;markDirty();});return el;})()),
+    h("label",null,"Responsable",txt(doc,"responsable",{list:"dl-equipo-fz"})),
+    h("label",null,"Basada en",sel(doc,"basada_en",[["","—"],...versionsOf(p.id).filter(x=>x.id!==doc.id).map(x=>[x.id,x.etiqueta||"Versión"])]))),
+    h("datalist",{id:"dl-equipo-fz"},EQUIPO.map(x=>h("option",{value:x}))),
+    h("div",{class:"fz-cfg fz-cfg2"},h("label",null,"Dosis diaria (texto libre, si no hay unidades por dosis)",txt(doc,"dosis_diaria_texto",{placeholder:"p. ej. 1 sobre de 25 g al día"}))),
+    h("div",{class:"fz-cfg fz-cfg2 fz-sec2"},area("motivo","Motivo del cambio"+(doc.basada_en&&!doc.id?" *":""))));
   /* composición editable */
   const lib=[...data.ingredientes].sort((a,b)=>(a.nombre||"").localeCompare(b.nombre||""));
   const tb=h("tbody");
@@ -1823,14 +1957,15 @@ function fzEditar(p,sec,v){
       h("td",{class:"fz-namecell"},h("button",{type:"button",class:"fz-tg","aria-expanded":isOpen?"true":"false",title:"Detalles técnicos",onclick:()=>{proj.fzOpen[m.id]=!isOpen;renderFicha(p);}},isOpen?"▾":"▸"),name),
       h("td",{class:"num"},num(m,"cantidad",{class:"w-q","aria-label":"Cantidad por unidad",placeholder:"—"})),
       h("td",null,sel(m,"unidad",FZ_UNID_MP,true,{"aria-label":"Unidad"})),
-      h("td",{class:"num calc","data-out":"md:"+m.id}),h("td",{class:"calc","data-out":"ma:"+m.id}),h("td",{class:"fz-del"},del)));
-    if(isOpen){const det=h("td",{colspan:"6"});
+      h("td",{class:"num calc","data-out":"md:"+m.id}),h("td",{class:"num calc","data-out":"mv:"+m.id}),h("td",{class:"calc","data-out":"ma:"+m.id}),h("td",{class:"fz-del"},del)));
+    if(isOpen){const det=h("td",{colspan:"7"});
       const f=m.ingrediente_id?findRec("ingredientes",m.ingrediente_id):null;
       ap(det,h("div",{class:"fz-det"},
         h("label",null,"Nombre comercial o patentado",txt(m,"materia_prima",{placeholder:"p. ej. MenaQ7, Omegatex 4832TG"})),
         h("label",null,"Proveedor",txt(m,"proveedor",{list:"dl-provs-fz"})),
         m.tipo!=="Excipiente"?h("label",null,"Forma química",txt(m,"forma_quimica",{placeholder:"p. ej. bisglicinato de magnesio"})):null,
         m.unidad==="mL"?h("label",null,"Densidad (g/mL)",num(m,"densidad")):null,
+        h("label",null,"Notas",txt(m,"notas",{placeholder:"Alternativas, dudas, origen del dato…"})),
         h("div",{class:"fz-ficha"},h("div",{class:"lbl"},"Ficha de ingrediente"),
           f?h("div",null,h("button",{type:"button",class:"linkbtn",onclick:()=>{openIng=f.id;location.hash="ingredientes";}},f.nombre+(f.estado_revision==="Pendiente de revisión"?" (pendiente)":"")),
               h("span",null," · "),h("button",{type:"button",class:"linkbtn mut",onclick:()=>{m.ingrediente_id="";markDirty();renderFicha(p);}},"Desvincular"))
@@ -1844,15 +1979,16 @@ function fzEditar(p,sec,v){
           h("td",null,sel(a,"nutriente",[["","Sin VRN"],...VRN_TABLA.map(x=>[x[0],x[1]])],false,{"aria-label":"Nutriente de referencia"})),
           h("td",null,h("span",{class:"pair"},num(a,"conc_valor",{class:"w-q","aria-label":"Concentración"}),sel(a,"conc_unidad",FZ_CONC,false,{"aria-label":"Unidad de concentración"}))),
           h("td",null,h("span",{class:"pair"},num(a,"dir_valor",{class:"w-q","aria-label":"Cantidad directa por unidad",title:"Solo si no conoces la concentración"}),sel(a,"dir_unidad",FZ_UNID_DIR,false,{"aria-label":"Unidad"}))),
+          h("td",null,h("span",{class:"pair"},num(a,"dir_dia_valor",{class:"w-q","aria-label":"Cantidad directa por día",title:"Solo si no conoces la concentración ni la cantidad por unidad"}),sel(a,"dir_dia_unidad",FZ_UNID_DIR,false,{"aria-label":"Unidad por día"}))),
           h("td",{class:"num calc","data-out":"adia:"+m.id+":"+a.id}),h("td",{class:"num calc","data-out":"avrn:"+m.id+":"+a.id}),
           h("td",null,h("button",{type:"button",class:"linkbtn mut",onclick:()=>{m.activos.splice(ai,1);markDirty();renderFicha(p);}},"Quitar"))));});
-        ap(det,h("div",{class:"tbl sm fz-act"},h("table",null,h("thead",null,h("tr",null,h("th",null,"Activo"),h("th",null,"Nutriente (VRN)"),h("th",null,"Concentración"),h("th",null,"o cantidad por unidad"),h("th",{class:"num"},"Por dosis diaria"),h("th",{class:"num"},"% VRN"),h("th",null,""))),at)),
-          h("button",{type:"button",class:"linkbtn",onclick:()=>{m.activos.push({id:fzId(),nombre:"",nutriente:"",conc_valor:null,conc_unidad:"%",dir_valor:null,dir_unidad:"mg"});markDirty();renderFicha(p);}},"+ Añadir activo"));}
+        ap(det,h("div",{class:"tbl sm fz-act"},h("table",null,h("thead",null,h("tr",null,h("th",null,"Activo"),h("th",null,"Nutriente (VRN)"),h("th",null,"Concentración"),h("th",null,"o cantidad por unidad"),h("th",null,"o por día"),h("th",{class:"num"},"Por dosis diaria"),h("th",{class:"num"},"% VRN"),h("th",null,""))),at)),
+          h("button",{type:"button",class:"linkbtn",onclick:()=>{m.activos.push({id:fzId(),nombre:"",nutriente:"",conc_valor:null,conc_unidad:"%",dir_valor:null,dir_unidad:"mg",dir_dia_valor:null,dir_dia_unidad:"mg"});markDirty();renderFicha(p);}},"+ Añadir activo"));}
       ap(tb,h("tr",{class:"fz-detrow"},det));}});
   const add=(tipo)=>{const id=fzId();doc.materias.push(tipo==="Excipiente"?{id,tipo,nombre:"",cantidad:null,unidad:"mg",activos:[]}
     :{id,tipo,nombre:"",ingrediente_id:"",materia_prima:"",proveedor:"",forma_quimica:"",cantidad:null,unidad:"mg",densidad:null,activos:[{id:fzId(),nombre:"",nutriente:"",conc_valor:null,conc_unidad:"%",dir_valor:null,dir_unidad:"mg"}]});
     proj.fzOpen[id]=tipo!=="Excipiente";markDirty();renderFicha(p);setTimeout(()=>{const ins=document.querySelectorAll('.fz-edit [aria-label="Materia prima"]');if(ins.length)ins[ins.length-1].focus();},0);};
-  ap(box,h("div",{class:"tbl sm fz-t fz-et"},h("table",null,h("thead",null,h("tr",null,h("th",null,"Materia prima"),h("th",{class:"num"},"Por unidad"),h("th",null,"Unidad"),h("th",{class:"num"},"Por dosis diaria"),h("th",null,"Activos aportados"),h("th",null,""))),tb)),
+  ap(box,h("div",{class:"tbl sm fz-t fz-et"},h("table",null,h("thead",null,h("tr",null,h("th",null,"Materia prima"),h("th",{class:"num"},"Por unidad"),h("th",null,"Unidad"),h("th",{class:"num"},"Por dosis diaria"),h("th",{class:"num"},"% VRN"),h("th",null,"Activos aportados"),h("th",null,""))),tb)),
     h("datalist",{id:"dl-ing-fz"},lib.map(x=>h("option",{value:x.nombre}))),
     h("datalist",{id:"dl-provs-fz"},[...data.prov_ingredientes,...data.cmo].map(x=>h("option",{value:x.empresa}))),
     h("div",{class:"fz-add"},h("button",{type:"button",class:"linkbtn",onclick:()=>add("Activo")},"+ Materia prima"),h("button",{type:"button",class:"linkbtn",onclick:()=>add("Excipiente")},"+ Excipiente")),
@@ -1862,6 +1998,7 @@ function fzEditar(p,sec,v){
 function fzPaintEdit(box,doc){const C=fzCalc(doc);const q=k=>box.querySelector('[data-out="'+k+'"]');
   for(const mc of C.materias){const m=doc.materias.find(x=>x.id===mc.id);if(!m)continue;mc.tipo=m.tipo;const am=fzMpAmounts(m,mc,doc.unidades_dia);
     const md=q("md:"+mc.id);if(md)md.replaceChildren(am.d);
+    const mv=q("mv:"+mc.id);if(mv)mv.replaceChildren(fzVrnCell(mc));
     const ma=q("ma:"+mc.id);if(ma)ma.replaceChildren(fzActList(mc,false)||"");
     for(const a of mc.activos){const d=q("adia:"+mc.id+":"+a.id),r=q("avrn:"+mc.id+":"+a.id);
       if(d)d.replaceChildren(a.dia_mg!=null?fqA(a,a.dia_mg):fzNa(a.motivo));
@@ -1880,12 +2017,13 @@ async function fzGuardar(p,D,btn,msg){const doc=D.doc;msg.textContent="";
       if(a.conc_unidad==="%"&&numOk(a.conc_valor)&&Number(a.conc_valor)>100)return err("La concentración de "+(a.nombre||m.nombre)+" supera el 100 %.");
       if(a.conc_unidad==="UI/g"&&numOk(a.conc_valor)&&a.nutriente!=="vitamina_d")return err("Las UI solo se convierten para la vitamina D ("+(a.nombre||m.nombre)+").");}
     const tot=(m.activos||[]).filter(a=>a.conc_unidad==="%"&&numOk(a.conc_valor)).reduce((s,a)=>s+Number(a.conc_valor),0);if(tot>100)return err("Los activos de "+m.nombre+" suman más del 100 %.");}
-  if(doc.basada_en&&!doc.id&&!(doc.motivo||"").trim()){const d=document.querySelector(".fz-sec2");if(d)d.open=true;return err("Explica el motivo de la versión (en «Objetivo, público y motivo»).");}
-  const t=todayISO();const F=["etiqueta","estado","fecha","responsable","objetivo","publico","paises","formato_tipo","unidades_dia","capacidad_valor","capacidad_unidad","densidad","motivo","notas","materias","basada_en"];
+  if(doc.basada_en&&!doc.id&&!(doc.motivo||"").trim()){return err("Explica el motivo del cambio.");}
+  const t=todayISO();const F=["etiqueta","estado","fecha","responsable","objetivo","publico","paises","formato_tipo","unidades_dia","capacidad_valor","capacidad_unidad","densidad","motivo","notas","materias","basada_en","dosis_diaria_texto","unidades_dia_max"];
   const payload={};for(const k of F)payload[k]=doc[k]===undefined?null:JSON.parse(JSON.stringify(doc[k]));payload.etiqueta=payload.etiqueta.trim();
   btn.disabled=true;
   try{let id=doc.id;
     if(id){const orig=findRec("formulas",id)||{};const ch={};for(const k of Object.keys(payload))if(JSON.stringify(payload[k])!==JSON.stringify(orig[k]??null))ch[k]=payload[k];
+      if(Object.keys(ch).length&&!FZ_ABIERTOS.includes(payload.estado||"Borrador")&&payload.materias){ch.calculo=fzSnapshot(Object.assign({},orig,payload));if(!orig.cerrado_fecha)ch.cerrado_fecha=t;}
       if(Object.keys(ch).length){ch.actualizado=t;ch.actualizado_por="app";await db.collection("formulas").doc(id).update(ch);logHist("formulas",id,"editar",Object.keys(ch).filter(x=>!x.startsWith("actual")));}}
     else{id=p.id+"-"+normName(payload.etiqueta).replace(/ /g,"-")+"-"+fzId().slice(0,4);
       await db.collection("formulas").doc(id).set(Object.assign(payload,{formato:payload.formato_tipo||"",proyecto_id:p.id,ingredientes:[],creado:t,creado_ts:new Date().toISOString(),creado_por:"app",actualizado:t,actualizado_por:"app"}));
@@ -1901,7 +2039,7 @@ async function fzCambiarEstado(f,estado){if(FZD[f.id]&&FZD[f.id].dirty){alertMsg
   try{await db.collection("formulas").doc(f.id).update(ch);logHist("formulas",f.id,"estado: "+estado,Object.keys(ch).filter(k=>!k.startsWith("actual")));}catch(e){alertMsg("No se pudo cambiar el estado.");}}
 /* Elementos comparables de una versión (antigua o del Formulador) */
 function verItems(v){if(!v)return [];if(!v.materias)return v.ingredientes||[];
-  const C=!FZ_ABIERTOS.includes(v.estado||"Borrador")&&v.calculo?v.calculo:fzCalc(v);const out=[];
+  const C=fzCalc(v);const out=[];
   for(const m of v.materias){const mc=C.materias.find(x=>x.id===m.id)||{activos:[]};
     if(m.tipo==="Excipiente"){out.push({key:"exc:"+normName(m.nombre),nombre:(m.nombre||"Excipiente")+" (excipiente)",materia_prima:m.materia_prima||m.nombre,proveedor:m.proveedor,cantidad:mc.raw_mg,unidad_cantidad:"mg",dosis_diaria:null,unidad_dosis:"mg"});continue;}
     for(const a of mc.activos){const v2=a.nutriente&&VRN_MAP[a.nutriente];const u=v2?v2.u:"mg";const conv=x=>x==null?null:Math.round((u==="µg"?x*1000:x)*1000)/1000;
@@ -2077,8 +2215,28 @@ function fCmo(p,sec){
     h("div",{class:"ag-sec"},"Costes"),h("div",{class:"empty"},"En standby. El análisis de costes de fabricación se añadirá más adelante."));
 }
 function fPackaging(p,sec){
+  const mats=data.materiales_pack.filter(m=>m.proyecto_id===p.id);
+  ap(sec,h("h3",null,"Packaging"),h("p",{style:"margin:-6px 0 0;color:var(--muted);font-size:13.5px"},"Materiales de acondicionamiento: quién los fabrica, quién los aporta, coste por unidad de la última compra y presupuestos adjuntos."));
+  for(const nv of NIVELES_PACK){const L=TIPOS_MAT_PACK[nv];const ix=x=>{const k=L.indexOf(x);return k<0?99:k;};
+    const rows=mats.filter(m=>(m.nivel||"Primario")===nv).sort((a,b)=>ix(a.material)-ix(b.material)||(a.material||"").localeCompare(b.material||""));
+    const ej=nv==="Primario"?"tarro, tapa, pildorero, stick, sobre…":"estuche, etiqueta, prospecto, caja de transporte…";
+    const nuestros=rows.filter(m=>m.aporta!=="CMO");const tot=nuestros.filter(m=>numOk(m.coste_unidad)).reduce((a,m)=>a+Number(m.coste_unidad),0);const sinCoste=nuestros.filter(m=>!numOk(m.coste_unidad)).length;
+    const eu=v=>Number(v).toLocaleString("es-ES",{minimumFractionDigits:2,maximumFractionDigits:4})+" €";
+    ap(sec,h("div",{class:"ag-sec"},"Packaging "+nv.toLowerCase()),
+      rows.length?h("div",{class:"tbl sm"},h("table",{style:"min-width:820px"},h("thead",null,h("tr",null,h("th",null,"Material"),h("th",null,"Fabricante / proveedor"),h("th",null,"Lo aporta"),h("th",{class:"num"},"€/unidad (última compra)"),h("th",null,"Última compra"),h("th",null,"Presupuestos"),h("th",null,""))),
+        h("tbody",null,rows.map(m=>{const adj=m.adjuntos||[];return h("tr",null,
+          h("td",null,h("div",{style:"font-weight:600"},m.material||"—"),m.descripcion?h("div",{class:"fz-s"},m.descripcion):null),
+          h("td",null,m.proveedor||"—"),
+          h("td",null,m.aporta?h("span",{class:"chip "+(m.aporta==="CMO"?"":"sage")},m.aporta):"—"),
+          h("td",{class:"num"},numOk(m.coste_unidad)?eu(m.coste_unidad):"—"),
+          h("td",null,[m.fecha_compra?fdate(m.fecha_compra):"",numOk(m.cantidad_compra)?Number(m.cantidad_compra).toLocaleString("es-ES")+" uds":""].filter(Boolean).join(" · ")||"—"),
+          h("td",null,adj.length?h("div",{style:"display:flex;flex-direction:column;gap:2px"},adj.map(a=>{const href=a.asset_id?"/_blob/"+a.asset_id:safeUrl(a.url);return href?h("a",{href,target:"_blank",rel:"noopener",style:"font-size:13px"},a.nombre||"Documento"):h("span",null,a.nombre||"Documento");})):h("span",{style:"color:var(--muted);font-size:13px"},"Sin adjuntar")),
+          h("td",null,h("button",{type:"button",class:"linkbtn",onclick:()=>openForm("materiales_pack",m)},canWrite?"Editar y adjuntar":"Ver")));}))))
+        :h("div",{class:"empty"},"Aún no hay materiales de packaging "+nv.toLowerCase()+" ("+ej+")."),
+      nuestros.length?h("div",{class:"fz-note"},"Coste de lo que aporta Viteba: "+eu(tot)+" por unidad de producto"+(sinCoste?" (faltan "+sinCoste+" materiales sin coste)":"")+"."):null,
+      canWrite?h("div",null,h("button",{type:"button",class:"linkbtn",onclick:()=>openForm("materiales_pack",null,{nivel:nv,aporta:"Viteba"},{proyecto_id:p.id})},"+ Añadir material de packaging "+nv.toLowerCase())):null);}
   const rel=data.packaging.filter(c=>mentions(c.proyectos,p.nombre));
-  ap(sec,h("h3",null,"Packaging"),
+  ap(sec,h("div",{class:"ag-sec"},"Proveedores de packaging vinculados"),
     rel.length?h("div",{class:"grid"},rel.map(c=>h("article",{class:"box"},h("div",{class:"chips"},estadoChip(c.estado),c.tipo?h("span",{class:"chip sage"},c.tipo):null),h("h3",null,c.empresa),h("p",null,(c.materiales||[]).join(", ")),h("div",{class:"foot"},h("span",null,c.moq?"MOQ: "+c.moq:""),h("button",{type:"button",class:"linkbtn",onclick:()=>openForm("packaging",c)},"Ver")))))
       :h("div",{class:"empty"},"Ningún proveedor de packaging vinculado. Escribe el nombre del proyecto en el campo «Proyectos» del proveedor."),
     canWrite?h("div",null,h("button",{type:"button",class:"linkbtn",onclick:()=>openForm("packaging",null,{proyectos:p.nombre,estado:"Nuevo contacto"})},"Añadir proveedor de packaging")):null);
@@ -2098,13 +2256,20 @@ const fdmy=s=>{if(!s)return "—";const m=String(s).slice(0,10).split("-");retur
 const notAna=r=>r&&!/^ana heredia$/i.test(String(r).trim());
 function histEventos(p){
   const ev=[];const own=data.eventos_proyecto.filter(e=>e.proyecto_id===p.id);
-  for(const e of own)ev.push({ts:e.ts||e.fecha,fase:e.fase,tipo:e.tipo,tarea:e.tarea,resp:e.responsable,detalle:e.detalle});
+  /* Pasos: solo cuentan los que están marcados ahora (Completado o No aplica), una vez cada uno y con la fecha del último marcado.
+     Al desmarcar un paso desaparece del historial; los registros de reabrir, añadir o modificar pasos no se muestran. */
+  const estados=new Map();for(const d of data.pasos_fase.filter(d=>d.proyecto_id===p.id))for(const x of d.pasos||[])estados.set(nrmF(d.fase)+"|"+x.id,x);
+  const best=new Map();
+  for(const e of own){if(!e.paso_id){if(e.tipo)ev.push({ts:e.ts||e.fecha,fase:e.fase,tipo:e.tipo,tarea:e.tarea,resp:e.responsable,detalle:e.detalle});continue;}
+    if(e.tipo!=="Completado"&&e.tipo!=="No aplica")continue;const k=nrmF(e.fase)+"|"+e.paso_id;const x=estados.get(k);
+    if(!x||x.estado!==e.tipo)continue;const pr=best.get(k);if(!pr||String(e.ts||e.fecha)>String(pr.ts||pr.fecha))best.set(k,e);}
+  for(const e of best.values())ev.push({ts:e.ts||e.fecha,fase:e.fase,tipo:e.tipo,tarea:(estados.get(nrmF(e.fase)+"|"+e.paso_id)||{}).texto||e.tarea,resp:e.responsable,detalle:""});
   /* Cambios de fase registrados */
   for(const c of data.cambios_fase.filter(c=>c.proyecto_id===p.id)){
     const tipo=c.tipo==="Lanzado"?"Lanzado":c.tipo==="Retroceso"?"Vuelta de fase":"Cambio de fase";
     ev.push({ts:c.creado_ts||c.fecha,fase:c.tipo==="Lanzado"?c.de:c.a,tipo,tarea:c.tipo==="Lanzado"?"Fecha efectiva de lanzamiento: "+fdmy(c.fecha):faseLabel(c.de)+" → "+faseLabel(c.a),resp:c.responsable,detalle:c.decision});}
   /* Pasos completados o «No aplica» antes de que existiera este registro: se usa la fecha guardada en el paso */
-  const conEv=new Set(own.map(e=>nrmF(e.fase)+"|"+e.paso_id));
+  const conEv=new Set(best.keys());
   for(const d of data.pasos_fase.filter(d=>d.proyecto_id===p.id))
     for(const x of d.pasos||[])if((x.estado==="Completado"||x.estado==="No aplica")&&x.fecha&&!conEv.has(nrmF(d.fase)+"|"+x.id))
       ev.push({ts:x.fecha,fase:d.fase,tipo:x.estado==="Completado"?"Completado":"No aplica",tarea:x.texto,resp:x.datos&&x.datos.qa_responsable&&x.estado==="Completado"?x.datos.qa_responsable:""});
@@ -2263,6 +2428,9 @@ function openForm(col,doc,pre,extra){
   const dl=h("datalist",{id:"dl-marcas"},data.competidores.map(c=>h("option",{value:c.marca})));body.append(dl);
   body.append(h("datalist",{id:"dl-cmos"},data.cmo.map(c=>h("option",{value:c.empresa}))));
   body.append(h("datalist",{id:"dl-proyectos"},data.pipeline.map(x=>h("option",{value:x.nombre}))));
+  if(col==="materiales_pack"){body.append(h("datalist",{id:"dl-tipos-mat-pack"},[...new Set([...TIPOS_MAT_PACK.Primario,...TIPOS_MAT_PACK.Secundario])].map(x=>h("option",{value:x}))),
+    h("datalist",{id:"dl-provs-pack"},[...data.packaging,...data.cmo].map(x=>h("option",{value:x.empresa}))));}
+  if(col==="estudios"||col==="claims"){const pid=(doc&&doc.proyecto_id)||(extra&&extra.proyecto_id)||(proj&&proj.id);body.append(h("datalist",{id:"dl-ing-est"},estIngs(pid).map(x=>h("option",{value:x}))));}
   if(s.docs){const box=h("div",{class:"full adj",id:"adj-box"});body.append(box);renderAdj(col,doc,box);}
   $("dlg").showModal();
 }
