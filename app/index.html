@@ -688,14 +688,28 @@ html,body{overflow-x:clip}
   <section id="v-cmo" data-view="cmo" hidden>
     <div class="bar">
       <div><h2>Fabricantes (CMO)</h2><p>Todos los fabricantes que vas conociendo: ferias, llamadas, correos o web. Apunta formatos, MOQ y en qué punto está cada uno, y adjunta brochures, catálogos y cotizaciones. También puedes pegar una firma de correo o una foto de una tarjeta en el chat del Proyecto y pedir que lo dé de alta.</p></div>
-      <button class="primary w" data-new="cmo">Añadir fabricante</button>
+      <button class="primary w" data-new="cmo" id="pc-new">Añadir fabricante</button>
+      <button class="primary w" data-new="cmo_benchmark" id="cb-new" hidden>Añadir al benchmark</button>
     </div>
-    <div class="filters">
-      <input type="search" id="pc-q" placeholder="Buscar: empresa, formato, proyecto, contacto…" aria-label="Buscar fabricante">
-      <select id="pc-est" aria-label="Estado"><option value="">Todos los estados</option></select>
-      <select id="pc-org" aria-label="Origen"><option value="">Cualquier origen</option></select>
+    <div class="ptabs fz-sub" role="tablist" aria-label="Vista de fabricantes" style="margin-bottom:14px">
+      <button type="button" class="ptab" role="tab" id="cm-t-fichas" data-cmsub="fichas" aria-selected="true">Fichas</button>
+      <button type="button" class="ptab" role="tab" id="cm-t-benchmark" data-cmsub="benchmark" aria-selected="false">Benchmark</button>
     </div>
-    <div class="grid" id="cmo-grid"></div>
+    <div id="cm-fichas">
+      <div class="filters">
+        <input type="search" id="pc-q" placeholder="Buscar: empresa, formato, proyecto, contacto…" aria-label="Buscar fabricante">
+        <select id="pc-est" aria-label="Estado"><option value="">Todos los estados</option></select>
+        <select id="pc-org" aria-label="Origen"><option value="">Cualquier origen</option></select>
+      </div>
+      <div class="grid" id="cmo-grid"></div>
+    </div>
+    <div id="cm-benchmark" hidden>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:13.5px">Comparativa de fabricantes ordenada por ranking. Pulsa una fila para editarla; si el fabricante ya tiene ficha, ábrela desde la última columna.</p>
+      <div class="filters">
+        <input type="search" id="cb-q" placeholder="Buscar: CDMO, localización, formato…" aria-label="Buscar en el benchmark">
+      </div>
+      <div id="cb-body"></div>
+    </div>
   </section>
 
   <section id="v-packaging" data-view="packaging" hidden>
@@ -925,6 +939,13 @@ const SCHEMAS={
   eventos_proyecto:{name:"registro del historial",key:"tarea",fields:[]},
   concepto_producto:{name:"concepto de producto",key:"proyecto_id",fields:[]},
   benchmarks:{name:"benchmark",key:"titulo",fields:[]},
+  cmo_benchmark:{name:"CDMO del benchmark",key:"empresa",fields:[
+    {k:"ranking",l:"Ranking",t:"num",req:1},{k:"empresa",l:"CDMO",t:"text",req:1,list:"cmos"},
+    {k:"ubicacion",l:"Localización",t:"text"},{k:"web",l:"Web",t:"url"},
+    {k:"moq",l:"MOQ / Flexibilidad",t:"text",full:1},
+    {k:"formatos",l:"Formatos de interés (separados por comas)",t:"list",full:1},
+    {k:"id_rd",l:"I+D",t:"select",o:["Sí","No"]},
+    {k:"notas",l:"Notas",t:"area",full:1}]},
   fabricaciones:{name:"fabricación",key:"lote",fields:[
     {k:"cmo",l:"CMO fabricante",t:"text",list:"cmos",full:1},{k:"lead_time",l:"Lead time de fabricación",t:"text",ph:"p. ej. 8 semanas"},
     {k:"fecha_fabricacion",l:"Fecha de fabricación",t:"date"},{k:"fecha_liberacion",l:"Fecha de liberación",t:"date"},
@@ -962,9 +983,9 @@ const TABS=["pipeline","radar","competidores","tendencias","ingredientes","cmo",
 let provSub="packaging";
 const data={};COLS.forEach(c=>data[c]=[]);
 const all={};COLS.forEach(c=>all[c]=[]);
-const COL_LABEL={materiales_pack:"Material de acondicionamiento",claims:"Claim",estudios:"Estudio clínico",eventos_proyecto:"Registro del historial",benchmarks:"Benchmark",fabricaciones:"Fabricación",concepto_producto:"Concepto de producto",stage_gate:"Criterios de fase (sistema anterior)",pasos_fase:"Pasos de fase",cambios_fase:"Cambio de fase",formulas:"Versión de fórmula",propuestas_cmo:"Propuesta de CMO",documentos:"Documento",formulacion_proyecto:"Estado de formulación",pipeline:"Proyecto",radar:"Producto del radar",competidores:"Competidor",tendencias:"Tendencia",ingredientes:"Ingrediente",cmo:"Fabricante",packaging:"Proveedor de packaging",prov_ingredientes:"Proveedor de ingredientes",comites:"Sesión del comité",agenda:"Punto de la agenda",acuerdos:"Acuerdo"};
-const COL_TAB={pipeline:"pipeline",radar:"radar",competidores:"competidores",tendencias:"tendencias",ingredientes:"ingredientes",cmo:"cmo",packaging:"packaging",prov_ingredientes:"packaging",comites:"comite",agenda:"comite",acuerdos:"comite"};
-const COL_SECCION={formulas:"Estado del pipeline",propuestas_cmo:"CMO y packaging",documentos:"Estado del pipeline",pipeline:"Estado del pipeline",radar:"Novedades de la competencia",competidores:"Novedades de la competencia",tendencias:"Tendencias e ingredientes",ingredientes:"Tendencias e ingredientes",cmo:"CMO y packaging",packaging:"CMO y packaging",prov_ingredientes:"CMO y packaging"};
+const COL_LABEL={cmo_benchmark:"CDMO del benchmark",materiales_pack:"Material de acondicionamiento",claims:"Claim",estudios:"Estudio clínico",eventos_proyecto:"Registro del historial",benchmarks:"Benchmark",fabricaciones:"Fabricación",concepto_producto:"Concepto de producto",stage_gate:"Criterios de fase (sistema anterior)",pasos_fase:"Pasos de fase",cambios_fase:"Cambio de fase",formulas:"Versión de fórmula",propuestas_cmo:"Propuesta de CMO",documentos:"Documento",formulacion_proyecto:"Estado de formulación",pipeline:"Proyecto",radar:"Producto del radar",competidores:"Competidor",tendencias:"Tendencia",ingredientes:"Ingrediente",cmo:"Fabricante",packaging:"Proveedor de packaging",prov_ingredientes:"Proveedor de ingredientes",comites:"Sesión del comité",agenda:"Punto de la agenda",acuerdos:"Acuerdo"};
+const COL_TAB={cmo_benchmark:"cmo",pipeline:"pipeline",radar:"radar",competidores:"competidores",tendencias:"tendencias",ingredientes:"ingredientes",cmo:"cmo",packaging:"packaging",prov_ingredientes:"packaging",comites:"comite",agenda:"comite",acuerdos:"comite"};
+const COL_SECCION={cmo_benchmark:"CMO y packaging",formulas:"Estado del pipeline",propuestas_cmo:"CMO y packaging",documentos:"Estado del pipeline",pipeline:"Estado del pipeline",radar:"Novedades de la competencia",competidores:"Novedades de la competencia",tendencias:"Tendencias e ingredientes",ingredientes:"Tendencias e ingredientes",cmo:"CMO y packaging",packaging:"CMO y packaging",prov_ingredientes:"CMO y packaging"};
 const recTitle=(col,d)=>!d?"—":col==="radar"?(d.marca+" · "+d.producto):col==="formulas"?(((data.pipeline.find(p=>p.id===d.proyecto_id)||{}).nombre||"Proyecto")+" · "+(d.etiqueta||"versión")):col==="propuestas_cmo"?("Propuesta "+(((data.cmo.find(c=>c.id===d.cmo_id)||{}).empresa)||"de CMO")+(d.referencia?" · "+d.referencia:"")):(d[SCHEMAS[col].key]||d.nombre||d.titulo||d.empresa||d.id);
 const todayISO=()=>new Date().toISOString().slice(0,10);
 function nextComite(){const t=todayISO();const c=data.comites.filter(x=>x.estado!=="Celebrado"&&(x.fecha||"")>=t).sort((a,b)=>a.fecha.localeCompare(b.fecha));return c[0]||null;}
@@ -989,6 +1010,7 @@ const SUBS={mercado:[["radar","Radar de competencia"],["competidores","Competido
   proveedores:[["cmo","Fabricantes (CMO)"],["packaging","Packaging"],["proveedores-ingredientes","Ingredientes"]]};
 function showTab(){let t=(location.hash||"#pipeline").slice(1);if(t==="mercado")t="radar";
   if(t==="proveedores"||t==="packaging"){t="packaging";provSub="packaging";setProvSub();}
+  if(t==="cmo-benchmark"){t="cmo";cmoSub="benchmark";setCmoSub();}
   if(t==="proveedores-ingredientes"){t="packaging";provSub="ingredientes";setProvSub();}const tab=TABS.includes(t)?t:"pipeline";
   const g=GROUP[tab]||tab;
   document.querySelectorAll("[data-view]").forEach(s=>s.hidden=s.dataset.view!==tab);
@@ -996,6 +1018,10 @@ function showTab(){let t=(location.hash||"#pipeline").slice(1);if(t==="mercado")
   const st=$("subtabs");if(!st)return;const subs=SUBS[g];st.hidden=!subs;st.replaceChildren();
   if(subs){const cur=tab==="packaging"&&provSub==="ingredientes"?"proveedores-ingredientes":tab;
     subs.forEach(([k,l])=>st.append(h("a",{href:"#"+k,class:"ptab","aria-current":k===cur?"page":null},l)));}}
+let cmoSub="fichas";
+function setCmoSub(){["fichas","benchmark"].forEach(k=>{const on=cmoSub===k;const b=document.getElementById("cm-t-"+k);if(b)b.setAttribute("aria-selected",on?"true":"false");const v=document.getElementById("cm-"+k);if(v)v.hidden=!on;});
+  const a=$("pc-new"),b=$("cb-new");if(a)a.hidden=cmoSub!=="fichas";if(b)b.hidden=cmoSub!=="benchmark";}
+document.querySelectorAll("[data-cmsub]").forEach(b=>b.addEventListener("click",()=>{cmoSub=b.dataset.cmsub;setCmoSub();}));
 function setProvSub(){["packaging","ingredientes"].forEach(k=>{const on=provSub===k;const b=document.getElementById("pv-t-"+k);if(b)b.setAttribute("aria-selected",on?"true":"false");const v=document.getElementById("pv-"+k);if(v)v.hidden=!on;});}
 document.querySelectorAll("[data-sub]").forEach(b=>b.addEventListener("click",()=>{provSub=b.dataset.sub;setProvSub();}));
 addEventListener("hashchange",showTab);showTab();
@@ -1226,6 +1252,25 @@ function estadoChip(e){if(!e)return null;const c=e==="Homologado"?"ok":e==="Desc
 const PROV_UI={cmo:{q:"pc-q",est:"pc-est",org:"pc-org",grid:"cmo-grid",vacio:"Aún no hay fabricantes. Añade el primero o pide en el chat del Proyecto que dé de alta uno a partir de un correo o una tarjeta."},
   packaging:{q:"pp-q",tipo:"pp-tipo",tipoK:"tipo",tipoO:TIPOS_PACK,tipoL:"Todos los tipos",est:"pp-est",org:"pp-org",grid:"packaging-grid",vacio:"Aún no hay proveedores de packaging. Añade el primero o pide en el chat del Proyecto que dé de alta uno a partir de un correo o una tarjeta."},
   prov_ingredientes:{q:"pi-q",tipo:"pi-tipo",tipoK:"rol",tipoO:ROLES_ING,tipoL:"Fabricante o distribuidor",est:"pi-est",org:"pi-org",grid:"prov_ingredientes-grid",vacio:"Aún no hay proveedores de ingredientes. Añade el primero o pide en el chat del Proyecto que dé de alta uno a partir de un correo, una tarjeta o un catálogo."}};
+function cmoDe(name){const n=nrmF(name);if(!n)return null;
+  return data.cmo.find(c=>{const e=nrmF(c.empresa);return e&&(e===n||e.includes(n)||n.includes(e));})||null;}
+function renderCmoBench(){const box=$("cb-body");if(!box)return;box.replaceChildren();
+  if(!loaded.cmo_benchmark){box.append(h("div",{class:"empty"},"Cargando…"));return;}
+  if(!data.cmo_benchmark.length){box.append(h("div",{class:"notice"},"Aún no hay fabricantes en el benchmark. Añade el primero o pide en el chat del Proyecto que suba una comparativa."));return;}
+  const q=$("cb-q").value.trim().toLowerCase();
+  const rows=data.cmo_benchmark.filter(r=>!q||[r.empresa,r.ubicacion,r.moq,(r.formatos||[]).join(" "),r.notas].join(" ").toLowerCase().includes(q))
+    .sort((a,b)=>(a.ranking??999)-(b.ranking??999)||(a.empresa||"").localeCompare(b.empresa||""));
+  if(!rows.length){box.append(h("div",{class:"notice"},"Ningún fabricante coincide con la búsqueda."));return;}
+  const tb=h("tbody",null,rows.map(r=>{const url=safeUrl(r.web),f=cmoDe(r.empresa);
+    return h("tr",{style:"cursor:pointer",title:"Editar",onclick:()=>openForm("cmo_benchmark",r)},
+      h("td",{class:"num"},r.ranking??"—"),
+      h("td",null,h("strong",null,url?h("a",{href:url,target:"_blank",rel:"noopener",onclick:e=>e.stopPropagation()},r.empresa):r.empresa),r.notas?h("div",{style:"font-size:12px;color:var(--muted);margin-top:2px"},r.notas):null),
+      h("td",null,r.ubicacion||"—"),h("td",null,r.moq||"—"),
+      h("td",null,(r.formatos||[]).length?h("span",{class:"chips"},(r.formatos||[]).map(x=>h("span",{class:"chip"},x))):"—"),
+      h("td",null,r.id_rd||"—"),
+      h("td",null,f?h("button",{type:"button",class:"linkbtn",onclick:e=>{e.stopPropagation();openForm("cmo",f);}},"Ver ficha"):
+        canWrite?h("button",{type:"button",class:"linkbtn mut",onclick:e=>{e.stopPropagation();openForm("cmo",null,{empresa:r.empresa,ubicacion:r.ubicacion||"",web:r.web||"",formatos:r.formatos||[],moq:r.moq||""});}},"Dar de alta"):"—"));}));
+  box.append(h("div",{class:"tbl"},h("table",null,h("thead",null,h("tr",null,h("th",{class:"num"},"Ranking"),h("th",null,"CDMO"),h("th",null,"Localización"),h("th",null,"MOQ / Flexibilidad"),h("th",null,"Formatos de interés"),h("th",null,"I+D"),h("th",null,"Ficha CMO"))),tb)));}
 function renderProv(col){
   const ui=PROV_UI[col],g=$(ui.grid);g.replaceChildren();
   fillSelect($(ui.est),ESTADOS_PROV,"Todos los estados");fillSelect($(ui.org),ORIGENES,"Cualquier origen");
@@ -2387,7 +2432,8 @@ $("btn-export").addEventListener("click",async()=>{const btn=$("btn-export");
     await dl.save({filename:"viteba-desarrollo-producto_"+todayISO()+".json",data:JSON.stringify(out,null,1)});btn.textContent="Exportado";setTimeout(()=>btn.textContent="Exportar",2500);}
   catch(e){btn.textContent=e&&e.code==="declined"?"Exportar":"No se pudo exportar";setTimeout(()=>btn.textContent="Exportar",2500);}});
 
-function render(){renderHeader();renderPipeline();renderPend();renderRadar();renderComp();renderTend();renderIng();renderProv("cmo");renderProv("packaging");renderProv("prov_ingredientes");renderComite();if($("trash").open)renderTrash();}
+function render(){renderHeader();renderPipeline();renderPend();renderRadar();renderComp();renderTend();renderIng();renderProv("cmo");renderProv("packaging");renderProv("prov_ingredientes");renderCmoBench();renderComite();if($("trash").open)renderTrash();}
+$("cb-q").addEventListener("input",()=>renderCmoBench());
 ["pc-q","pc-est","pc-org"].forEach(id=>$(id).addEventListener("input",()=>renderProv("cmo")));
 ["pp-q","pp-tipo","pp-est","pp-org"].forEach(id=>$(id).addEventListener("input",()=>renderProv("packaging")));
 ["pi-q","pi-tipo","pi-est","pi-org"].forEach(id=>$(id).addEventListener("input",()=>renderProv("prov_ingredientes")));
