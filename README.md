@@ -1,26 +1,30 @@
 # Viteba · Desarrollo de Producto
 
-Control de versiones de la aplicación de desarrollo de producto de Viteba (pipeline, radar de competencia, ingredientes, proveedores y Comité de Nuevos Productos).
+Versión web (demo) de la aplicación de desarrollo de producto de Viteba: pipeline, mercado, ingredientes, proveedores y Comité de Nuevos Productos.
 
-La aplicación vive en Claude: https://claude.ai/artifact/GGqkBpi7gFHint23ZTKnef. Sigue siendo la fuente de verdad. Este repositorio guarda copias con historial; no se ejecuta desde aquí.
+**Web:** https://vitebamarketing.github.io/desarrollo-producto/
 
-## Qué hay en el repo
+La aplicación original vive en Claude: https://claude.ai/artifact/GGqkBpi7gFHint23ZTKnef
 
-| Carpeta | Contenido |
+## Cómo está montado
+
+| Archivo | Qué es |
 |---|---|
-| `app/index.html` | Código de la aplicación. Cada commit es una versión publicada. |
-| `data/<colección>.json` | Copia de los datos de cada colección, sin los registros archivados (papelera). |
+| `app/index.html` | Copia exacta del código de la app de Claude. Cada commit es una versión publicada. |
+| `index.html` | La misma app con una sola línea añadida, que carga `runtime.js`. Se genera con `scripts/build_web.py`. |
+| `runtime.js` | Sustituye el entorno de Claude: pantalla de acceso, datos, descargas y adjuntos. |
+| `data.enc` | Datos de la app cifrados (AES-256-GCM). Solo se descifran con la contraseña de acceso. |
 
-## Qué no hay en el repo
+## Datos y privacidad
 
-- **Costes** (`costes`): la colección es privada en la app y no se sube aquí.
-- **Documentos adjuntos** (brochures, catálogos, cotizaciones y PDF de los decks): se quedan en la app. En los datos solo aparece la referencia.
-- **PowerPoint de los comités**: siguen en el Proyecto de Claude (`claude/comites/AAAA-MM/`).
-
-## Historial
-
-El historial empieza el 23/11/2026, con las copias de seguridad que había en el Proyecto. Las copias anteriores (09/11, 12/11 y 16/11) siguen en el Proyecto, en `claude/backups/`.
+- Los datos están cifrados: sin la contraseña no se pueden leer, aunque el repositorio sea público.
+- La colección **costes** no se incluye nunca.
+- Es una demo: los cambios que hace cada persona se guardan solo en su navegador y no se comparten.
+- Los documentos adjuntos (brochures, cotizaciones, PDF de decks) siguen en la app de Claude.
 
 ## Cómo se actualiza
 
-Cada vez que Claude cambia la app, se hace un commit con el código nuevo y un mensaje que explica el cambio. Los datos se actualizan cuando se pide una copia («actualiza el repo» o «haz copia de los datos»).
+1. Se copia el código del artefacto de Claude en `app/index.html`.
+2. `python3 scripts/build_web.py` genera `index.html`.
+3. Para refrescar los datos: «Exportar» en la app de Claude y `python3 scripts/cifrar_datos.py exportacion.json CONTRASEÑA`. La exportación en claro no se sube nunca.
+4. Commit y push: GitHub Pages publica la web en uno o dos minutos.

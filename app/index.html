@@ -140,6 +140,34 @@ details.more summary{cursor:pointer;font-weight:600;font-size:13.5px;color:var(-
 .adj-add select,.adj-add input{font:inherit;font-size:13.5px;font-weight:400;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-width:0}
 .adj-add input[type=url]{flex:1 1 220px}.adj-add input[type=text]{flex:0 1 180px}
 .adj-or{font-size:12.5px;color:var(--muted)}
+/* tarjetas de proveedores: mismo tamaño y estructura */
+#cmo-grid,#packaging-grid,#prov_ingredientes-grid{grid-auto-rows:1fr}
+.pbox{gap:10px}
+.pbox .pc-top{min-height:24px}
+.pbox h3{min-width:0}.pc-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc-loc{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:-6px}
+.pc-tags{min-height:56px}
+.pc-contact{height:82px;flex:none;margin-top:auto;overflow:hidden}
+.box.pbox .foot{margin-top:0}
+.pc-line{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc-empty{font-size:12.5px;color:var(--muted)}
+/* visor de documentos y vista de ficha */
+#docv{width:min(1000px,calc(100vw - 32px));height:calc(100vh - 48px)}
+.dv-wrap{display:flex;flex-direction:column;height:100%;max-height:calc(100vh - 50px)}
+#docv .dv-wrap{height:100%}
+.dv-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.dv-h>span:first-child{min-width:0;overflow-wrap:anywhere}
+.dv-act{display:flex;gap:8px;flex:none;font-family:inherit;font-size:14px;letter-spacing:0}
+.dv-body{flex:1;overflow:auto;background:var(--bg);padding:16px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.dv-body canvas,.dv-body img{max-width:100%;height:auto;box-shadow:0 1px 4px rgba(0,0,0,.18);background:#fff}
+.dv-info{font-size:12.5px;color:var(--muted)}
+.vf-body{padding:16px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:18px}
+.vf-sec h4{margin:0 0 8px;font-size:13px;color:var(--muted);font-weight:700}
+.vf-dl{display:grid;grid-template-columns:minmax(120px,max-content) minmax(0,1fr);gap:6px 16px;margin:0;font-size:14px}
+.vf-dl dt{color:var(--muted)}.vf-dl dd{margin:0;overflow-wrap:anywhere}
+.vf-notas{white-space:pre-wrap;font-size:14px;margin:0}
+.vf-meta{font-size:12px;color:var(--muted)}
+@media (max-width:560px){.vf-dl{grid-template-columns:1fr;gap:2px}.vf-dl dd{margin-bottom:8px}}
 .attn{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:6px 10px;margin-bottom:8px}
 .attn-t{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .attn-items{display:flex;flex-wrap:wrap;align-items:center}
@@ -482,6 +510,89 @@ html,body{overflow-x:clip}
 .cp-nueva input{font:inherit;font-size:14px;padding:8px 11px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-width:0;width:220px}
 .conc-acts{display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
 .conc-acts .err{margin-right:auto}
+/* Historial · Gantt */
+.gt-top{display:flex;justify-content:space-between;align-items:flex-end;gap:10px 16px;flex-wrap:wrap}
+.gt-top h3{margin:0}.gt-top p{margin:2px 0 0;font-size:13px;color:var(--muted);max-width:70ch}
+.gt-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.gt-tools>button{font-size:13px;padding:5px 11px;font-weight:500}
+.gt-seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.gt-seg button{border:0;border-radius:0;background:transparent;font-size:13px;padding:5px 11px;font-weight:500}
+.gt-seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.gt-leg{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:12px 0 8px}
+.gt-leg span{display:inline-flex;align-items:center;gap:6px}
+.gt-leg i{display:inline-block;flex:none}
+.lg-plan{width:20px;height:10px;border-radius:3px;background:color-mix(in srgb,var(--muted) 14%,transparent);border:1px solid color-mix(in srgb,var(--muted) 50%,transparent)}
+.lg-real{width:20px;height:5px;border-radius:3px;background:var(--ok)}
+.lg-mk{width:8px;height:8px;background:var(--ink);transform:rotate(45deg)}
+.lg-hoy{width:2px;height:12px;background:var(--bad);opacity:.75}
+.lg-late{width:7px;height:7px;border-radius:50%;background:var(--bad)}
+.lg-auto{width:14px;height:14px;border-radius:4px;border:1.5px solid var(--ok);color:var(--ok);font-size:10px;font-style:normal;display:grid!important;place-items:center;line-height:1}
+.gt{--lw:340px;border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden;contain:inline-size;max-width:100%}
+.gt-sc{overflow-x:auto;overscroll-behavior-x:contain;cursor:grab}
+.gt-sc.drag{cursor:grabbing;user-select:none}
+.gt-sc:focus-visible{outline:2px solid var(--sage);outline-offset:-2px}
+.gt-nav{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.gt-nav button{border:0;border-radius:0;background:transparent;font-size:13px;padding:5px 11px;font-weight:500;min-width:36px}
+.gt-nav button+button{border-left:1px solid var(--line)}
+.gt-nav button:hover,.gt-seg button:not([aria-pressed="true"]):hover{background:var(--soft)}
+.gt-ed{flex:none;margin-left:auto;font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.gt-ed:hover{background:var(--soft)}
+.gt-l .gt-tg{flex:1}
+[data-tip]{cursor:pointer}
+.gt-pop{position:fixed;z-index:50;max-width:260px;padding:7px 10px;border-radius:8px;background:var(--ink);color:var(--panel);font-size:12.5px;line-height:1.4;box-shadow:0 4px 14px rgba(0,0,0,.18);pointer-events:none}
+.gt-pop-h{font-weight:600;margin-bottom:1px}
+.gt-in{position:relative;width:max-content;min-width:100%}
+.gt-row{display:grid;grid-template-columns:var(--lw) auto;border-bottom:1px solid var(--line)}
+.gt-row:last-of-type{border-bottom:0}
+.gt-l{position:sticky;left:0;z-index:3;background:var(--panel);border-right:1px solid var(--line);padding:6px 10px;display:flex;align-items:center;min-width:0}
+.gt-t{position:relative;width:var(--tw);min-height:38px;background-image:repeating-linear-gradient(to right,color-mix(in srgb,var(--line) 60%,transparent) 0 1px,transparent 1px var(--wk));background-position:var(--wo) 0}
+.gt-hd .gt-l{font-size:11.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.gt-hd .gt-t{height:46px;background:none}
+.gt-in.mes .gt-t{background-image:repeating-linear-gradient(to right,color-mix(in srgb,var(--line) 30%,transparent) 0 1px,transparent 1px var(--wk))}
+.gt-in.mes .gt-hd .gt-t{background:none}
+.gt-mo,.gt-wk{position:absolute;display:flex;align-items:center;white-space:nowrap;overflow:hidden;border-left:1px solid var(--line);padding-left:6px;box-sizing:border-box}
+.gt-mo{top:0;height:24px;font-size:12.5px;font-weight:600;color:var(--ink);text-transform:capitalize}
+.gt-wk{top:24px;height:22px;font-size:11px;color:var(--muted);font-family:var(--f-mono)}
+.gt-hoy{position:absolute;top:26px;transform:translateX(-50%);font-size:10.5px;font-weight:600;color:var(--panel);background:var(--bad);padding:0 5px;border-radius:4px;z-index:1}
+.gt-today{position:absolute;top:46px;bottom:0;width:2px;margin-left:-1px;background:var(--bad);opacity:.55;z-index:1;pointer-events:none}
+.gt-tg,.gt-tb{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;min-width:0;cursor:pointer;border-radius:6px}
+.gt-ph .gt-l{gap:8px}
+.gt-tg:focus-visible,.gt-tb:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+span.gt-tb{cursor:default}
+.gt-chev{width:14px;flex:none;font-size:12px;color:var(--muted)}
+.gt-tx{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+.gt-n{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gt-m{font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gt-late-t{color:var(--bad);font-weight:600}
+.gt-ph .gt-n{font-weight:600;font-size:14px}
+.gt-ph .gt-t{min-height:44px}
+.gt-ph.done .gt-l{background:color-mix(in srgb,var(--ok) 11%,var(--panel))}
+.gt-ph.done .gt-t{background-color:color-mix(in srgb,var(--ok) 5%,transparent)}
+.gt-ph.cur .gt-l{background:color-mix(in srgb,var(--lima) 55%,var(--panel));box-shadow:inset 3px 0 0 var(--ink)}
+.gt-ph.cur .gt-t{background-color:color-mix(in srgb,var(--lima) 16%,transparent)}
+.gt-ph.fut .gt-n{color:var(--muted)}
+.gt-tk .gt-l{padding-left:32px}
+.gt-tk .gt-n{font-size:13px}
+.gt-tk.na .gt-n{text-decoration:line-through;color:var(--muted)}
+.gt-ic{width:15px;height:15px;flex:none;border-radius:4px;border:1.5px solid color-mix(in srgb,var(--muted) 70%,transparent);display:grid;place-items:center;font-size:10px;line-height:1;box-sizing:border-box}
+.gt-ic.ok{background:var(--ok);border-color:var(--ok);color:var(--panel)}
+.gt-ic.auto{border-color:var(--ok);color:var(--ok)}
+.gt-ic.cur{border-color:var(--ink);background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+.gt-ic.na{border-style:dashed;color:var(--muted)}
+.gt-b{position:absolute;top:50%;transform:translateY(-50%);border-radius:4px;box-sizing:border-box}
+.gt-b.plan{height:14px;background:color-mix(in srgb,var(--muted) 12%,transparent);border:1px solid color-mix(in srgb,var(--muted) 45%,transparent)}
+.gt-b.plan.ph{height:18px}
+.gt-b.real{height:6px;background:var(--ok);z-index:1}
+.gt-b.real.ph{height:8px}
+.gt-b.real.open{background:linear-gradient(90deg,var(--ok) 70%,color-mix(in srgb,var(--ok) 35%,transparent))}
+.gt-dot,.gt-mk,.gt-late{position:absolute;top:50%;transform:translate(-50%,-50%);z-index:2}
+.gt-dot{width:9px;height:9px;border-radius:50%;background:var(--ok)}
+.gt-mk{width:9px;height:9px;background:var(--ink);transform:translate(-50%,-50%) rotate(45deg)}
+.gt-late{width:7px;height:7px;border-radius:50%;background:var(--bad);margin-top:-9px}
+details.gt-log{margin-top:18px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--panel)}
+details.gt-log>summary{cursor:pointer;font-size:14px;font-weight:600}
+.gt-log-b{margin-top:8px;display:flex;flex-direction:column;gap:12px}
+@media (max-width:700px){.gt{--lw:200px}.gt-tk .gt-l{padding-left:14px}.gt-tools{width:100%}.gt-ed{padding:3px 6px}}
 /* Historial */
 .hl{display:flex;flex-direction:column}
 .hl-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -594,7 +705,7 @@ html,body{overflow-x:clip}
       <img class="logo" alt="Viteba" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAaEAAABgCAYAAAC0a81nAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAGYktHRAD/AP8A/6C9p5MAAAAJcEhZcwAAFiUAABYlAUlSJPAAAAAHdElNRQfqCwkOLCUJeH48AAArbklEQVR42u2deZydZXn3v9dzzmQmOxBCWLOQzDwzwxI2BTSIAgXBsAja17W11GottrXVtra+1u21au2rLbb6VlS0oLKDgAgoi4BEtrCFZE4WkhAghASyJzNzzvPc7x/5nXAyJJk5z/2cZYbn+/nMx2Ay97Pf13Vf93X9LiMjIyOjSsIwvAz4qMcQC4B3FAqFdY2+lozGkg/DMNUBC4VCo6+p5nR2duKcS2UsM6Onp6fRl5SRkZHREPLAWcCkFMZa5Jx7vNEXVCcC4FTgYCCpNTJgpXPudx5jZGRkZAxr8sAfAJ/SpJgUA243s/cCWxt9UbUkDEOcc9OB7wMzPQyIAz5rZg80+poyMjIyGkUA/BRYrT8n/THgZOCYtMN7Tco7gRm67qT37AXglkZfSEZGRkYjCbRBeGcKY+0DvNtzRTUcGA9cCOQ8x7nNObc02w/KyMh4IxMAReCalMJo7wIOmTJlSqOvqyZolfcm4M2eQ20CrjGzqNHXlJGRkdFIAmWzzQMeSWG8WcDp++23X6Ovq1YEWu2N9xznQTN7+I2QSZiRkZGxNwKAKIo2aTXk65nngQvjOG5r9IWlTVdXF8BU7Qf5UAKuds6N6ASOjIyMjKEQAOTzeYDbgGUpjPlWYPZIS1CIoghlEs7wHKoHuDMIgkZfUkZGRkbDyQP09PQQhuEqZWt92nPMScAFwMMjqf7FzMYCF6WQkHBTEASrFy1aNOg/7Ozs9D5v5xylUolly6rzL9I4dvn4WdgxIyNjT+Qr/hwD1wF/Avhu6swFvnPssce++Pjjw79+VQoJxwMneQ61BrjBDV1uIQAmlFesCekHtiT83bFAq8exYyVhxB5jZGRkjGB2GqFCoUAYhk8Av9Xmuw8hcOq2bdt+3ugLTIlAadkTPce5C3imirTsg5xzlwE+6Ya3mdkXqjUEZmZxHH8WOMfj2C8Cfwa85HnfMjIyRiiVKyHMrNc5d7VSrUd5jNui0NUNQF+jL9KH7u5uoig6FDjbc6jtwFVamQyVVmC25IGSkrQQyYDDgeM8jj3Z8z3KyMgY4ewS5ikWiwB3A0+nMPbbgCM7OjoafY1elEolgDM0IfswH7g/we/5hrJ89uV8j53VQWVkZOyVXYzQsmXLMLO1wPUpJBVMBs4b7goKQRCM0aou7zFMDFxbKBQ2ZJv0GRkZGa/xug1v7Zn/QtpmvpxrZpOHa7q2xEpnSxfPhxXALe3t7Y2+pIyMjIym4nVGSJ764pT05LqBUxp9kUkxM1NCwr6eQ91qZiuWLFnS6EvKyMjIaCr2lPpbAq72SO0t0wq8ZzhuTmsVdIiSNHzYAFzrnMvSlDMyMjIGsFsjVKEn93AKx3g70DVMExTOAHxjaPcDj2V7QRkZGRmvZ49FkFEUbU5JT24KMDeOh91CYLRCcT4JCf3A1Wa2vdEXk5GRkdGM7NEItbS0APwKWOp5DAPOy+Vyw0ZaW5I1R0kHz4eFwG+GoQHOyMjIqAt7NELSNlsF3JzCcY4G5gyjLDkDzveUL3LADUEQvLx48eJGX09GRkZGUzKYJpmTntwrnsdpU4JCS6MveDC6u7txzh0InOs51Grgxip04jIyMjLecOx1v0N6ck8B96pg04fTgPbOzs6FzdzSWi0bTgN8ZaTvBArNfK0Ztaejo4MgCNibL7KjEmCHmn1Gcrq7u4njeK/3Oo5j3uilEhJkHtK/rUdC1aCb7hV6cnM9FZUPBs4JgmBhza/KjzRWbVuV4l5s9MU0A2m1hdgbvb29rFixomHXuKdQswxMvuInp3BvrKSfCCg656LdjREEAblcjgULFjTs2pqN9vZ2dtePq1QqEQRBXt9uTvfb6R6XzKyYy+Ved5+dc4y0kLlKTHY6OJXk83krFouV72P5nXQqz4nNrNTT01Pc0zvJa1s23gxqhEqlErlc7h7gKeBNHscy4IIoin4we/bsDU8++WS6dz0F5CEcCczxHOoR4MGUvAjf/kU+pNF5L65HYsbEib4C59Uz0KN0zuXNbBJwmLQGD3fOHQocoILnsZogy0aoH9jinNsIrAOeB1ZKYWOVma2Noqg3juOdRi4IgtQ+/uFGR0fHwEl1HHAIMAvoMLPpCqXvp79r0cRaBDY7516VEswyFeQvAV4ys/7y/TWzYbsi3Y1xNTObABwETFNDzqnFYvFAvY8TlAXcUmGE+oHtzrlNYRi+KgX8VcByvZurJ06cuGn9+vW7HM9nrhvUCC1dupQwDNdJT+4ETy24Y4G39Pb23lavB1MlJr27/T3GiIBrgiDYlML5bFXH20l7+HunySyvVPhZ+rdp6PU5GdMxe/k3Zeuyj4596ADDtS/wD2a2MYXz2RMGPLV9+/Zr6tFEcdq0abS17eheLwM0QaHbk8zsLcARmhgnJHQgYj33l51zi83sUdXsPQm8FMdxXP743yi1ZwMm10maR06TnFa7vtdqozTbtG/7lNrX3Av0OOf6htv9HWCcR+tbfFMQBCcpKWyqvsU2j8P0Aq8CK9evX/8k8KDmh2eBfp97Vk0NzM3AJfLykjJGtTd3atnXNBx11FH09/cfkEJCwjLgNimSe2FmLwOf2N3fBUEQR1E0Ro323qOJcFxagrFuhxv1HeC/dnNezjlnzrluddE9W4Zo4LEnAp9M43wG4dogCK6tpREasOrJA1267nOUzp9WCUIAjNfPTB2jVx/7A/oO5wGvhmE4rD33waiYXANJgL1b32e3VpU+jNH9nalx1+j+Xg38Bljf7Pe3PPE75wKtvM/S+3K8Vt9pRDLKtGlL5WAZ/4+pX9hD0hq9C3gxiTEakhFSgsJi4HY1KfPhDGBGV1fXkmYKK/T39wOcqhfch1uAVUuX+pZXQUUo4bX/Q3HeKIqOBf5We3X71Oi2RAOLlZ1zOOem6D34U2B6jY5d7XnWjHJ8XV7mW4APAWd69nmqhja9l93Ah4HHVUh+UxzHK8vnN1L2NcrGJ45jM7NjgItVMuHjAA/GFCVfzQV+D/wAuMU5tzEMw6ZaFVWsDPPAcWb2YcmLTa9j14JAkY9D9WwWyoD/3MyWV2PAq1kJRTrI++VxJ+Uw4Ozt27c3VYqKmbU653x17l5RSnsqmyADjbQ2+Fuccx8CPq8Yb00Y+PKUs7yANwNfA94x3Nt0DEaFJ57XPuElMj4TGnhaZUN4MvBnZvYT4EozW91sk2USKibYw4Ig+Djwx5ro6kWrnNGTtCL6N+C+MAzjZri3YRiybds2xowZc7SiJO/27LycBnmF/Y4GPuic+3/Alc659UN5J4e8XNNAD8tL8CEALmxtbW3kh7wLHR0dOOeO0Mvnw2+BJ2rxsurjHKXVz3/U0gANZNasWeU049OA/1E8fsQaoEMOOYSyJwd06H5fp7Bns7y3pv2nbwA3Af8LaAvDkOGo0zhr1qzyO57Xvuz1wOfqbIAqadXq4ho5fPuFYUijCu47OjrKx95vzJgxf6cQ2J83gQEaSDfwLeBnwMlBEAx6z6qKGZrZZq2GfPdzTgBObDIFhXMVR01KH3CVmfWmfWJaAeWcc5/QBzG+njcmn8/jnDsZ+B7QVA8tbTo6Ohg3bhwKgf2xJvi/2EtySKMxrU5/CHwHmGlmDZssk9DV1UUul0Nh5c8DP/HMxE2TyTqny4Fu51zdjXyFQ3SM7s3XmiQMvifywDuBq+I4/ohzrmVv96wqI6S4+B0p6MmN1TIyzY2zROgBl7vA+vAUcI+KXVNF9/1MfQy+G7JV3x+1tPhXrQpGLBUf+8HA/wW+qwSE4cBY4KPy3M+MosjqUZ/lS2dnJ0rhP0xJMJ+r4R5nUnKaH35qZm/P5/N1M0R6hiYn+efas2pk2UY1TAUuNbPPlFfpu6MqI1AoFDCz57UU9OVMYFqTfCinKLSRFAdcn8/n16Vdja37cxDwzw3yxnPAX6Yg5trUVHS9PUYhx78YJD29WTkO+HEul7sYyDf7ikiJNjOA/wY+0OQT7DHAj6IoOiufz9d8tRmGIcGOjdgPAZeloOLSCMYDnzezzzjnWndnvJOsRJzites8T2468M5GK0ybWYti/T5qEM8Dv6jFKkie+QcVcqkrMoDHKiw1YveAwjBk/PjxKNniSuD0Rp+TJwcB33LO/Y1zrrVJHL3dEQOHOuf+S6nFw4EZwPeiKDqrlqE5lQRYFEUf0B5Ls+39VMNo4B/N7GNAMPB9rNoIKWvqKeAezxPLAReamU+mnRd60F2afHy4HVhai3qCOI6nyENsROgy0Ib3gQ04dl3o6Oigr6+PrVu3ngv8yHNF3ExMAL5oZp8CWpowWcGptuqbw8gAlZkB/KeZnbw7+aA0iKIIM3uXsvN8iuebhTFaEZ05cOGR9A72KUHBdxP+zcDxjQoZ6AU6z9PLSCtZ43XIYzg5hdqlRDjnDlAB3Iiks7OTIAhobW09U/sR9djsLan2q1jr+iZ9+J9zzl0cx3HQZIaoBfiMohDDkVnAt51zh6c9fykMd6T2YWu9Aqp8H0s1Vh2ZDHzFzA6rvGeJuoYGQUAcx/dqReQTJpqgivv706qtGSrd3d1EUTRJRsgn1PR74KFapGXbDmmCt3mGCn04UhXlI44KBYQTgUtrUAgZqQp/iX6WS4drc0UBcpvkVMr6Z53ystNMAx8PfDmXyz1vZr/s7u5m4cKm0BCeoR+fzsWN5kTgy8AnwjDcnMYcoMl5AvCllJNieqVwsFiJZauAtXofyw50XjWgk/U9tFfIcflI/lRyvFRU/qnshCV6ARYtWkQ+n39l5syZ1ynd2mdNeg7w7c7OzufqKY+h/Zs5klxJSkmroC21OMc4jts8z8+XI4bJ5nzVToQM0Azg2ymnnb+kerHbVFf3/K233rpl7ty5ez2XIAhyzrn9dC6n6bs41rN4uswBwNedc8uiKGoWDRofx2orsF7F4RukA+e0upqgMN9k/bnWYez3SrrmP+fMmeMeeOABr8GUqPF+ZcGlwVJtF9wBPA2sieO4d7Awot7JNufcZM1BZ+mdnOV5PqY95uvDMHy4UCgk90IOP/xwpGP1SaXiJWUmcGYcxz/wvLjq7oRZ3jl3kaeFXwzcsTu59JQoK+DWna6uLuI49i2ILWmSqPUqtyqBVHmb44GvKNyZBquVQnslsKBSbuncc8/FzDCz3apg6P2J5Jmudc49YGbfVa3Fx6SQ4Js1dqRS/D8WhuHWZqj+r4KitPMeUeThGXnyG8xse0VY05xzoyq+my493zkqL0jDoA9kFPBp4P61a9c+4TOQVudTlY3qe64rVTv2s3w+/2ypVNoZZsvlcjvfx4Gr4q6urrI0F1o9rdLPrxQx+CNJdvnMS1OAjwCPAVFiI7R48WLCMFyqk/u4xwmVExR+Jo+m5uhhd8jj9OEXZvZCDVdwbZ4SST6YBEh9WCbdr/U1PtdNVRo6k+7de1M4dgn4JfB1M3vYORdThYDj7t4dvZ/rZNDuUP3PX6ewP3Ah8Ov+/v4fp3Dd9WAdcDdwA/A7M1vtnNu5j7YH569X78PzwCMtLS1XqHXBKdLde0cNau2mScnkY2EY9iY18Aq/v98zDOe0Cv/nOI7nB0FAFEVDfh/3pOcZhqEDlpnZF51zd2m/6kSP85wLXNrd3d3jG4+NVBz3fs849knA7DAM59Wlk18+T7FYnOspQLlWqeo128gzs5xzrlF1E5ZCvL7PzBY552pthIaMVkEnyHv19TY3qqj1UmCjcy4V7bayYZIxWmtmX3fOzdexfLL32oC/GTVq1N1hGD7XxKuhDfq2fmhm851zfShEVO05d3Z2Oq1SrzGz25xzZ8hgzEm57OACSdXcnnSAOI4P9MyEjYErgL8HXg6CIDUtwfI4Mkb3aSVzuebuJBwKnFUsFv2MkNS1y3pyZ3oMta8e4u9r3RPmyCOPpFgs7ifFBp+X8G5gQbPKvDcRuWaZ7BRiHKuP1FeTbC3wWRW2lqhB/5nyu6UP/w6tDL6vgtSkHKWQylfr0X+pSmLtp31DJSD9zjlaWloSd5YdYNC3SIZpnkJen0xhtV9mvEKn902bNm3bypUrq/plOUdv91wF3aKMw3XUqB9SoVAo38seHeuahM68AWcGQXBZGpt2W1JKUZ4LHFLrdG31+XkrMNtjmF7gKqWqZwwTlIwyV8KUPmwA/iGfz18OlAqFQk3Vq8tjO+ce08S5zGM4U1hqRpOlbG+W8XmfDG5/+b6m0dq8p6en8hmtAb4oQ7Q6xWs4Azhl9OjRSX43r43/loTHXi5VlXW1fh/Lht3M5gE/9nBmZgOz0socuVOb9D6ksUczFPKKjSd6U8TjwH2lUlP15cvYC11dXZjZvpK/93n2ReCbZnZFFEWuXqu8QqFALpejVCrN02Tjk5E5C7hQPbSagdXAXwFfAF6mhl1NKyboUrFYvELtOV5IafjxwAecc0kMyRQP0dYYuMw593RNbtpuKBQKaP/zOg/1nMnAcd5GSA/0BS1zfSgbh7Ty0V+HVlmz5LEkJQaui+P41WXLfBzSjHoih+Ecjxh2mZuB/wRK9Q7FLlq0iJaWFrRf8nOPoQLgotbW1rS6wfrwIvDJtra2HwPFWnvxZQqFAi0tLfT29t6o/cFXUxr6DKAjQUSnw6NW7QXgBjOrm1PEa1qii5WtmIRRwAlprYScMljWeo7zVuCoWoUJlHZ4tmdCwnPAzbWS68ioDUEQjFd9gk99yirtpWxq1F6gjtunHkfVbTzsymzgxAaH5F4BPmVmN/T19dW9IV+hUKC1tRUzu07yOMUUhj0I+INqfmHGjBlIFSXpCn0e8Gwj9l6DINjm2VWhO5WZVBf/tDbrfdhfrWJrUnhjZvtoteVz3beZ2fJm2WzPGBx5pW/yXAXFytaqSdPCatDxFwLXegwzWnVIjRKm7QO+ZmbXO+eG1Aa6FqgleqS2HYkz2yowFXYO2aAoiaHd41k8lJIBrRq3w7N/xWOI6am58865/pT05M4zsymzZvkW5u5KhQ6bT2bRRuCaylqFjGFBoOxLn2aAzwJX6KNrBpyMkM8EcIqZNapZ3wrgp865hrfNlgHcqMQI32gOavkw5ELvWbNmBSpx2aikl2p+1gE9o0bVog53cFSr5ZNlvX9quk2jRo2iWCz+FnjC0+MMgVPz+fzVad4s51weuMhThuZ3wCON/mgyquaANAqTgRXN8uxVHrEAeNRDZHam9iJ827IkoVjOLGwGzAzn3EPaVvApvkcb7seHYbhwKNcXBIFTmPe7CTLNYufc0qefrltOwi5EUZT3VMwZl9pKaMGCBZjZq8qW8JFpGQVc6JxLTbRTq6DDPRMSilrp1UXVISMdtOdxvKcQ60Yl3jS2+dUAFI+/12OI8cAxzd74rh5oNVRSyrHP6hKpwLypivCaU9r9o5KyqebncaW31x29NzM8W7FbLRRsb1H+/TSPMd4OdIdh+HganlIcx5jZ2Z5KyYuAX2cJCcMLCULO8cy6fNLMHnfO1bybZjWoL8tDcoySrPANONo5Z01YuFp3tLp8Qqr+F3gOd6T2hQZ1WodbwXt7eztBEOCcazMz37k+XRn1np4eOjs7lznnblM9RlImA+c55x5P47zMrNwyIqkFccCNQRC8tCdtpYzmJAiCMZ6eGsALzrnmsT67MlE1Q0nDzB1mNqTJ8g1Cr7QAz/UUjZ2mRKvnGn1BaTBz5kzy+V3MxQFm9mmJmXolt6S+EtKm/TVqSZ1UT86Ac6Uk7LVRKM/1zdILS8oa4IYm2pTOGDoHpiA/f34TN/cLPBMuDpIhy4zQa/xe+2Q+grGTdG+HjREqt93e0zTnnMub2aHaX/0Tqbt7h4ZSN0Ja0j4CPKgU0KQcCcwJw/BGn5CcREAv8lSj/jWwaLgtmzNAm6aTPccYM0z6KiVhP2k3pilfM2zR/LVSjQh9jNBYz3rExJQbNqr56JB/zzlHa2srfX19LdqbHy9jehjQbWYnKKowI4XWIjupVVfDrdrEP91DC6lVrX9vTZoDX9ETx8eL3QZc7ZxrSB5+hjeHe8r0jHTGyAhlCDPbIoHOOR7D5OvQmrvcCnwXY1NeyWzdupXRo0ePkkEZVeFMjZWBmaiffcrOSF9f30S9D/vLAE1SRKtmSja1bK37a6CgFU1S3gF0hmH4dJLVUBRFmNk7PTfOHgUeGDNmpDrCI5f29na0EmpUQeZwoCVFJemRgvNUAShTkxqsgckx/f395PP58TJ607RSmTZ69OiDFAXYV4ZkTMXPKD37lkZ/HzUxQoVCgY6OjhfN7BeeRuhAqR4nSoI3s/Fq2ZA0bhkB1+ZyuY1PPOHVNDGjAcgjrLk3OszJZSvFXenp6SEMwxdljHwm6FSNe0dHR2Ujv1Hl9Oh8Pn8ScLT+e9Jwe561XAk5CS1+1GMiMOA84L+rFRiUt3C8Z2bUcuCXav+QMczI5/M551wWato7QY3aXg93NsgJ9ZkjU6l1LO/xtLS0UCwWp6re8V1KuDoozf2ZRlCzohdpMj2Tgp7cbOAt1dZnmFkgnTifzKFbzWzlkiVLanWbMmpLrgatnEcaTpNtxq70ptAjzcvJD8OQMAwZN24cQHexWPyqei19X3PbocPdAFFLIyTKenLbPcYYrQSFIT/QMAxxzk2TYnZSXlWqeVNVyWdUReblD06s7zRjV9Iox0g8RoW6+YGbN2/+nBK0/gnobDLDE/nKPtXUCElU7z5JS/hwOtBe5WrorGpEBHfD/cATWVp2xggn8myQN1JpTWGyTyTmLCfaFHa7DviK51xWK2LgSk8195ruCfH0008zZ86c9WvXrr1OoqZJjd7BwNlxHA9VrmCcxEqTvkT9wNVm5rOCy2g8aXj5RU3SI7VQeVMKWmkjkYkpGKGqjbsc7VFBEHxUHXSbNbFmHfBD4F+Bv/YZqKZGCGDdunVU6MklteYBcEEQBD+UmOQe0SbecZ4JCQuAu6op9MpoSiLVrPnwNPBJz5ByM1NKKR15xCBDMCWFSFHVyVTOuVYz+4xCb81WFxIBzwN3Seh1nt4fr/tUcyOkdMflwG3q556U44CTwjC8Y5CaoUBp2UnTIx1wfRAEL2c6ccObOI4jM9voOcwoYHG2WnjD4Rv+iiX3NSS0B5Qzs0uAzzU4zTqWcdkKrJfhWSA5o4fMbFm5p5oUJrwOVnMjJMp6ch/yMA5jlaDwmz1l82gVdKhnQsILwE2ZTFwq5BTbbgiqqXjJc5j9gQMKhUJmhN44jFYCgA/bqpFCkir13BoboH7tU23TT7mJ3no5WWsVZiv/eS2wxszWb9++fUtb2w7RBOdcqq3Y62KEZC0fVVO4czyGOgOY0dnZuXR3CQMyHH/g2TvmTmBxlpCQCm2NzE7Te7fKs+hwX2DGtGnTFqkNc8bI52A1+/NhA/DiUP5hR0cHzrmpwBckn5MGG4GVWsUvUc3jizIym4DNZrYN6HXO9c2ePTt68skn9zjY6NGja9Zyol4rIZxz28zsahmJpHpyU4GzoijaUwx7jBISkl7XFqWU+9YHZOxgrORCXmjgOSzXfk7S+HorcPTYsWNva+A1ZNQJhZaOS0F89IUqOgAEKuo/xvOYvcB8taL4LbDEzF6N47hUobSwW5566inMjDVr1rB+/fo0b+mg1M0I5XI54jj+NdADHJVwmAC4KAiC/xnYTbDi5TnZ4zQfBuY1S8vhBpNGEeMEbfA2cnNthcILPpu8J0dRNCqrp3lDkFN5R1JHucxCMxu046lElg8HPuApEfQY8C3g9oEJEWWBUwkIpEpZzcGHuhmhRYsWEYbhS8CN0pNLesNPAN4chuFdA4yFqe/LPgnHjbQKakir3CbEpZAR1gbMCsPw3gYa9peU/eXTVfdYhYELzRamTavTa+Z47byXM1WX6IOTURg0vbZUKhEEwdkeiRBOtUT/oFU/zrmaGJzdHnyHAWqupnaDnbOM0MckTpqE8cC7zeye8kOWN3Gw9JSSsgS4fbBl6xsFOQ0bPIcJlCr/o0YpTwRBsDWO40ekyJ6UQ4DTnXNNNVPLCz1E+opJPfdlwK8yZZCdreDfrbC/DxuBR4fisARB0KaVV9I057tVp7O6nsaH196/sZJWS0xdjZA2ip9RnvkHPYY6yzk3taura8WiRYvKvTRO9+ygeTOwqtk83Qbj1dVWnATsP3ny5JfXrk1juOqQp/aAPtSkgpIB8F7gp2EYbmyWVcP06dNZvnz5h4F/8fBGv+aca8R+VwuQD8OwKVZhFaugj6RQH7RI2w5D4WCPTgMbga8DqxtxD+M4xszepU6riam1dtzuKKagJzcDOLNU2pk/UNaXS+oNrtOSNsvL3pUXU9gX6gBOmTSpJq1VBkVOxWPy+H04yTP1P1U6OztZvnz5VM+9hC0qeWjEez8NeJ+ZBRU6aQ1Bx8+rKDmN+OY9QRBsGuK/ne7R+Xe+anfqThiGmNk0hQG9imobYYSQLttjHr+fA94TBMFYeTCzgbd6jHcv8FQzeGRNxirVE/jQBnzEOTc2rf2LajGzlzTZ+l7HJcABjbqOMp2dnVRkVB3hMdTTwOP1DOFU0Ab8k3PuvIkTJ9IoQ9Te3k4QBCiU/5EUGrxtVHhzqIb9UI+6oKeALfWet/T+jwb+UfulXtTdCBUKBfr6+jZo5eETh34zcJw83Qs88uv7gKvMrK/e92IYsCqlkNxpShph1iyfiGliYuAm1Uf4cDLwCSAnQ1B32tvbcc7hnHub9laTfsMO+EU+n69vPu6uTAb+Y9OmTXNHjRqVWpLFUOno6CgXic5WSDNpUlMlDwFPVKG2MsnD8L1cv7u1Az2jvByyP06jK2tDVkKjR49G0uQrPIaZCJzf2dl5kGdCwpPAvVGUtVQZiJmtTSGMhZbrnwOOzOVydZ9s5Kg8JEV3H3LAXwHnRlFU9+uo8NoP116Aj7jlCuDGJnjvpwLfLRaL7wdy5R46tabcpdTMZgHfAbpTGLYoh7Ya4VKfYm6rp7KLtO1yWoH/b61mvWmIEVq0aBHOueUqqvLhLOBPPKqbY+C66dOnv5I1rns9QRBsBx5Jabhu4FLn3CxSTC2ugm3A5Smkne8H/FsQBKewa9+XmhKGYdkAHQr8O3Cix3AOuMbMljZJIs5hwHeBz2tlUNP3Q/sZALOdcz8ETklp6AUKxVWDTzTooHoZIRmgFjP7BPC1NFuXN2pPCDOL1YfCJw24E/hbD29iFXBzJseye5R1+ECKCtLvMLPLgZOcc4RhiE9Yq+w1V+E9/1qZmb7MVHfLM7dt21Zzg1oxfqda3Z/rOeRyGeRmSsveR0bop8BpZpZPe1XU2dlZHi+ntPYrgbelNHwJuDyO45eqNOw+vZyOCoJgXGo3aDdUPIN9zOyfZYDSCFvupN51QjtRuvZjmuTmepy/T9rVr4Bm8QabDimgz1cN1dEpDTtHvZq+B/wsjuPnKjzTcq3GLjpV7e3t5HK5PVVmj1F4auXeCo31vm3WKuItKWh0dQI/Hjt27P8BfhKG4VZSLBScOXMm+Xy+fE/yZnY28OUUpF0iGbJm1EcMFN04wTl3PfAjM3ssDMMSEqSNoohqohaVRiyKIoIgmAX8OXCxdAHT4mHgKq1Wq2GtnkmS3kWzgTeFYXhP2skJ3d3dVIRqj5au3fm16OraMCPEjpdqm3Pu6pRkMqplk5S9Gx4Ub3JelrFOywihfYB/AT5oZjcBdwAFqfmWyqukSioMUJscj3alTb8dONTM/hBYONiBzew+59xPgE+lsKl6kKRSTgX+3Tn3sJlF5XOvdmI4+uij6evbJT/GgCPN7OOqq0vDA71fq6BmLkeYpKSLC5xztwPXAw8FQbBm4LthZuVEjfIeD+z6vqC5pT0Igot0H9Neum4Fvg2sTWAMntfvT0hw3IlKEHg0DMPNaRgiFf6XDdAk4P36VnxEofdKQ41Qb28vra2tv9Hk4VV1m4B5wMNZWvaglGVBLvaoZ9gdpiK9I4G/cs6tkOLvs5LA36iN3kCrnUlSLpihlc/B6qDLUDP4CoUCnZ2dRU0Yb1WGpS+twB8Cp5rZLXJsHgE2DDSk5QlzT1QYoH31PVyksJFvBX+Zl4AvJZwsG8EBwB/p/haiKJoHPAg8oxq2TWbWGwRBjDTSSqVSoGcyQXtNx6qQ/a3aT6sF1yrRKgnP6X1PYoRQaPYzwDfCMNxGAuenvK9pZuUQ/D7AmcoEnVNrO9FQI7RixQq6urrWxHF8ozztemnmlJTF4tt1c8SjMNaTwC+UFVMLJuj5D1xtxXonBnsvhry3oRDjKnWuvNJDPmogU3R/3qf6mwcUoiloNblV5QCRvHZTaKNVUlRTlGBzgibMIzwmpt3RB3zDzO4bhtJUbTLKs7VC2qCGcavjOF4nh6U/iqJWOSZlh+UgTai1vOBntE/Sm8Swm9la59xTHquzUSoYPVgJM4WBK8UgCFi4cEeQYE+Co865vApnz5TRP7HK7LfE7VIaaoR08WU9uY/rpakHPeoblDE0itqIf1cdnxG1TJxxzt1tZl8C/k0tJ9JinOqJTpazs77cLMw5txHoNbNI395YhVT218S5Ty1i7jLSPwS+75yLm2AvqNx1NEkL7UD7efsBXQ2+jvXA5+M4Xpw0uzaO46KZ/Qa40OPZt8oBOjWO4+sV3l5kZq/29/cXW1padoYwK0KXo/TuTQWON7NT9c5OT2BMXlRYMVFkoeFGSJ7pIlW0f7hOh70pCILVWfvuoVGRRHKZ6gMallWZ4vU4CaseBHy2Rs338gphphnGTML12lje1kRhuB+rt9gJjT6RhPQD3wRuyeWS+w35fJ4oin6jui3ffZd2vcuXACudc8+2tLSskrHcKuMyxsz2V2hyqv53X4/VYlH7otOGrRGquJCrFAP30iEaAmuAG1zWv7taYtVyzPEVLGwGZIj6gX+VBMlfN7ILbA25QRvL65rIAAXa/7sr5ZBovYjlkF0KlHxWlgsXLqSzs3OFc+4aGZA0QofjK/Zba801yrb8atIBmsKj1cfxoKee3FC5C3imCUISwwo9ozX6UJb6j9h4dE1btVn/rRTroZqBWELBfwm82IT7QLkgCO6S/lgjpYOqxQE/c859AdiahmF3zsXKWGyIiJ8Hd2tvdYuP8WwKI8SOzJYNsqq1LKDbDlztnMs6ZCZAdSuPAJ9ucMvu1KgwRF/UB/VKo88pBbZLiuaSsgFqRqdLrQCuAP5+mNz3CPiJCuRfSWtlWSgUiON4iVblw8URmicH5znf+9A0RqhYLCIZn+U1PMx84P5yEWBGdTzzzDOYGblc7ha9gCPJEPWZ2aVKRV/Q6HPy4Hk5CZ8tT+zNaIB47b5H2pv7hNLzm5XtSu3/FLA2QVHqXtFK9efAD5pMyWJ33OWc+1MzWzh2rH9OT9MYoaVLl2JmKz3y7QcjBq4tFArry+mKGdXT09NDHMeupaXlRuBPlY487CkUCuWwyM3lBnbDyCtFmXi/Av5w06ZN3yunDDfRPtBukYEsS3h9oIH9jfbGauDvJCu0sVAopG7YpbKxXaHhnzapISoCV0ivc1GpVGL+/PnegzaNEeK12Oi1NYoRrwBubXQDrZFAT08Paih4hyqqr1O20LCmUCiUPdIe1aN8HHi8CSfFgSxWweIHgXnjx49veuNTScW5PqRr+LIKaxtNrF5jH8jn899NWgtU5X14xcz+ViuiZvqmXtT+3SXAKjNj6dJ0toabygjpIcyXtEja/NLMljeogdeIo6enp1z09oyZXawwxbDPee/p6Sm/h9vk9Z2vvaJmnNWXS/7oXOfcfwDr09KuqzdaiQK8HATBl1Q3c1UKPaCSskr7hO9TqxdXD8OuY6xTSPUfNfk3ku3KsHxPS0vLt4DNaa+wm8oIVVz01Sl7AfVIenjDsXjx4nJTsM3A9yQh8kV55vVcPeTSroqv+MhWxXH8deAcbaA/KvWBRlFUR80vAufEcfw5YHEQBBQKhWFpgMosXry4vEnvtPF9sYxAraIju+MllSKcHwTBV4A19U7s0LG2aA/qPbp+H7XtJGxTpOOP9DOvVCrVxBA36w79XfKq09KT+x3wWLNu0A6CbwV9TR2NcsGvKrKXxXH8pSAI/kfqCudLu8tH6XwwtgBP1MJjLn9wkjp51jn3TTP7ifrPnKuaqal1EN8tyjN/UMk7v43jeHUQBJSNTwPwfa/2+PvS+MM5t137XPeoqPVC4J0q6kyzpquksoNbgaucc0+YWeSca1hYs6Kgep6ZPeGce4eMwds9mxnujViJLfcC10rsd+d3Ncj8mXiearriAXZMaKYbfpanR236/SuA24dTnJwdk99k59xnPdsOzIvj+LIlS5bUZWUyQLRznFoezFH7hCOkUDA+oQMUa6X8svZtHlLo9glgfaFQqOk1VupumVnOOXcYcLy03o6XsOokaW4l/bacrvEVZYvN16rgUTNb5Zzb2dagkU5VGIYfkXp4Ui4vFAqDdrqtvOdjx45l69ath0rX7HRV6M+Q/Ew1k6BT249VKjm4E/jdhAkTntu0acecG8dxVS0jakW535buwSh9Q2fo3h8hgzQ64fBRxX14HPitHPZlQKlcWzaU9ywMww/qvKqmWY0QbW1t1t/fn4oXH8dxlMvlGG5ZcbNmzaKlpcXMr9LQ5XI59/TT9U1i241QYos+mJkSa2xXpfx0ydqM0+RdfuaRQgIbVSS7UmG+RUDBzJ6P43hb5a2pp5NReX3S4irrcLVL0yyUlMkUacKNk8ZXXsa0CPRqJbdRYaDyNfaoh9OqIAg2Sdm44Yanku7u7qEIy+4R7bFU5TRU3vNcLmdxHE92znUCxwFH6Z6XZWjG6l0qyqiXRU+XKaNzvpk9A6x2zkXNdn93R6X+WxAEY5xzU2WIZsvZmy7l8QlSnhmlZ1SqeNdeVWnFMnUvWKD9zjWVbW2q/ZZ83of/D6VgdzCzgzL4AAAAAElFTkSuQmCC">
       <h1>Desarrollo de Producto</h1>
     </div>
-    <div class="countdown" id="countdown"><b>—</b><span>días para el próximo comité</span></div>
+    <div class="countdown" id="countdown" hidden style="display:none"><b>—</b><span>días para el próximo comité</span></div>
     <div class="hdr-actions">
       <button type="button" id="btn-trash" class="w">Papelera</button>
       <button type="button" id="btn-export">Exportar</button>
@@ -784,6 +895,18 @@ html,body{overflow-x:clip}
     <div class="r"><button type="button" id="fdlg-cancel">Cancelar</button><button type="submit" class="primary" id="fdlg-save">Guardar versión</button></div>
   </div>
 </form></dialog>
+
+<dialog id="vfdlg"><div class="dv-wrap">
+  <div class="dh" id="vf-title"></div>
+  <div class="vf-body" id="vf-body"></div>
+  <div class="df"><span class="err" id="vf-err"></span><div class="r"><button type="button" id="vf-close">Cerrar</button><button type="button" class="primary w" id="vf-edit">Editar</button></div></div>
+</div></dialog>
+
+<dialog id="docv"><div class="dv-wrap">
+  <div class="dh dv-h"><span id="docv-title"></span><span class="dv-act"><button type="button" id="docv-dl">Descargar</button><button type="button" id="docv-close">Cerrar</button></span></div>
+  <div class="dv-body" id="docv-body"></div>
+  <div class="df"><span class="err" id="docv-msg"></span></div>
+</div></dialog>
 
 <dialog id="trash"><div class="tr-wrap">
   <div class="dh">Papelera</div>
@@ -1284,22 +1407,86 @@ function renderProv(col){
   if(!rows.length){g.append(h("div",{class:"notice"},"Ningún proveedor coincide con los filtros."));return;}
   for(const p of rows){const url=safeUrl(p.web);
     const tags=col==="cmo"?(p.formatos||[]):col==="prov_ingredientes"?(p.materias_primas||[]):(p.materiales||[]);
-    const fichas=col==="prov_ingredientes"&&p.empresa?data.ingredientes.filter(t=>mentions(t.proveedor,p.empresa)):[];
-    const contacto=[p.contacto_nombre,p.contacto_cargo].filter(Boolean).join(", ");
-    g.append(h("article",{class:"box"},
-      h("div",{class:"chips"},estadoChip(p.estado),col==="packaging"&&p.tipo?h("span",{class:"chip sage"},p.tipo):null,col==="prov_ingredientes"&&p.rol?h("span",{class:"chip sage"},p.rol):null,p.valoracion?h("span",{class:"chip",title:"Valoración"},p.valoracion):null),
-      h("h3",null,h("span",null,p.empresa),url?h("a",{href:url,target:"_blank",rel:"noopener",style:"font-size:13px;font-weight:600"},"Web"):null),
-      (col==="cmo"?p.ubicacion:p.ubicacion||p.sostenibilidad||p.marcas)?h("p",null,[p.ubicacion,col==="cmo"?"":col==="prov_ingredientes"?p.marcas:p.sostenibilidad].filter(Boolean).join(" · ")):null,
-      tags.length?h("div",{class:"chips"},tags.map(x=>h("span",{class:"chip"},x))):null,
-      col==="cmo"&&p.especialidades?h("p",null,h("strong",{style:"color:var(--ink)"},"Por qué nos interesa: "),p.especialidades):null,
-      col==="cmo"?h("p",null,h("strong",{style:"color:var(--ink)"},"Proyectos: "),p.proyectos||h("span",{style:"color:var(--muted)"},"sin asignar")):null,
-      (col==="cmo"?p.plazo:(p.moq||p.plazo))?h("p",{style:"font-size:12.5px"},[col!=="cmo"&&p.moq?"MOQ: "+p.moq:"",p.plazo?"Plazo: "+p.plazo:""].filter(Boolean).join(" · ")):null,
-      contacto||p.email||p.telefono?h("div",{class:"contact"},contacto?h("div",null,contacto):null,p.email?h("div",{class:"sel"},p.email):null,p.telefono?h("div",{class:"sel"},p.telefono):null):null,
-      (p.adjuntos||[]).length?h("p",{style:"font-size:12.5px"},"Documentos: "+p.adjuntos.length+" ("+[...new Set(p.adjuntos.map(a=>a.tipo).filter(Boolean))].join(", ")+")"):null,
-      fichas.length?h("p",{style:"font-size:12.5px"},"Fichas: ",fichas.flatMap((t,k)=>[k?", ":"",h("button",{type:"button",class:"linkbtn",onclick:()=>{openIng=t.id;location.hash="ingredientes";}},t.nombre)])):null,
-      h("div",{class:"foot"},h("span",null,[p.origen,p.origen_detalle].filter(Boolean).join(": ")),
-        h("button",{type:"button",class:"linkbtn",onclick:()=>openForm(col,p)},canWrite?"Editar":"Ver"))));}
+        const contacto=[p.contacto_nombre,p.contacto_cargo].filter(Boolean).join(", ");
+    const tagL=col==="cmo"?"formatos":col==="prov_ingredientes"?"materias primas":"materiales";
+    const MAXT=8,shown=tags.slice(0,MAXT),more=tags.length-shown.length;
+    const nAdj=(p.adjuntos||[]).length;
+    const line=(t,cls)=>t?h("div",{class:"pc-line"+(cls?" "+cls:""),title:t},t):null;
+    g.append(h("article",{class:"box pbox"},
+      h("div",{class:"chips pc-top"},estadoChip(p.estado),col==="packaging"&&p.tipo?h("span",{class:"chip sage"},p.tipo):null,col==="prov_ingredientes"&&p.rol?h("span",{class:"chip sage"},p.rol):null,p.valoracion?h("span",{class:"chip",title:"Valoración"},p.valoracion):null),
+      h("h3",null,h("span",{class:"pc-name",title:p.empresa||""},p.empresa),url?h("a",{href:url,target:"_blank",rel:"noopener",style:"font-size:13px;font-weight:600;flex:none"},"Web"):null),
+      h("div",{class:"pc-loc"},p.ubicacion||"\u00a0"),
+      h("div",{class:"pc-tags"},tags.length?h("div",{class:"chips"},shown.map(x=>h("span",{class:"chip"},x)),more>0?h("span",{class:"chip",title:tags.slice(MAXT).join(", ")},"+"+more):null):h("span",{class:"pc-empty"},"Sin "+tagL+" indicados")),
+      h("div",{class:"contact pc-contact"},contacto||p.email||p.telefono?[line(contacto),line(p.email,"sel"),line(p.telefono,"sel")]:h("span",{class:"pc-empty"},"Sin contacto")),
+      h("div",{class:"foot"},h("span",null,nAdj?(nAdj===1?"1 documento":nAdj+" documentos"):"Sin documentos"),
+        h("span",{style:"display:flex;gap:12px;flex:none"},h("button",{type:"button",class:"linkbtn",onclick:()=>openProvView(col,p)},"Ver ficha"),
+          canWrite?h("button",{type:"button",class:"linkbtn",onclick:()=>openForm(col,p)},"Editar"):null))));}
 }
+/* ---------- ver y descargar archivos subidos ----------
+   Los archivos se leen desde /_blob/<id> dentro de la propia app (los enlaces en pestaña nueva fallan
+   en el marco de la app). Los PDF se pintan con pdf.js; la descarga pasa por la capacidad «downloads». */
+let pdfLibP=null,docvTok=0,docvUrl=null;
+function loadScript(src){return new Promise((ok,ko)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=ko;document.head.append(s);});}
+function loadPdf(){if(!pdfLibP)pdfLibP=(async()=>{const b="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+    await loadScript(b+"pdf.min.js");await loadScript(b+"pdf.worker.min.js");
+    try{window.pdfjsLib.GlobalWorkerOptions.workerSrc=b+"pdf.worker.min.js";}catch(e){}
+    return window.pdfjsLib;})().catch(e=>{pdfLibP=null;throw e;});
+  return pdfLibP;}
+async function getBlob(id){const r=await fetch("/_blob/"+encodeURIComponent(id));if(!r.ok)throw new Error("HTTP "+r.status);return r.blob();}
+function fileName(nombre,type){const ext={"application/pdf":"pdf","image/png":"png","image/jpeg":"jpg","image/webp":"webp"}[(type||"").split(";")[0]]||"pdf";
+  let n=String(nombre||"documento").trim().replace(/[\\/:*?"<>|]+/g," ").slice(0,200)||"documento";if(!/\.(pdf|png|jpe?g|webp)$/i.test(n))n+="."+ext;return n;}
+async function downloadAsset(id,nombre,msgEl){const say=t=>{if(msgEl)msgEl.textContent=t;else if(t)alertMsg(t);};
+  try{const dl=await claude.use("downloads");if(!dl){say("La descarga no está disponible en esta vista.");return;}
+    say("Preparando la descarga…");const b=await getBlob(id);say("");await dl.save({filename:fileName(nombre,b.type),data:b});}
+  catch(e){const c=e&&e.code;say(c==="declined"?"":c==="rate_limited"?"Ya hay una descarga pendiente de confirmar.":"No se pudo descargar el archivo. Inténtalo de nuevo.");}}
+function docActions(a){
+  if(a&&a.asset_id)return [h("button",{type:"button",class:"linkbtn",onclick:()=>openAsset(a.asset_id,a.nombre)},"Ver"),
+    h("button",{type:"button",class:"linkbtn",onclick:()=>downloadAsset(a.asset_id,a.nombre)},"Descargar")];
+  const u=a&&safeUrl(a.url);return u?[h("a",{href:u,target:"_blank",rel:"noopener"},"Abrir")]:[];}
+function closeDocv(){docvTok++;if(docvUrl){URL.revokeObjectURL(docvUrl);docvUrl=null;}$("docv-body").replaceChildren();}
+async function openAsset(id,nombre){const tok=++docvTok,body=$("docv-body"),msg=$("docv-msg");
+  if(docvUrl){URL.revokeObjectURL(docvUrl);docvUrl=null;}
+  $("docv-title").textContent=nombre||"Documento";msg.textContent="";body.replaceChildren(h("div",{class:"empty"},"Cargando…"));
+  $("docv-dl").onclick=()=>downloadAsset(id,nombre,msg);
+  if(!$("docv").open)$("docv").showModal();
+  try{const b=await getBlob(id);if(tok!==docvTok)return;
+    if((b.type||"").startsWith("image/")){docvUrl=URL.createObjectURL(b);body.replaceChildren(h("img",{src:docvUrl,alt:nombre||"Documento"}));return;}
+    const lib=await loadPdf();if(tok!==docvTok)return;
+    const pdf=await lib.getDocument({data:new Uint8Array(await b.arrayBuffer()),isEvalSupported:false}).promise;if(tok!==docvTok)return;
+    const n=pdf.numPages;body.replaceChildren(h("div",{class:"dv-info"},n+(n===1?" página":" páginas")));
+    const W=Math.max(280,Math.min(body.clientWidth-32,900)),dpr=Math.min(window.devicePixelRatio||1,2);
+    for(let i=1;i<=n;i++){if(tok!==docvTok)return;const pg=await pdf.getPage(i);const v1=pg.getViewport({scale:1});const vp=pg.getViewport({scale:W/v1.width*dpr});
+      const c=h("canvas",{width:Math.floor(vp.width),height:Math.floor(vp.height),style:"width:"+Math.floor(vp.width/dpr)+"px","aria-label":"Página "+i});body.append(c);
+      await pg.render({canvasContext:c.getContext("2d"),viewport:vp}).promise;}
+  }catch(e){if(tok!==docvTok)return;body.replaceChildren(h("div",{class:"notice"},"No se pudo mostrar el documento aquí. Pulsa «Descargar» para abrirlo en tu equipo."));}}
+/* ---------- ficha de proveedor en modo lectura ---------- */
+const VF_GROUPS=[["Qué ofrece",["formatos","materiales","materias_primas","marcas","especialidades","tipo","rol","sostenibilidad"]],
+  ["Condiciones",["moq","plazo","proyectos"]],["Contacto",["contacto_nombre","contacto_cargo","email","telefono","web","ubicacion"]],
+  ["Seguimiento",["estado","valoracion","origen","origen_detalle"]]];
+const VF_OLD=[["certificaciones","Certificaciones"],["fecha_contacto","Fecha de contacto"],["proximo_paso","Próximo paso"]];
+let vfCur=null;
+function openProvView(col,p){const s=SCHEMAS[col];const cur=findRec(col,p.id)||p;vfCur={col,id:cur.id};
+  $("vf-title").textContent=cur.empresa||"Proveedor";$("vf-err").textContent="";$("vf-edit").hidden=!canWrite;
+  const body=$("vf-body");body.replaceChildren();
+  const label=f=>f.l.replace(/\s*\(.*?\)\s*$/,"");
+  const val=(k,v)=>{if(Array.isArray(v))return v.length?h("span",{class:"chips"},v.map(x=>h("span",{class:"chip"},x))):null;
+    if(v==null||v==="")return null;if(k==="web"){const u=safeUrl(v);return u?h("a",{href:u,target:"_blank",rel:"noopener"},v):String(v);}
+    if(k==="email"||k==="telefono")return h("span",{class:"sel"},String(v));return String(v);};
+  ap(body,h("div",{class:"chips"},estadoChip(cur.estado),col==="packaging"&&cur.tipo?h("span",{class:"chip sage"},cur.tipo):null,col==="prov_ingredientes"&&cur.rol?h("span",{class:"chip sage"},cur.rol):null,cur.valoracion?h("span",{class:"chip",title:"Valoración"},cur.valoracion):null));
+  const used=new Set(["empresa","notas"]);
+  const sec=(t,rows)=>{rows=rows.filter(r=>r[1]!=null);if(!rows.length)return;ap(body,h("div",{class:"vf-sec"},h("h4",null,t),h("dl",{class:"vf-dl"},rows.flatMap(([l,v])=>[h("dt",null,l),h("dd",null,v)]))));};
+  for(const[t,keys]of VF_GROUPS){const rows=[];for(const k of keys){const f=s.fields.find(x=>x.k===k);if(!f)continue;used.add(k);rows.push([label(f),val(k,cur[k])]);}sec(t,rows);}
+  const rest=s.fields.filter(f=>!used.has(f.k)).map(f=>[label(f),val(f.k,cur[f.k])]).concat(VF_OLD.map(([k,l])=>[l,val(k,cur[k])]));sec("Otros datos",rest);
+  if(cur.notas)ap(body,h("div",{class:"vf-sec"},h("h4",null,"Notas"),h("p",{class:"vf-notas"},cur.notas)));
+  if(col==="prov_ingredientes"&&cur.empresa){const fichas=data.ingredientes.filter(t=>mentions(t.proveedor,cur.empresa));
+    if(fichas.length)ap(body,h("div",{class:"vf-sec"},h("h4",null,"Fichas de ingredientes"),h("div",null,fichas.flatMap((t,k)=>[k?", ":"",h("button",{type:"button",class:"linkbtn",onclick:()=>{$("vfdlg").close();openIng=t.id;location.hash="ingredientes";}},t.nombre)]))));}
+  const list=cur.adjuntos||[];
+  ap(body,h("div",{class:"vf-sec"},h("h4",null,"Documentos"),list.length?h("div",null,list.map(a=>h("div",{class:"deck"},
+      h("span",{style:"min-width:0;overflow-wrap:anywhere"},h("strong",null,a.nombre||"Documento"),h("span",{style:"color:var(--muted);font-size:12.5px"}," · "+[a.tipo,fdate(a.fecha)].filter(x=>x&&x!=="—").join(" · "))),
+      h("span",{style:"display:flex;gap:12px;flex:none"},...docActions(a))))):h("div",{class:"empty"},"Sin documentos todavía.")));
+  const meta=[cur.creado?"Alta: "+fdate(cur.creado)+(cur.creado_por?" ("+cur.creado_por+")":""):"",cur.actualizado?"Última edición: "+fdate(cur.actualizado)+(cur.actualizado_por?" ("+cur.actualizado_por+")":""):""].filter(Boolean).join(" · ");
+  if(meta)ap(body,h("div",{class:"vf-meta"},meta));
+  $("vfdlg").showModal();}
 /* ---------- documentos adjuntos (brochures, catálogos, cotizaciones…) ---------- */
 function renderAdj(col,doc,box){box.replaceChildren();
   ap(box,h("div",{class:"adj-h"},"Documentos"),h("div",{class:"adj-n"},"Brochures, catálogos, cotizaciones, fichas técnicas… Se pueden subir PDF e imágenes (máx. 20 MB). Para Word, Excel o PowerPoint, guarda el enlace de SharePoint u OneDrive."));
@@ -1307,7 +1494,7 @@ function renderAdj(col,doc,box){box.replaceChildren();
   const cur=findRec(col,doc.id)||doc;const list=cur.adjuntos||[];
   ap(box,list.length?h("div",null,list.map(a=>{const href=a.asset_id?"/_blob/"+a.asset_id:safeUrl(a.url);
       return h("div",{class:"deck"},h("span",{style:"min-width:0;overflow-wrap:anywhere"},h("strong",null,a.nombre||"Documento"),h("span",{style:"color:var(--muted);font-size:12.5px"}," · "+[a.tipo,fdate(a.fecha)].filter(x=>x&&x!=="—").join(" · "))),
-        h("span",{style:"display:flex;gap:12px;flex:none"},href?h("a",{href,target:"_blank",rel:"noopener"},"Abrir"):null,
+        h("span",{style:"display:flex;gap:12px;flex:none"},...docActions(a),
           canWrite?h("button",{type:"button",class:"linkbtn",onclick:()=>saveAdj(col,doc,list.filter(x=>x.id!==a.id),"quitar documento",box)},"Quitar"):null));}))
     :h("div",{class:"empty"},"Sin documentos todavía."));
   if(!canWrite)return;
@@ -1450,16 +1637,28 @@ function fConcepto(p,sec){
 /* ---------- pasos de la fase (ficha del proyecto) ---------- */
 const slugF=v=>nrmF(v).replace(/ /g,"-");
 function pasosId(pid,i){return pid+"--"+slugF(FASES_DEF[i].v);}
-function pasosDoc(p){const i=faseIdx(p.fase);return data.pasos_fase.find(x=>x.id===pasosId(p.id,i));}
-function pasosDe(p){const d=pasosDoc(p);if(d)return d.pasos||[];const i=faseIdx(p.fase);
-  return PASOS_TPL[i].map(t=>({id:t.id,texto:t.t,estado:"Pendiente"}));}
+function pasosDocI(p,i){return data.pasos_fase.find(x=>x.id===pasosId(p.id,i));}
+function pasosDeI(p,i){const d=pasosDocI(p,i);if(d)return d.pasos||[];return PASOS_TPL[i].map(t=>({id:t.id,texto:t.t,estado:"Pendiente"}));}
+function pasosDoc(p){return pasosDocI(p,faseIdx(p.fase));}
+function pasosDe(p){return pasosDeI(p,faseIdx(p.fase));}
+const tplOfI=(i,id)=>PASOS_TPL[i].find(t=>t.id===id)||null;
+/* Estado efectivo de una tarea. Las tareas de fases ya superadas que sigan pendientes se consideran completadas
+   «por avance de fase» (origen: avance_fase), salvo que se hayan reabierto expresamente (reabierto: true).
+   Las completadas sin origen son manuales (registros anteriores a esta distinción). */
+function pasoEf(p,i,x){const cur=faseIdx(p.fase);
+  if(i<cur&&!resuelto(x)&&!x.reabierto)return Object.assign({},x,{estado:"Completado",origen:"avance_fase",fecha:"",_virtual:true});
+  if(x.estado==="Completado"&&!x.origen)return Object.assign({},x,{origen:"manual"});
+  return x;}
+const matPaso=x=>{const y=Object.assign({},x);delete y._virtual;return y;};
 const tplOf=(p,id)=>PASOS_TPL[faseIdx(p.fase)].find(t=>t.id===id)||null;
 const resuelto=x=>x.estado==="Completado"||x.estado==="No aplica";
 function nextPaso(p){return pasosDe(p).find(x=>!resuelto(x))||null;}
 function notifEstado(x){const l=(x.datos&&x.datos.notificaciones)||[];if(!l.length)return "Pendiente";
   if(l.every(n=>n.estado==="No aplica"))return "No aplica";return l.every(n=>["Presentada","Confirmada","No aplica"].includes(n.estado))?"Completado":"Pendiente";}
-async function savePasos(p,list,accion,resp){const i=faseIdx(p.fase);const id=pasosId(p.id,i);const t=todayISO();
-  const prev=pasosDe(p);const evs=pasosEventos(prev,list);
+function savePasos(p,list,accion,resp){return savePasosI(p,faseIdx(p.fase),list,accion,resp);}
+async function savePasosI(p,i,list,accion,resp){const id=pasosId(p.id,i);const t=todayISO();
+  list=list.map(x=>{const y=matPaso(x);if(y.estado==="Completado"){if(!y.origen)y.origen="manual";delete y.reabierto;}else{delete y.origen;if(y.estado==="No aplica")delete y.reabierto;}return y;});
+  const prev=pasosDeI(p,i);const evs=pasosEventos(prev,list);
   if(!evs.length&&JSON.stringify(prev)===JSON.stringify(list))return;
   try{if(all.pasos_fase.some(x=>x.id===id))await db.collection("pasos_fase").doc(id).update({pasos:list,actualizado:t,actualizado_por:"app"});
     else await db.collection("pasos_fase").doc(id).set({proyecto_id:p.id,fase:FASES_DEF[i].v,pasos:list,creado:t,creado_por:"app",actualizado:t,actualizado_por:"app"});
@@ -1471,9 +1670,13 @@ function pasosEventos(prev,list){const ev=[];const pm=new Map(prev.map(x=>[x.id,
   for(const x of list){const o=pm.get(x.id);
     if(!o){ev.push({tipo:"Paso añadido",tarea:x.texto,paso_id:x.id});if(x.estado&&x.estado!=="Pendiente")ev.push({tipo:x.estado==="No aplica"?"No aplica":"Completado",tarea:x.texto,paso_id:x.id});continue;}
     if((o.texto||"")!==(x.texto||""))ev.push({tipo:"Paso modificado",tarea:x.texto,paso_id:x.id,detalle:"Antes: "+(o.texto||"")});
+    const rng=z=>(z.plan_inicio?fdmy(z.plan_inicio):"—")+" → "+(z.plan_fin?fdmy(z.plan_fin):"—");
+    if((o.plan_inicio||"")!==(x.plan_inicio||"")||(o.plan_fin||"")!==(x.plan_fin||""))ev.push({tipo:"Planificación modificada",tarea:x.texto,paso_id:x.id,detalle:"Prevista: "+rng(x)+(o.plan_inicio||o.plan_fin?" (antes: "+rng(o)+")":"")});
     const a=o.estado||"Pendiente",b=x.estado||"Pendiente";
     if(a!==b){let tipo=null;
-      if(b==="Completado")tipo="Completado";
+      if(b==="Completado"&&x.origen==="avance_fase")tipo=null;
+      else if(b==="Completado")tipo="Completado";
+      else if(b==="En curso")tipo="En curso";
       else if(b==="No aplica")tipo="No aplica";
       else if(b==="Pendiente")tipo=a==="Completado"?"Reabierto":"Vuelve a pendiente";
       if(tipo)ev.push({tipo,tarea:x.texto,paso_id:x.id,detalle:a==="No aplica"&&b!=="No aplica"?"Antes: no aplica":""});}}
@@ -1553,7 +1756,7 @@ function openNotif(p,x){let l=JSON.parse(JSON.stringify((x.datos&&x.datos.notifi
     const up=assetsApi?h("label",{class:"btn w",style:"margin:0;font-size:13px;padding:6px 10px"},"Subir PDF",h("input",{type:"file",accept:"application/pdf,image/png,image/jpeg",hidden:true,onchange:async e=>{const fl=e.target.files[0];if(!fl)return;
       try{$("gdlg-err").textContent="Subiendo…";const r=await assetsApi.upload(fl,{type:fl.type});n.justificante="/_blob/"+r.id;n.justificante_nombre=fl.name;$("gdlg-err").textContent="";draw();}catch(x){$("gdlg-err").textContent="No se pudo subir el justificante.";}}})):null;
     rowsBox.append(h("div",{class:"notif-row"},pais,est,f,j,up,h("button",{type:"button",class:"linkbtn",onclick:()=>{l.splice(k,1);draw();}},"Quitar"),
-      n.justificante&&n.justificante.startsWith("/_blob/")?h("a",{href:n.justificante,target:"_blank",rel:"noopener",class:"m"},n.justificante_nombre||"Justificante"):null));});};
+      n.justificante&&n.justificante.startsWith("/_blob/")?h("button",{type:"button",class:"linkbtn m",onclick:()=>openAsset(n.justificante.slice(7),n.justificante_nombre||"Justificante.pdf")},n.justificante_nombre||"Justificante"):null));});};
   draw();
   openMini("Notificaciones de comercialización",b=>ap(b,h("div",{class:"full gate-obj"},"Una línea por país. El paso queda completado cuando todas las notificaciones aplicables están presentadas o confirmadas."),rowsBox,
       h("div",{class:"full"},h("button",{type:"button",onclick:()=>{l.push({pais:"",estado:"Pendiente",fecha:"",justificante:""});draw();}},"Añadir país"))),"Guardar",
@@ -1572,7 +1775,8 @@ function fPasos(p,sec){
   const rows=list.map(x=>{const tp=tplOf(p,x.id),k=tp&&tp.kind,done=x.estado==="Completado",na=x.estado==="No aplica";
     const cb=h("input",{type:"checkbox",checked:done,disabled:!canWrite||na||k==="notif","aria-label":x.texto,
       onchange:e=>{if(e.target.checked){e.target.checked=false;checkPaso(p,x);}else setPaso(p,x.id,{estado:"Pendiente",fecha:""},"paso pendiente");}});
-    const meta=pasoMeta(p,x);
+    const late=!done&&!na&&x.plan_fin&&x.plan_fin<todayISO();
+    const meta=[x.estado==="En curso"?"En curso":"",pasoMeta(p,x),!done&&!na&&x.plan_fin?"Prevista: "+fdmy(x.plan_fin)+(late?" · retrasada":""):""].filter(Boolean).join(" · ");
     const acts=canWrite?h("span",{class:"paso-acts"},
       k==="notif"&&!na?h("button",{type:"button",class:"linkbtn",onclick:()=>openNotif(p,x)},"Gestionar"):null,
       (k==="aprob"||k==="lote")&&done?h("button",{type:"button",class:"linkbtn",onclick:()=>k==="aprob"?openAprob(p,x):openLote(p,x)},"Editar"):null,
@@ -1608,7 +1812,24 @@ function openAvance(p,dir){const i=faseIdx(p.fase),T=FASES_DEF[i+dir];if(!T)retu
     const t=todayISO(),id=p.id+"-"+fecha+"-"+Math.random().toString(36).slice(2,6);
     await db.collection("cambios_fase").doc(id).set({proyecto_id:p.id,de:cur.fase||"Idea",a:T.v,tipo:dir>0?"Avance":"Retroceso",fecha,responsable:resp,decision:nota,pasos:pasosDe(cur),creado:t,creado_ts:new Date().toISOString(),creado_por:"app",actualizado:t,actualizado_por:"app"});
     await db.collection("pipeline").doc(p.id).update({fase:T.v,actualizado:t,actualizado_por:"app"});
-    logHist("pipeline",p.id,(dir>0?"paso de fase: ":"vuelta de fase: ")+T.l,["fase"]);});}
+    logHist("pipeline",p.id,(dir>0?"paso de fase: ":"vuelta de fase: ")+T.l,["fase"]);
+    try{if(dir>0)await autoCompletarAnteriores(cur,i+1);else await revertirAuto(cur,i-1);}catch(e){}});}
+/* Al avanzar: las tareas pendientes de todas las fases superadas pasan a «Completado por avance de fase», sin fecha de finalización.
+   Se conserva lo completado manualmente (con su fecha) y lo marcado «No aplica». Un único registro en el historial. */
+async function autoCompletarAnteriores(p,upto){let n=0;const fs=[];const t=todayISO();
+  for(let i=0;i<upto;i++){let k=0;
+    const list=pasosDeI(p,i).map(x=>{if(resuelto(x))return x;k++;const y=Object.assign({},x,{estado:"Completado",origen:"avance_fase",fecha:""});delete y.reabierto;return y;});
+    if(!k)continue;n+=k;fs.push(FASES_DEF[i].l);const id=pasosId(p.id,i);
+    if(all.pasos_fase.some(x=>x.id===id))await db.collection("pasos_fase").doc(id).update({pasos:list,actualizado:t,actualizado_por:"app"});
+    else await db.collection("pasos_fase").doc(id).set({proyecto_id:p.id,fase:FASES_DEF[i].v,pasos:list,creado:t,creado_por:"app",actualizado:t,actualizado_por:"app"});
+    logHist("pasos_fase",id,"completado por avance de fase",["pasos"]);}
+  if(n)await logEvento(p,FASES_DEF[Math.min(upto,FASES_DEF.length-1)].v,"Completado por avance de fase",n+(n===1?" tarea de fases anteriores marcada":" tareas de fases anteriores marcadas")+" como completadas por avance de fase",{detalle:"Fases: "+fs.join(", ")+". Sin fecha de finalización registrada."});}
+/* Al volver a una fase: lo que se dio por completado solo por haberla superado vuelve a pendiente; lo manual se conserva. */
+async function revertirAuto(p,i){if(i<0)return;const d=pasosDocI(p,i);if(!d)return;let k=0;
+  const list=(d.pasos||[]).map(x=>{if(x.estado==="Completado"&&x.origen==="avance_fase"){k++;const y=Object.assign({},x,{estado:"Pendiente",fecha:""});delete y.origen;return y;}return x;});
+  if(!k)return;const t=todayISO();await db.collection("pasos_fase").doc(d.id).update({pasos:list,actualizado:t,actualizado_por:"app"});
+  logHist("pasos_fase",d.id,"vuelta de fase: tareas por avance de fase a pendiente",["pasos"]);
+  await logEvento(p,FASES_DEF[i].v,"Vuelven a pendiente",k+(k===1?" tarea completada por avance de fase vuelve":" tareas completadas por avance de fase vuelven")+" a pendiente al regresar a esta fase",{});}
 function openLanzado(p){openMini("Marcar como lanzado",b=>ap(b,
     fIn("g-fecha","Fecha efectiva de lanzamiento *","date",todayISO()),
     h("label",{for:"g-resp"},"Aprobado por *",h("input",{id:"g-resp",type:"text",list:"dl-equipo",value:"Ana Heredia"}),h("datalist",{id:"dl-equipo"},EQUIPO.map(x=>h("option",{value:x})))),
@@ -1618,7 +1839,8 @@ function openLanzado(p){openMini("Marcar como lanzado",b=>ap(b,
     const t=todayISO();
     await db.collection("cambios_fase").doc(p.id+"-"+fecha+"-lanzado").set({proyecto_id:p.id,de:cur.fase,a:cur.fase,tipo:"Lanzado",fecha,responsable:resp,decision:nota,pasos:pasosDe(cur),creado:t,creado_ts:new Date().toISOString(),creado_por:"app",actualizado:t,actualizado_por:"app"});
     await db.collection("pipeline").doc(p.id).update({lanzado:true,fecha_lanzamiento:fecha,actualizado:t,actualizado_por:"app"});
-    logHist("pipeline",p.id,"lanzado",["lanzado","fecha_lanzamiento"]);});}
+    logHist("pipeline",p.id,"lanzado",["lanzado","fecha_lanzamiento"]);
+    try{await autoCompletarAnteriores(cur,faseIdx(cur.fase));}catch(e){}});}
 
 /* ---------- ficha de proyecto ---------- */
 function ap(el,...k){el.append(...k.flat().filter(x=>x!=null&&x!==false));}
@@ -2231,7 +2453,7 @@ function fBenchmark(p,sec){
   if(T){const fl=T.filas||[];const n=v=>v==null||v===""?"—":typeof v==="number"?fmtNum(v):String(v);
     const money=v=>typeof v==="number"?eur(v):"—";
     const isN=c=>c.t==="eur"||c.t==="num";
-    const tablaC=()=>h("div",{class:"tbl sm"},h("table",null,h("thead",null,h("tr",null,T.columnas.map(c=>h("th",{class:isN(c)?"num":null},c.l)))),h("tbody",null,fl.map(r=>h("tr",{class:/viteba/i.test(r.producto)?"me-row":null},T.columnas.map(c=>{const v=r[c.k];if(c.k==="fuente"){const u=safeUrl(v);return h("td",null,u?h("a",{href:u,target:"_blank",rel:"noopener"},"Ver"):"—");}if(c.k==="producto")return h("td",null,h("strong",null,n(v)));return h("td",{class:isN(c)?"num":null},c.t==="eur"?money(v):n(v));}))))));
+    const tablaC=()=>h("div",{class:"tbl sm"},h("table",null,h("thead",null,h("tr",null,T.columnas.map(c=>h("th",{class:isN(c)?"num":null},c.l)))),h("tbody",null,fl.map(r=>h("tr",{class:/viteba/i.test(r.producto)?"me-row":null},T.columnas.map(c=>{const v=r[c.k];if(c.k==="fuente"){const u=safeUrl(v);return h("td",null,u?h("a",{href:u,target:"_blank",rel:"noopener"},"Ver"):"—");}if(c.k==="producto")return h("td",null,h("strong",null,n(v)));if(c.t==="more")return h("td",null,v?h("details",null,h("summary",{style:"cursor:pointer;color:var(--muted)"},"Ver"),h("div",{style:"white-space:normal;min-width:240px;max-width:420px;margin-top:4px"},String(v))):"—");return h("td",{class:isN(c)?"num":null},c.t==="eur"?money(v):n(v));}))))));
     ap(sec,h("div",{style:"font-size:13px;color:var(--muted)"},[T.titulo,T.revision?"revisión "+fdate(T.revision):"",T.origen?"origen: "+T.origen:""].filter(Boolean).join(" · ")),
       T.conclusion?h("div",{class:"long"},T.conclusion):null,
       (T.columnas||[]).length?tablaC():h("div",{class:"tbl sm"},h("table",null,h("thead",null,h("tr",null,["Producto","Materia prima","Forma","EPA mg/g","DHA mg/g","Omega-3 mg/g","Perlas","Perlas/día","Omega-3/día","Días","PVP","€/día","€/g omega-3","Ventas/mes","Fuente"].map((x,k)=>h("th",{class:k>=3&&k<=13&&k!==7&&k!==8&&k!==9?"num":null},x)))),
@@ -2278,7 +2500,7 @@ function fPackaging(p,sec){
           h("td",null,m.aporta?h("span",{class:"chip "+(m.aporta==="CMO"?"":"sage")},m.aporta):"—"),
           h("td",{class:"num"},numOk(m.coste_unidad)?eu(m.coste_unidad):"—"),
           h("td",null,[m.fecha_compra?fdate(m.fecha_compra):"",numOk(m.cantidad_compra)?Number(m.cantidad_compra).toLocaleString("es-ES")+" uds":""].filter(Boolean).join(" · ")||"—"),
-          h("td",null,adj.length?h("div",{style:"display:flex;flex-direction:column;gap:2px"},adj.map(a=>{const href=a.asset_id?"/_blob/"+a.asset_id:safeUrl(a.url);return href?h("a",{href,target:"_blank",rel:"noopener",style:"font-size:13px"},a.nombre||"Documento"):h("span",null,a.nombre||"Documento");})):h("span",{style:"color:var(--muted);font-size:13px"},"Sin adjuntar")),
+          h("td",null,adj.length?h("div",{style:"display:flex;flex-direction:column;gap:2px"},adj.map(a=>h("span",{style:"font-size:13px;display:flex;gap:8px;flex-wrap:wrap;align-items:baseline"},h("span",null,a.nombre||"Documento"),...docActions(a)))):h("span",{style:"color:var(--muted);font-size:13px"},"Sin adjuntar")),
           h("td",null,h("button",{type:"button",class:"linkbtn",onclick:()=>openForm("materiales_pack",m)},canWrite?"Editar y adjuntar":"Ver")));}))))
         :h("div",{class:"empty"},"Aún no hay materiales de packaging "+nv.toLowerCase()+" ("+ej+")."),
       nuestros.length?h("div",{class:"fz-note"},"Coste de lo que aporta Viteba: "+eu(tot)+" por unidad de producto"+(sinCoste?" (faltan "+sinCoste+" materiales sin coste)":"")+"."):null,
@@ -2298,52 +2520,216 @@ function fDocumentos(p,sec){
     canWrite?h("div",null,h("button",{type:"button",class:"linkbtn",onclick:()=>openForm("documentos",null,{fecha:todayISO()},{proyecto_id:p.id})},"Añadir documento (enlace)")):null);
   const decks=data.comites.filter(c=>data.agenda.some(a=>a.comite_id===c.id&&(a.origen_id===p.id||(findRec("formulas",a.origen_id)||{}).proyecto_id===p.id))).flatMap(c=>(c.decks||[]).map(d=>({c,d})));
   ap(sec,h("div",{class:"ag-sec"},"Decks de comités donde se trató"),
-    decks.length?h("div",{class:"panel"},decks.map(({c,d})=>h("div",{class:"deck"},h("span",null,(d.nombre||"Deck")+" · "+fdate(c.fecha)),d.asset_id?h("a",{href:"/_blob/"+d.asset_id,target:"_blank",rel:"noopener"},"Abrir PDF"):null))):h("div",{class:"empty"},"Ninguno todavía."));
+    decks.length?h("div",{class:"panel"},decks.map(({c,d})=>h("div",{class:"deck"},h("span",null,(d.nombre||"Deck")+" · "+fdate(c.fecha)),d.asset_id?h("span",{style:"display:flex;gap:12px;flex:none"},...docActions({asset_id:d.asset_id,nombre:d.nombre||"Deck.pdf"})):null))):h("div",{class:"empty"},"Ninguno todavía."));
 }
 const fdmy=s=>{if(!s)return "—";const m=String(s).slice(0,10).split("-");return m.length===3?m[2]+"/"+m[1]+"/"+m[0]:s;};
 const notAna=r=>r&&!/^ana heredia$/i.test(String(r).trim());
+const EV_LABEL={"Completado":"Completada manualmente","Reabierto":"Reabierta","Paso añadido":"Tarea añadida","Paso modificado":"Tarea modificada","Paso retirado":"Tarea retirada","En curso":"Iniciada","Vuelve a pendiente":"Vuelve a pendiente"};
 function histEventos(p){
-  const ev=[];const own=data.eventos_proyecto.filter(e=>e.proyecto_id===p.id);
-  /* Pasos: solo cuentan los que están marcados ahora (Completado o No aplica), una vez cada uno y con la fecha del último marcado.
-     Al desmarcar un paso desaparece del historial; los registros de reabrir, añadir o modificar pasos no se muestran. */
-  const estados=new Map();for(const d of data.pasos_fase.filter(d=>d.proyecto_id===p.id))for(const x of d.pasos||[])estados.set(nrmF(d.fase)+"|"+x.id,x);
-  const best=new Map();
-  for(const e of own){if(!e.paso_id){if(e.tipo)ev.push({ts:e.ts||e.fecha,fase:e.fase,tipo:e.tipo,tarea:e.tarea,resp:e.responsable,detalle:e.detalle});continue;}
-    if(e.tipo!=="Completado"&&e.tipo!=="No aplica")continue;const k=nrmF(e.fase)+"|"+e.paso_id;const x=estados.get(k);
-    if(!x||x.estado!==e.tipo)continue;const pr=best.get(k);if(!pr||String(e.ts||e.fecha)>String(pr.ts||pr.fecha))best.set(k,e);}
-  for(const e of best.values())ev.push({ts:e.ts||e.fecha,fase:e.fase,tipo:e.tipo,tarea:(estados.get(nrmF(e.fase)+"|"+e.paso_id)||{}).texto||e.tarea,resp:e.responsable,detalle:""});
-  /* Cambios de fase registrados */
+  const ev=[];const own=data.eventos_proyecto.filter(e=>e.proyecto_id===p.id);const conEv=new Set();
+  /* Registro completo: cada acontecimiento guardado aparece una vez, también reaperturas y cambios de tareas */
+  for(const e of own){if(!e.tipo)continue;
+    ev.push({ts:e.ts||e.fecha,fase:e.fase,tipo:EV_LABEL[e.tipo]||e.tipo,tarea:e.tarea,resp:e.responsable,detalle:e.detalle});
+    if(e.paso_id&&(e.tipo==="Completado"||e.tipo==="No aplica"))conEv.add(nrmF(e.fase)+"|"+e.paso_id);}
   for(const c of data.cambios_fase.filter(c=>c.proyecto_id===p.id)){
     const tipo=c.tipo==="Lanzado"?"Lanzado":c.tipo==="Retroceso"?"Vuelta de fase":"Cambio de fase";
     ev.push({ts:c.creado_ts||c.fecha,fase:c.tipo==="Lanzado"?c.de:c.a,tipo,tarea:c.tipo==="Lanzado"?"Fecha efectiva de lanzamiento: "+fdmy(c.fecha):faseLabel(c.de)+" → "+faseLabel(c.a),resp:c.responsable,detalle:c.decision});}
-  /* Pasos completados o «No aplica» antes de que existiera este registro: se usa la fecha guardada en el paso */
-  const conEv=new Set(best.keys());
+  /* Tareas completadas o «No aplica» antes de que existiera el registro: se usa la fecha guardada en la tarea (nunca las de avance de fase) */
   for(const d of data.pasos_fase.filter(d=>d.proyecto_id===p.id))
-    for(const x of d.pasos||[])if((x.estado==="Completado"||x.estado==="No aplica")&&x.fecha&&!conEv.has(nrmF(d.fase)+"|"+x.id))
-      ev.push({ts:x.fecha,fase:d.fase,tipo:x.estado==="Completado"?"Completado":"No aplica",tarea:x.texto,resp:x.datos&&x.datos.qa_responsable&&x.estado==="Completado"?x.datos.qa_responsable:""});
-  /* Creación del proyecto (solo si está registrada) */
+    for(const x of d.pasos||[])if((x.estado==="Completado"||x.estado==="No aplica")&&x.origen!=="avance_fase"&&x.fecha&&!conEv.has(nrmF(d.fase)+"|"+x.id))
+      ev.push({ts:x.fecha,fase:d.fase,tipo:x.estado==="Completado"?"Completada manualmente":"No aplica",tarea:x.texto,resp:x.datos&&x.datos.qa_responsable&&x.estado==="Completado"?x.datos.qa_responsable:""});
   if(p.creado){const first=[...data.cambios_fase.filter(c=>c.proyecto_id===p.id)].sort((a,b)=>(a.creado_ts||a.fecha||"").localeCompare(b.creado_ts||b.fecha||""))[0];
     ev.push({ts:p.creado_ts||p.creado,fase:first?first.de:p.fase,tipo:"Proyecto creado",tarea:p.nombre});}
   return ev.filter(e=>e.ts).sort((a,b)=>String(b.ts).localeCompare(String(a.ts)));}
+
+/* ---------- Historial: diagrama de Gantt ----------
+   Usa los mismos registros que el checklist del Resumen (pasos_fase). Fechas previstas: plan_inicio y plan_fin.
+   Fechas reales: inicio (al pasar a «En curso») y fecha (al completar). Nunca se dibuja una barra sin fechas registradas. */
+const GT={open:{},scroll:{},zoom:6,log:{},day:null};
+const dN=s=>{if(!s)return null;const m=String(s).slice(0,10).match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?Date.UTC(+m[1],m[2]-1,+m[3])/864e5:null;};
+const dISO=n=>new Date(n*864e5).toISOString().slice(0,10);
+/* Fecha de hoy según el reloj local (no UTC), para la línea «Hoy» */
+const hoyLocal=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
+setInterval(()=>{const d=hoyLocal();if(GT.day&&GT.day!==d&&proj&&proj.tab==="historial")renderPipeline();},600000);
+const MESES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+/* Fechas de cada fase. Se guardan en su documento de pasos_fase (plan_inicio, plan_fin, real_inicio, real_fin).
+   Prevista: la manual manda; si no hay, se calcula de las tareas solo cuando todas las que aplican tienen inicio y fin previstos.
+   Real: la manual manda; si no hay, se toma de los cambios de fase registrados. Nunca se inventa. */
+function faseInfo(p,i,tasks){const cs=data.cambios_fase.filter(c=>c.proyecto_id===p.id);const cur=faseIdx(p.fase);const d=pasosDocI(p,i)||{};
+  const ins=cs.filter(c=>c.tipo==="Avance"&&faseIdx(c.a)===i).map(c=>c.fecha).filter(Boolean).sort();
+  const outs=cs.filter(c=>(c.tipo==="Avance"||c.tipo==="Lanzado")&&faseIdx(c.de)===i).map(c=>c.fecha).filter(Boolean).sort();
+  let ini=ins[0]||"";
+  if(!ini&&p.creado){const first=[...cs].sort((a,b)=>(a.creado_ts||a.fecha||"").localeCompare(b.creado_ts||b.fecha||""))[0];
+    if(faseIdx(first?first.de:p.fase)===i)ini=String(p.creado_ts||p.creado).slice(0,10);}
+  const st=p.lanzado||i<cur?"done":i===cur?"cur":"fut";
+  const rI=d.real_inicio||ini,rF=d.real_fin||(outs.length?outs[outs.length-1]:"");
+  const ap_=tasks.filter(x=>x.estado!=="No aplica");const full=ap_.length&&ap_.every(x=>x.plan_inicio&&x.plan_fin);
+  let pI="",pF="",pSrc="",conF=ap_.filter(x=>x.plan_inicio&&x.plan_fin).length;
+  if(d.plan_inicio||d.plan_fin){pI=d.plan_inicio||"";pF=d.plan_fin||"";pSrc="manual";}
+  else if(full){pI=ap_.map(x=>x.plan_inicio).sort()[0];pF=ap_.map(x=>x.plan_fin).sort().pop();pSrc="tareas";}
+  const marks=cs.filter(c=>c.fecha&&(faseIdx(c.a)===i||faseIdx(c.de)===i)).map(c=>({fecha:c.fecha,t:c.tipo==="Lanzado"?"Lanzado":c.tipo==="Retroceso"?(faseIdx(c.a)===i?"Vuelta desde "+faseLabel(c.de):"Vuelta a "+faseLabel(c.a)):(faseIdx(c.a)===i?"Inicio de fase (desde "+faseLabel(c.de)+")":"Fase superada")}));
+  return {st,pI,pF,pSrc,conF,nAp:ap_.length,rI,rF,rIman:!!d.real_inicio,rFman:!!d.real_fin,marks,doc:d};}
+function tareaEstado(x,today){const late=!resuelto(x)&&x.plan_fin&&x.plan_fin<today;
+  if(x.estado==="Completado"){const auto=x.origen==="avance_fase";
+    return {ic:auto?"auto":"ok",txt:(auto?"Completada por avance de fase":"Completada")+" · "+(x.fecha?fdmy(x.fecha):"Fecha no registrada"),late:false};}
+  if(x.estado==="No aplica")return {ic:"na",txt:"No aplica",late:false};
+  if(x.estado==="En curso")return {ic:"cur",txt:"En curso"+(x.inicio?" desde "+fdmy(x.inicio):""),late};
+  return {ic:"",txt:"Pendiente",late};}
+/* Burbuja con fechas: al pasar el cursor o al pulsar una barra */
+let gtPop=null,gtPin=false,gtDrag=null;
+window.addEventListener("pointermove",e=>{const d=gtDrag;if(!d)return;const dx=e.clientX-d.x;if(Math.abs(dx)>4){d.moved=true;d.sc.classList.add("drag");}if(d.moved)d.sc.scrollLeft=d.s-dx;});
+window.addEventListener("pointerup",()=>{const d=gtDrag;if(!d)return;gtDrag=null;d.sc.classList.remove("drag");if(d.moved){d.sc.dataset.nc="1";setTimeout(()=>delete d.sc.dataset.nc,0);}});
+function gtTip(el,show){if(!gtPop){gtPop=h("div",{class:"gt-pop",role:"tooltip"});document.body.append(gtPop);
+    document.addEventListener("pointerdown",e=>{if(gtPin&&!e.target.closest("[data-tip]")){gtPin=false;gtPop.hidden=true;}});
+    window.addEventListener("scroll",()=>{if(!gtPin)gtPop.hidden=true;},{passive:true});}
+  if(!show){if(!gtPin)gtPop.hidden=true;return;}
+  gtPop.replaceChildren(...el.dataset.tip.split("\n").map((l,k)=>h("div",{class:k?"":"gt-pop-h"},l)));gtPop.hidden=false;
+  const r=el.getBoundingClientRect(),pw=gtPop.offsetWidth,ph=gtPop.offsetHeight;
+  let x=Math.min(Math.max(8,r.left+r.width/2-pw/2),innerWidth-pw-8),y=r.top-ph-8;if(y<8)y=r.bottom+8;
+  gtPop.style.left=x+"px";gtPop.style.top=y+"px";}
 function fHistorial(p,sec){
-  ap(sec,h("h3",null,"Historial"),h("div",{style:"font-size:13px;color:var(--muted)"},"Tareas completadas, reabiertas, marcadas como «No aplica» y cambios de fase, del más reciente al más antiguo."));
+  const today=hoyLocal();GT.day=today;const t=dN(today),px=GT.zoom;
+  const open=GT.open[p.id]||(GT.open[p.id]=new Set());
+  const fases=FASES_DEF.map((F,i)=>{const tasks=pasosDeI(p,i).map(x=>pasoEf(p,i,x));return {F,i,tasks,fi:faseInfo(p,i,tasks)};});
+  const ds=[];for(const f of fases){const fi=f.fi;ds.push(dN(fi.pI),dN(fi.pF),dN(fi.rI),dN(fi.rF),...fi.marks.map(m=>dN(m.fecha)));for(const x of f.tasks)ds.push(dN(x.plan_inicio),dN(x.plan_fin),dN(x.inicio),x.estado==="Completado"?dN(x.fecha):null);}
+  /* Calendario amplio: 18 meses antes y después de hoy, ampliado a cualquier fecha registrada (± 3 meses) */
+  const v=ds.filter(x=>x!=null);let a=Math.min(t-548,...v.map(x=>x-92)),b=Math.max(t+548,...v.map(x=>x+92));
+  {const d1=new Date(a*864e5),d2=new Date(b*864e5);a=Date.UTC(d1.getUTCFullYear(),d1.getUTCMonth(),1)/864e5;b=Date.UTC(d2.getUTCFullYear(),d2.getUTCMonth()+1,1)/864e5;}
+  const W=(b-a)*px,X=n=>(n-a)*px,wo=(((7-((a+3)%7))%7)*px);
+  const tl=(kids)=>h("div",{class:"gt-t",style:"--tw:"+W+"px"},kids);
+  const rng=(s,e)=>(s?fdmy(s):"—")+" → "+(e?fdmy(e):"—");
+  const dur=(s,e)=>{const n=dN(e)-dN(s)+1;return n>0?" ("+n+(n===1?" día":" días")+")":"";};
+  const bar=(cls,s,e,tip)=>{if(s==null&&e==null)return null;if(s==null)s=e;if(e==null)e=s;if(e<s)[s,e]=[e,s];
+    return h("div",{class:"gt-b "+cls,style:"left:"+X(s)+"px;width:"+Math.max((e-s+1)*px,4)+"px","data-tip":tip});};
+  const dot=(cls,n,tip)=>n==null?null:h("div",{class:cls,style:"left:"+(X(n)+px/2)+"px","data-tip":tip});
+  /* cabecera: meses y semanas */
+  const hd=[];for(let m=a;m<b;){const d=new Date(m*864e5),y=d.getUTCFullYear(),mo=d.getUTCMonth();const nx=Date.UTC(y,mo+1,1)/864e5;
+    hd.push(h("div",{class:"gt-mo",style:"left:"+X(m)+"px;width:"+(nx-m)*px+"px"},MESES[mo]+(mo===0||m===a?" "+y:"")));m=nx;}
+  if(px*7>=24)for(let w=a+((7-((a+3)%7))%7);w<b;w+=7)hd.push(h("div",{class:"gt-wk",style:"left:"+X(w)+"px;width:"+7*px+"px"},String(new Date(w*864e5).getUTCDate())));
+  hd.push(h("div",{class:"gt-hoy",style:"left:"+(X(t)+px/2)+"px"},"Hoy"));
+  const rows=[h("div",{class:"gt-row gt-hd"},h("div",{class:"gt-l"},"Fases y tareas"),tl(hd))];
+  const ST_L={done:"Superada",cur:"Fase actual",fut:"Pendiente"};
+  for(const f of fases){const {F,i,fi,tasks}=f;const isOpen=open.has(i);const ok=tasks.filter(resuelto).length;
+    const rIni=dN(fi.rI),rFin=dN(fi.rF)??(fi.st==="cur"&&rIni!=null?t:null);
+    const plan=fi.pI||fi.pF?"Prevista "+rng(fi.pI,fi.pF):fi.conF?"Sin planificar · "+fi.conF+"/"+fi.nAp+" tareas con fechas":"Sin planificar";
+    const real=fi.st==="done"?(fi.rF?"superada el "+fdmy(fi.rF):"fecha real no registrada"):fi.st==="cur"?(fi.rI?"real desde "+fdmy(fi.rI):"inicio real no registrado"):"";
+    const tipPlan=F.l+" · prevista"+(fi.pSrc==="tareas"?" (según tareas)":"")+"\n"+rng(fi.pI,fi.pF)+(fi.pI&&fi.pF?dur(fi.pI,fi.pF):"");
+    const tipReal=F.l+" · real"+(fi.rF?"":" (en curso)")+"\n"+rng(fi.rI,fi.rF);
+    rows.push(h("div",{class:"gt-row gt-ph "+fi.st},
+      h("div",{class:"gt-l"},h("button",{type:"button",class:"gt-tg","aria-expanded":isOpen?"true":"false",onclick:()=>{isOpen?open.delete(i):open.add(i);renderPipeline();}},
+        h("span",{class:"gt-chev","aria-hidden":"true"},isOpen?"▾":"▸"),
+        h("span",{class:"gt-tx"},h("span",{class:"gt-n"},(i+1)+" · "+F.l),h("span",{class:"gt-m"},ST_L[fi.st]+" · "+ok+"/"+tasks.length+" · "+plan+(real?" · "+real:"")))),
+        canWrite?h("button",{type:"button",class:"gt-ed",title:"Planificar fechas de la fase","aria-label":"Fechas de la fase "+F.l,onclick:()=>openFaseGantt(p,i)},"Fechas"):null),
+      tl([fi.pI||fi.pF?bar("plan ph",dN(fi.pI),dN(fi.pF),tipPlan):null,
+        rIni!=null&&rFin!=null?bar("real ph"+(fi.rF?"":" open"),rIni,rFin,tipReal):null,
+        ...fi.marks.map(m=>dot("gt-mk",dN(m.fecha),m.t+"\n"+fdmy(m.fecha)))])));
+    if(!isOpen)continue;
+    for(const x of tasks){const e=tareaEstado(x,today);const pS=dN(x.plan_inicio),pE=dN(x.plan_fin),rS=dN(x.inicio),rE=x.estado==="Completado"?dN(x.fecha):null;
+      const sinPlan=pS==null&&pE==null&&rS==null&&rE==null;
+      const label=h("span",{class:"gt-tx"},h("span",{class:"gt-n"},x.texto),
+        h("span",{class:"gt-m"},e.txt,sinPlan&&!resuelto(x)?" · Sin planificar":"",(pS!=null||pE!=null)&&!resuelto(x)?" · Prevista "+rng(x.plan_inicio,x.plan_fin):"",e.late?h("span",{class:"gt-late-t"}," · Retrasada"):null));
+      const ic=h("span",{class:"gt-ic "+e.ic,"aria-hidden":"true"},e.ic==="ok"||e.ic==="auto"?"✓":e.ic==="na"?"–":"");
+      rows.push(h("div",{class:"gt-row gt-tk"+(x.estado==="No aplica"?" na":"")},
+        h("div",{class:"gt-l"},canWrite?h("button",{type:"button",class:"gt-tb",title:"Editar estado y fechas",onclick:()=>openTareaGantt(p,i,x)},ic,label):h("span",{class:"gt-tb"},ic,label)),
+        tl([bar("plan",pS,pE,x.texto+" · prevista\n"+rng(x.plan_inicio,x.plan_fin)+(x.plan_inicio&&x.plan_fin?dur(x.plan_inicio,x.plan_fin):"")),
+          rS!=null?bar("real"+(rE==null?" open":""),rS,rE??(x.estado==="En curso"?t:rS),x.texto+" · real\n"+rng(x.inicio,rE!=null?x.fecha:"")+(rE==null?" (en curso)":"")):rE!=null?dot("gt-dot",rE,x.texto+"\nCompletada el "+fdmy(x.fecha)):null,
+          e.late?dot("gt-late",pE,x.texto+"\nRetrasada: fin previsto el "+fdmy(x.plan_fin)):null])));}}
+  const inner=h("div",{class:"gt-in"+(px<4?" mes":""),style:"--wk:"+7*px+"px;--wo:"+wo+"px"},rows,h("div",{class:"gt-today",style:"left:calc(var(--lw) + "+(X(t)+px/2)+"px)","aria-hidden":"true"}));
+  const sc=h("div",{class:"gt-sc",tabindex:"0","aria-label":"Calendario del proyecto. Usa las flechas para desplazarte."},inner);
+  const lw=()=>{const l=sc.querySelector(".gt-l");return l?l.offsetWidth:0;};
+  const vis=()=>Math.max(sc.clientWidth-lw(),1);
+  const toHoy=(smooth)=>sc.scrollTo({left:Math.max(0,X(t)+px/2-vis()/2),behavior:smooth?"smooth":"auto"});
+  const step=dir=>{const d=GT.zoom>=4?28:91;sc.scrollBy({left:dir*d*px,behavior:"smooth"});};
+  sc.addEventListener("scroll",()=>{GT.scroll[p.id]=sc.scrollLeft;gtTip(null,false);},{passive:true});
+  sc.addEventListener("keydown",e=>{if(e.target!==sc)return;if(e.key==="ArrowLeft"){e.preventDefault();step(-1);}else if(e.key==="ArrowRight"){e.preventDefault();step(1);}});
+  /* fechas al pasar el cursor o al pulsar una barra */
+  sc.addEventListener("pointerover",e=>{const el=e.target.closest("[data-tip]");if(el&&e.pointerType==="mouse"&&!gtPin)gtTip(el,true);});
+  sc.addEventListener("pointerout",e=>{if(e.target.closest("[data-tip]"))gtTip(null,false);});
+  /* arrastrar con el ratón para desplazar el calendario */
+  sc.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button!==0||!e.target.closest(".gt-t"))return;gtDrag={sc,x:e.clientX,s:sc.scrollLeft,moved:false};});
+  sc.addEventListener("click",e=>{if(sc.dataset.nc)return;const el=e.target.closest("[data-tip]");if(!el)return;gtPin=false;gtTip(el,true);gtPin=true;});
+  const zb=(z,l)=>h("button",{type:"button","aria-pressed":GT.zoom===z?"true":"false",onclick:()=>{if(GT.zoom===z)return;GT.zoom=z;GT.scroll={};renderPipeline();}},l);
+  const allOpen=open.size===FASES_DEF.length;
+  ap(sec,h("div",{class:"gt-top"},
+      h("div",null,h("h3",null,"Historial"),h("p",null,"Cronograma del desarrollo. Pulsa una tarea, o «Fechas» en una fase, para planificar; se sincroniza con el checklist del Resumen.")),
+      h("div",{class:"gt-tools"},
+        h("button",{type:"button",onclick:()=>{if(allOpen)open.clear();else FASES_DEF.forEach((_,i)=>open.add(i));renderPipeline();}},allOpen?"Contraer todo":"Expandir todo"),
+        h("span",{class:"gt-seg",role:"group","aria-label":"Escala"},zb(6,"Semanas"),zb(2,"Meses")),
+        h("span",{class:"gt-nav",role:"group","aria-label":"Desplazar calendario"},
+          h("button",{type:"button","aria-label":GT.zoom>=4?"4 semanas antes":"3 meses antes",title:GT.zoom>=4?"4 semanas antes":"3 meses antes",onclick:()=>step(-1)},"←"),
+          h("button",{type:"button",onclick:()=>toHoy(true)},"Hoy"),
+          h("button",{type:"button","aria-label":GT.zoom>=4?"4 semanas después":"3 meses después",title:GT.zoom>=4?"4 semanas después":"3 meses después",onclick:()=>step(1)},"→")))),
+    h("div",{class:"gt-leg"},h("span",null,h("i",{class:"lg-plan"}),"Prevista"),h("span",null,h("i",{class:"lg-real"}),"Real"),
+      h("span",null,h("i",{class:"lg-mk"}),"Cambio de fase"),h("span",null,h("i",{class:"lg-hoy"}),"Hoy"),h("span",null,h("i",{class:"lg-late"}),"Retraso"),
+      h("span",null,h("i",{class:"lg-auto"},"✓"),"Completada por avance de fase")),
+    h("div",{class:"gt"},sc));
+  requestAnimationFrame(()=>{if(GT.scroll[p.id]!=null)sc.scrollLeft=GT.scroll[p.id];else toHoy(false);});
+  /* Registro de actividad (secundario) */
   const ev=histEventos(p);
-  if(!ev.length)ap(sec,h("div",{class:"empty"},"Sin actividad registrada todavía."));
-  else ap(sec,h("div",{class:"hl"},ev.map(e=>h("div",{class:"hl-row"},
-      h("div",{class:"hl-main"},h("div",{class:"hl-task"},e.tarea||e.tipo),
-        h("div",{class:"hl-m"},[e.tipo,faseLabel(e.fase),notAna(e.resp)?e.resp:""].filter(Boolean).join(" · ")),
-        e.detalle?h("div",{class:"hl-m"},e.detalle):null),
-      h("div",{class:"hl-d"},fdmy(e.ts))))));
-  /* Otros movimientos del proyecto (no técnicos) */
   const vs=versionsOf(p.id);const otros=[];
   for(const v of vs)otros.push({f:v.creado_ts||v.fecha||"",t:"Versión de fórmula "+v.etiqueta+" creada"+(v.motivo?". "+v.motivo:"")});
-  for(const a of data.agenda.filter(a=>a.origen_id===p.id||vs.some(v=>v.id===a.origen_id))){const c=findRec("comites",a.comite_id);otros.push({f:a.creado||"",t:"Llevado al comité del "+(c?fdmy(c.fecha):"—")+": "+a.titulo});}
-  for(const a of data.acuerdos.filter(a=>a.proyecto_id===p.id))otros.push({f:a.creado||"",t:"Acuerdo ("+(a.estado||"Abierto")+"): "+a.texto+(notAna(a.responsable)?" · "+a.responsable:"")});
+  for(const a2 of data.agenda.filter(a2=>a2.origen_id===p.id||vs.some(v=>v.id===a2.origen_id))){const c=findRec("comites",a2.comite_id);otros.push({f:a2.creado||"",t:"Llevado al comité del "+(c?fdmy(c.fecha):"—")+": "+a2.titulo});}
+  for(const a2 of data.acuerdos.filter(a2=>a2.proyecto_id===p.id))otros.push({f:a2.creado||"",t:"Acuerdo ("+(a2.estado||"Abierto")+"): "+a2.texto+(notAna(a2.responsable)?" · "+a2.responsable:"")});
   for(const g of all.stage_gate.filter(g=>g.proyecto_id===p.id))otros.push({f:g.actualizado||g.creado||"",t:"Criterios del sistema anterior ("+g.fase+"): "+(g.criterios||[]).map(c=>c.texto+" ["+(c.estado||"Pendiente")+"]").join("; ")});
-  const o2=otros.filter(x=>x.f).sort((a,b)=>b.f.localeCompare(a.f));
-  if(o2.length)ap(sec,h("details",{class:"more"},h("summary",null,"Fórmulas, comité y acuerdos ("+o2.length+")"),
-    h("div",{style:"margin-top:8px"},o2.map(x=>h("div",{class:"hist-item"},h("span",{class:"d"},fdmy(x.f)),h("span",null,x.t))))));
+  const o2=otros.filter(x=>x.f).sort((x,y)=>y.f.localeCompare(x.f));
+  const det=h("details",{class:"gt-log",open:!!GT.log[p.id]},h("summary",null,"Registro de actividad ("+ev.length+")"),
+    h("div",{class:"gt-log-b"},
+      ev.length?h("div",{class:"hl"},ev.map(e=>h("div",{class:"hl-row"},
+        h("div",{class:"hl-main"},h("div",{class:"hl-task"},e.tarea||e.tipo),
+          h("div",{class:"hl-m"},[e.tipo,faseLabel(e.fase),notAna(e.resp)?e.resp:""].filter(Boolean).join(" · ")),
+          e.detalle?h("div",{class:"hl-m"},e.detalle):null),
+        h("div",{class:"hl-d"},fdmy(e.ts))))):h("div",{class:"empty"},"Sin actividad registrada todavía."),
+      o2.length?h("details",{class:"more"},h("summary",null,"Fórmulas, comité y acuerdos ("+o2.length+")"),
+        h("div",{style:"margin-top:8px"},o2.map(x=>h("div",{class:"hist-item"},h("span",{class:"d"},fdmy(x.f)),h("span",null,x.t))))):null));
+  det.addEventListener("toggle",()=>{GT.log[p.id]=det.open;});
+  ap(sec,det);
 }
+/* Fechas de una fase: previstas y reales. Se guardan en el documento de pasos de esa fase. */
+function openFaseGantt(p,i){const F=FASES_DEF[i];const tasks=pasosDeI(p,i).map(x=>pasoEf(p,i,x));const fi=faseInfo(p,i,tasks);const d=fi.doc;
+  const autoTxt=fi.pSrc==="tareas"?"Sin fechas manuales: ahora se muestra la previsión calculada con las tareas ("+rng2(fi.pI,fi.pF)+"). Si escribes fechas aquí, mandan sobre las de las tareas.":"La previsión se calcula con las tareas cuando todas las que aplican tienen inicio y fin previstos. Las fechas manuales mandan sobre ese cálculo.";
+  const regTxt=(fi.rI&&!fi.rIman)||(fi.rF&&!fi.rFman)?"Fechas reales tomadas de los cambios de fase: "+rng2(fi.rI,fi.rF)+". Escribe aquí solo si quieres corregirlas.":fi.st==="done"?"Fase superada. Si no conoces las fechas reales, déjalas vacías: se mostrará «fecha real no registrada».":"";
+  openMini("Fechas de la fase · "+F.l,b=>ap(b,
+    h("div",{class:"full gate-obj"},autoTxt),
+    fIn("gf-pi","Inicio previsto","date",d.plan_inicio||""),fIn("gf-pf","Fin previsto","date",d.plan_fin||""),
+    fIn("gf-ri","Inicio real","date",d.real_inicio||""),fIn("gf-rf","Finalización real","date",d.real_fin||""),
+    regTxt?h("div",{class:"full gate-obj",style:"font-size:12.5px"},regTxt):null),
+  "Guardar",async()=>{const v={plan_inicio:$("gf-pi").value,plan_fin:$("gf-pf").value,real_inicio:$("gf-ri").value,real_fin:$("gf-rf").value};
+    if(v.plan_inicio&&v.plan_fin&&v.plan_fin<v.plan_inicio)return "El fin previsto no puede ser anterior al inicio previsto.";
+    if(v.real_inicio&&v.real_fin&&v.real_fin<v.real_inicio)return "La finalización real no puede ser anterior al inicio real.";
+    const old={plan_inicio:d.plan_inicio||"",plan_fin:d.plan_fin||"",real_inicio:d.real_inicio||"",real_fin:d.real_fin||""};
+    if(JSON.stringify(old)===JSON.stringify(v))return;
+    const cp=data.pipeline.find(z=>z.id===p.id)||p,c=faseIdx(cp.fase),id=pasosId(p.id,i),t=todayISO();
+    if(all.pasos_fase.some(x=>x.id===id))await db.collection("pasos_fase").doc(id).update(Object.assign({},v,{actualizado:t,actualizado_por:"app"}));
+    else await db.collection("pasos_fase").doc(id).set(Object.assign({proyecto_id:p.id,fase:F.v,pasos:pasosDeI(cp,i).map(y=>i<c?matPaso(pasoEf(cp,i,y)):y)},v,{creado:t,creado_por:"app",actualizado:t,actualizado_por:"app"}));
+    logHist("pasos_fase",id,"fechas de fase",Object.keys(v).filter(k=>v[k]!==old[k]));
+    const det=[];
+    if(v.plan_inicio!==old.plan_inicio||v.plan_fin!==old.plan_fin)det.push("Prevista: "+rng2(v.plan_inicio,v.plan_fin)+(old.plan_inicio||old.plan_fin?" (antes: "+rng2(old.plan_inicio,old.plan_fin)+")":""));
+    if(v.real_inicio!==old.real_inicio||v.real_fin!==old.real_fin)det.push("Real: "+rng2(v.real_inicio,v.real_fin)+(old.real_inicio||old.real_fin?" (antes: "+rng2(old.real_inicio,old.real_fin)+")":""));
+    await logEvento(cp,F.v,"Planificación de fase modificada","Fechas de la fase "+F.l,{detalle:det.join(" · ")});});}
+const rng2=(s,e)=>(s?fdmy(s):"—")+" → "+(e?fdmy(e):"—");
+function openTareaGantt(p,i,x){const cur=faseIdx(p.fase);const k=(tplOfI(i,x.id)||{}).kind;const auto=x.estado==="Completado"&&x.origen==="avance_fase";
+  const lockDone=!!k&&i===cur&&x.estado!=="Completado";
+  const ESTS=[["Pendiente","Pendiente"],["En curso","En curso"],["Completado","Completada"],["No aplica","No aplica"]];
+  openMini(x.texto,b=>ap(b,
+    h("div",{class:"full gate-obj"},FASES_DEF[i].l+(auto?" · Completada por avance de fase. Fecha de finalización no registrada.":x.estado==="Completado"?" · Completada manualmente.":"")),
+    h("label",{for:"gt-est"},"Estado",h("select",{id:"gt-est"},ESTS.map(([v2,l])=>h("option",{value:v2,selected:(x.estado||"Pendiente")===v2,disabled:lockDone&&v2==="Completado"},l)))),
+    h("div",null),
+    fIn("gt-pi","Inicio previsto","date",x.plan_inicio||""),fIn("gt-pf","Fin previsto","date",x.plan_fin||""),
+    fIn("gt-ri","Inicio real","date",x.inicio||""),fIn("gt-rf","Finalización real","date",x.estado==="Completado"?(x.fecha||""):""),
+    h("div",{class:"full gate-obj",style:"font-size:12.5px"},lockDone?"Esta tarea pide datos propios (aprobación, lote o notificaciones): se completa desde el checklist del Resumen. ":"",
+      "Las fechas previstas sirven para planificar. Las reales solo se rellenan si se conocen: si se deja vacía la finalización de una tarea que marcas ahora como completada, se registra la fecha de hoy.")),
+  "Guardar",async()=>{const est=$("gt-est").value,pi=$("gt-pi").value,pf=$("gt-pf").value,ri=$("gt-ri").value,rf=$("gt-rf").value;
+    if(pi&&pf&&pf<pi)return "El fin previsto no puede ser anterior al inicio previsto.";
+    if(ri&&rf&&est==="Completado"&&rf<ri)return "La finalización real no puede ser anterior al inicio real.";
+    if(lockDone&&est==="Completado")return "Complétala desde el checklist del Resumen.";
+    const cp=data.pipeline.find(z=>z.id===p.id)||p,c=faseIdx(cp.fase);
+    const n=matPaso(x);Object.assign(n,{plan_inicio:pi,plan_fin:pf,inicio:ri});
+    if(est==="Completado"){if(x.estado!=="Completado"){n.origen="manual";n.fecha=rf||todayISO();}else n.fecha=rf;}
+    else if(est==="No aplica"){n.fecha=x.estado==="No aplica"?(x.fecha||todayISO()):todayISO();}
+    else{n.fecha="";if(est==="En curso"&&!ri)n.inicio=todayISO();if(i<c)n.reabierto=true;}
+    n.estado=est;for(const f of ["plan_inicio","plan_fin","inicio"])if(!n[f])delete n[f];
+    const list=pasosDeI(cp,i).map(y=>y.id===x.id?n:(i<c?matPaso(pasoEf(cp,i,y)):y));
+    await savePasosI(cp,i,list,"tarea (historial)");});}
 
 /* ---------- comité ---------- */
 let cmSel=null, assetsApi=null;
@@ -2387,7 +2773,7 @@ function renderComite(){
   const decks=(s.decks||[]);
   const deckPanel=h("div",{class:"panel"},h("h3",null,"Decks"),
     decks.length?decks.map(d=>h("div",{class:"deck"},h("span",null,d.nombre||"Deck",d.pptx_ruta?h("div",{style:"font-size:12px;color:var(--muted)"},"PowerPoint editable en el Proyecto: "+d.pptx_ruta):null),
-      d.asset_id?h("a",{href:"/_blob/"+d.asset_id,target:"_blank",rel:"noopener"},"Abrir PDF"):null)):h("div",{class:"empty"},"Sin decks todavía. Pide en el chat del Proyecto «prepara el deck del comité» y se guardará aquí."),
+      d.asset_id?h("span",{style:"display:flex;gap:12px;flex:none"},...docActions({asset_id:d.asset_id,nombre:d.nombre||"Deck.pdf"})):null)):h("div",{class:"empty"},"Sin decks todavía. Pide en el chat del Proyecto «prepara el deck del comité» y se guardará aquí."),
     assetsApi&&canWrite?h("label",{class:"btn w",style:"text-align:center"},"Subir PDF",h("input",{type:"file",accept:"application/pdf",hidden:true,onchange:e=>uploadDeck(s,e.target.files[0])})):null,
     h("span",{id:"deck-msg",class:"err"}));
   /* sesión */
@@ -2427,6 +2813,7 @@ $("btn-export").addEventListener("click",async()=>{const btn=$("btn-export");
     const out={app:"Viteba · Desarrollo de Producto",exportado:new Date().toISOString(),colecciones:{}};
     for(const c of COLS)out.colecciones[c]=Object.fromEntries(all[c].map(d=>{const {id,...rest}=d;return [id,rest];}));
     out.colecciones.config={general:config};
+    try{const rp=await db.collection("radar_pendientes").get();out.colecciones.radar_pendientes=Object.fromEntries(rp.docs.map(d=>[d.id,d.data()]));}catch(e){}
     try{const hs=await db.collection("historial").get();out.colecciones.historial=Object.fromEntries(hs.docs.map(d=>[d.id,d.data()]));}catch(e){}
     out.total_registros=Object.values(out.colecciones).reduce((n,c)=>n+Object.keys(c).length,0);
     await dl.save({filename:"viteba-desarrollo-producto_"+todayISO()+".json",data:JSON.stringify(out,null,1)});btn.textContent="Exportado";setTimeout(()=>btn.textContent="Exportar",2500);}
@@ -2484,6 +2871,10 @@ function openForm(col,doc,pre,extra){
   $("dlg").showModal();
 }
 $("dlg-cancel").onclick=()=>$("dlg").close();
+$("vf-close").onclick=()=>$("vfdlg").close();
+$("vf-edit").onclick=()=>{const v=vfCur;$("vfdlg").close();const r=v&&findRec(v.col,v.id);if(r)openForm(v.col,r);};
+$("docv-close").onclick=()=>$("docv").close();
+$("docv").addEventListener("close",closeDocv);
 $("frm").addEventListener("submit",async e=>{e.preventDefault();if(!db||!canWrite)return;
   const s=SCHEMAS[editing.col];const out={};
   for(const f of s.fields){const el=$("fld-"+editing.col+"-"+f.k);
