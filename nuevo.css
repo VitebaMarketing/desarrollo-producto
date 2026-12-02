@@ -1,0 +1,3 @@
+/* Diseño nuevo de la interfaz (se activa con el interruptor «Diseño nuevo»).
+   Todas las reglas van bajo html[data-ui="nuevo"] para no tocar el diseño actual.
+   Pendiente: cambios que defina Ana. */

@@ -100,7 +100,13 @@ const CSS=`#vdp-login{position:fixed;inset:0;z-index:2147483000;background:#9AA9
 #vdp-login .err{color:#993853;font-size:13px;min-height:18px;margin:10px 0 0}
 #vdp-login .pie{margin-top:22px;font-size:12px;color:#625E54}
 #vdp-bar{position:fixed;right:12px;bottom:12px;z-index:2147482000;background:#272727;color:#F4F2EE;font:12.5px Inter,system-ui,sans-serif;border-radius:999px;padding:7px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.2)}
-#vdp-bar button{background:none;border:0;color:#E2EF8F;font:inherit;font-weight:600;cursor:pointer;padding:0}`;
+#vdp-bar button{background:none;border:0;color:#E2EF8F;font:inherit;font-weight:600;cursor:pointer;padding:0}
+#vdp-ui{display:inline-flex;align-items:center;gap:8px;font:600 13px Inter,system-ui,sans-serif;color:var(--ink,#272727);background:none;border:0;padding:0 6px;cursor:pointer;white-space:nowrap}
+#vdp-ui .sw{position:relative;width:36px;height:20px;border-radius:999px;background:#DAD4C8;transition:background .15s;flex:none}
+#vdp-ui .sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+#vdp-ui[aria-checked="true"] .sw{background:#272727}
+#vdp-ui[aria-checked="true"] .sw::after{transform:translateX(16px)}
+#vdp-ui:focus-visible{outline:2px solid #5C6854;outline-offset:2px;border-radius:8px}`;
 function pantalla(){
   const st=document.createElement("style");st.textContent=CSS;document.head.appendChild(st);
   const logo=(document.querySelector(".brand .logo")||{}).src||"";
@@ -118,14 +124,31 @@ function pantalla(){
     if(!email.endsWith(DOMINIO)||email.length<=DOMINIO.length){err.textContent="Usa tu correo de Viteba (@viteba.com).";em.focus();return;}
     if(!pass){err.textContent="Escribe la contraseña.";pw.focus();return;}
     btn.disabled=true;btn.textContent="Entrando…";
-    try{await entrar(email,pass);try{localStorage.setItem(LS_AUTH,JSON.stringify({email,pass}));}catch(e){}w.remove();barra();}
+    try{await entrar(email,pass);try{localStorage.setItem(LS_AUTH,JSON.stringify({email,pass}));}catch(e){}w.remove();barra();interruptor();}
     catch(e){err.textContent=e&&e.message==="datos"?"No se pudieron cargar los datos. Recarga la página.":"Correo o contraseña incorrectos.";btn.disabled=false;btn.textContent="Entrar";pw.select();}});
 }
 function barra(){const b=document.createElement("div");b.id="vdp-bar";b.innerHTML=`<span>Demo · ${usuario}</span><button type="button">Cerrar sesión</button>`;
   b.querySelector("button").onclick=()=>{try{localStorage.removeItem(LS_AUTH);}catch(e){}location.reload();};document.body.appendChild(b);}
+
+/* ---------- interruptor de diseño: versión actual / nueva ----------
+   Con el interruptor activado se añade data-ui="nuevo" a <html> y se carga nuevo.css.
+   El código de la app no cambia: el diseño nuevo va entero en nuevo.css. */
+const LS_UI="vdp_ui";
+function aplicarUI(on){document.documentElement.toggleAttribute("data-ui-nuevo",on);document.documentElement.dataset.ui=on?"nuevo":"actual";
+  let l=document.getElementById("vdp-nuevo-css");
+  if(on&&!l){l=document.createElement("link");l.id="vdp-nuevo-css";l.rel="stylesheet";l.href="nuevo.css?v="+Date.now();document.head.appendChild(l);}
+  if(!on&&l)l.remove();
+  const t=document.getElementById("vdp-ui");if(t){t.setAttribute("aria-checked",on?"true":"false");t.querySelector(".lb").textContent=on?"Diseño nuevo":"Diseño actual";}}
+function interruptor(){if(document.getElementById("vdp-ui"))return;
+  const on=(()=>{try{return localStorage.getItem(LS_UI)==="nuevo";}catch(e){return false;}})();
+  const t=document.createElement("button");t.type="button";t.id="vdp-ui";t.setAttribute("role","switch");t.title="Cambiar entre el diseño actual y el nuevo";
+  t.innerHTML='<span class="lb"></span><span class="sw" aria-hidden="true"></span>';
+  t.onclick=()=>{const v=t.getAttribute("aria-checked")!=="true";try{localStorage.setItem(LS_UI,v?"nuevo":"actual");}catch(e){}aplicarUI(v);};
+  const dest=document.querySelector(".hdr-actions");if(dest)dest.prepend(t);else{t.style.cssText="position:fixed;top:12px;right:12px;z-index:2147482000";document.body.appendChild(t);}
+  aplicarUI(on);}
 async function inicio(){
   let a=null;try{a=JSON.parse(localStorage.getItem(LS_AUTH)||"null");}catch(e){}
-  if(a&&a.email&&a.pass){try{await entrar(a.email,a.pass);barra();return;}catch(e){try{localStorage.removeItem(LS_AUTH);}catch(x){}}}
+  if(a&&a.email&&a.pass){try{await entrar(a.email,a.pass);barra();interruptor();return;}catch(e){try{localStorage.removeItem(LS_AUTH);}catch(x){}}}
   pantalla();
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",inicio);else inicio();
