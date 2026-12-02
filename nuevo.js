@@ -18,6 +18,7 @@ for(const [k,p] of Object.entries(I))root.style.setProperty("--i-"+k,'url("data:
 
 const ATTN_ICONS=["lock","calendar","scale","check"];
 function decorar(){
+  if(root.dataset.ui!=="nuevo")return;
   /* «Requieren tu atención»: iconos y énfasis en los indicadores con acción pendiente */
   document.querySelectorAll("#attn .attn-i").forEach((b,i)=>{
     const ico=b.querySelector(".attn-ico");
@@ -38,6 +39,40 @@ let raf=0;
 const obs=new MutationObserver(()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;decorar();});});
 function vigilar(){const m=document.querySelector("main")||document.body;obs.observe(m,{childList:true,subtree:true});decorar();}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",vigilar);else vigilar();
+new MutationObserver(()=>{decorar();pastilla(true);entrada();}).observe(root,{attributes:true,attributeFilter:["data-ui"]});
+
+/* Navegación: pastilla que se desliza hasta la pestaña activa */
+function pastilla(sinAnim){
+  const nav=document.querySelector("nav.tabs");if(!nav)return;
+  let p=nav.querySelector(".vdp-pill");
+  if(!p){p=document.createElement("span");p.className="vdp-pill";p.setAttribute("aria-hidden","true");nav.prepend(p);sinAnim=true;}
+  const a=nav.querySelector('a[aria-current="page"]');if(!a){p.style.opacity="0";return;}
+  if(sinAnim)p.classList.add("sin-anim");
+  p.style.width=a.offsetWidth+"px";p.style.height=a.offsetHeight+"px";p.style.transform="translate("+a.offsetLeft+"px,"+a.offsetTop+"px)";p.style.opacity="1";
+  if(sinAnim){void p.offsetWidth;p.classList.remove("sin-anim");}
+  nav.classList.add("vdp-pill-on");
+}
+const navObs=new MutationObserver(()=>pastilla());
+function vigilarNav(){const nav=document.querySelector("nav.tabs");if(!nav)return setTimeout(vigilarNav,200);
+  navObs.observe(nav,{attributes:true,subtree:true,attributeFilter:["aria-current"],childList:true});pastilla(true);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>pastilla(true));}
+vigilarNav();
+let rz=0;addEventListener("resize",()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(()=>pastilla(true));});
+
+/* Entrada escalonada de tarjetas y filas al cambiar de sección */
+let tEntrada=0;
+function entrada(){if(root.dataset.ui!=="nuevo"||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const m=document.querySelector("main");if(!m)return;
+  requestAnimationFrame(()=>{
+    m.querySelectorAll("[data-view]:not([hidden]) :is(#lanes .card,.box,.tbl tr.row,.grid>*)").forEach((el,i)=>el.style.setProperty("--vdp-i",Math.min(i,14)));
+    m.classList.remove("vdp-entra");void m.offsetWidth;m.classList.add("vdp-entra");
+    clearTimeout(tEntrada);tEntrada=setTimeout(()=>m.classList.remove("vdp-entra"),900);});
+}
+addEventListener("hashchange",entrada);
+setTimeout(entrada,60);
+
+/* Cabecera: sombra más marcada al hacer scroll */
+let sc=false;addEventListener("scroll",()=>{const v=scrollY>8;if(v!==sc){sc=v;root.classList.toggle("vdp-scrolled",v);}},{passive:true});
 
 /* «1 decisión» lleva al proyecto que necesita la decisión y lo resalta */
 document.addEventListener("click",e=>{

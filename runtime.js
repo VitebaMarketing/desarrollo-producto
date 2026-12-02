@@ -149,10 +149,21 @@ const CSS=`#vdp-login{position:fixed;inset:0;z-index:2147483000;display:flex;fle
 #vdp-bar{position:fixed;right:12px;bottom:12px;z-index:2147482000;background:rgba(35,35,35,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#F4F2EE;font:12.5px "DM Sans",Inter,system-ui,sans-serif;border-radius:999px;padding:7px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.2)}
 #vdp-bar button{background:none;border:0;color:#E2EF8F;font:inherit;font-weight:600;cursor:pointer;padding:0}
 #vdp-ui{display:inline-flex;align-items:center;gap:8px;font:600 13px Inter,system-ui,sans-serif;color:var(--ink,#272727);background:none;border:0;padding:0 6px;cursor:pointer;white-space:nowrap}
-#vdp-ui .sw{position:relative;width:36px;height:20px;border-radius:999px;background:#DAD4C8;transition:background .15s;flex:none}
-#vdp-ui .sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+#vdp-ui .sw{position:relative;width:36px;height:20px;border-radius:999px;background:#DAD4C8;transition:background .25s ease;flex:none}
+#vdp-ui .sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:999px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .32s cubic-bezier(.34,1.56,.64,1),width .2s ease}
+#vdp-ui:active .sw::after{width:20px}
 #vdp-ui[aria-checked="true"] .sw{background:#272727}
 #vdp-ui[aria-checked="true"] .sw::after{transform:translateX(16px)}
+#vdp-ui[aria-checked="true"]:active .sw::after{transform:translateX(12px)}
+#vdp-rober{position:fixed;z-index:2147483000;pointer-events:none;background:rgba(35,35,35,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#F4F2EE;
+  font:500 13.5px "DM Sans",Inter,system-ui,sans-serif;padding:9px 14px;border-radius:12px;white-space:nowrap;box-shadow:0 2px 4px rgba(0,0,0,.12),0 12px 28px rgba(0,0,0,.2);
+  transform-origin:var(--ox,90%) 0;opacity:0;transform:translateY(-6px) scale(.6);transition:opacity .22s ease,transform .45s cubic-bezier(.34,1.56,.64,1)}
+#vdp-rober::before{content:"";position:absolute;top:-5px;left:var(--ox,90%);width:10px;height:10px;margin-left:-5px;background:inherit;transform:rotate(45deg);border-radius:2px}
+#vdp-rober.on{opacity:1;transform:none}
+#vdp-rober.off{opacity:0;transform:translateY(-4px) scale(.92);transition:opacity .25s ease,transform .25s ease}
+#vdp-rober .e{display:inline-block;margin-left:4px;animation:vdp-ola 1s ease-in-out .3s 2;transform-origin:70% 70%}
+@keyframes vdp-ola{0%,100%{transform:rotate(0)}25%{transform:rotate(18deg)}50%{transform:rotate(-10deg)}75%{transform:rotate(12deg)}}
+@media (prefers-reduced-motion:reduce){#vdp-rober,#vdp-ui .sw,#vdp-ui .sw::after{transition:opacity .15s!important}#vdp-rober .e{animation:none}}
 #vdp-ui:focus-visible{outline:2px solid #5C6854;outline-offset:2px;border-radius:8px}
 @media (prefers-reduced-motion:reduce){#vdp-login *{animation:none!important;transition:none!important}}
 @media (max-width:520px){#vdp-login .vdp-card{padding:32px 26px}#vdp-login .opciones{padding:14px 26px}}`;
@@ -226,16 +237,33 @@ function barra(){const b=document.createElement("div");b.id="vdp-bar";b.innerHTM
    Con el interruptor activado se añade data-ui="nuevo" a <html> y se carga nuevo.css.
    El código de la app no cambia: el diseño nuevo va entero en nuevo.css. */
 const LS_UI="vdp_ui";
-const VER="20261202d";
+const VER="20261202e";
+let cssNuevo=null;
+function cargarNuevo(){if(cssNuevo)return cssNuevo;
+  cssNuevo=new Promise(res=>{const l=document.createElement("link");l.id="vdp-nuevo-css";l.rel="stylesheet";l.href="nuevo.css?v="+VER;l.onload=l.onerror=()=>res();document.head.appendChild(l);setTimeout(res,1500);});
+  const j=document.createElement("script");j.id="vdp-nuevo-js";j.src="nuevo.js?v="+VER;document.head.appendChild(j);return cssNuevo;}
 function aplicarUI(on){document.documentElement.dataset.ui=on?"nuevo":"actual";
-  if(on&&!document.getElementById("vdp-nuevo-css")){const l=document.createElement("link");l.id="vdp-nuevo-css";l.rel="stylesheet";l.href="nuevo.css?v="+VER;document.head.appendChild(l);
-    const j=document.createElement("script");j.id="vdp-nuevo-js";j.src="nuevo.js?v="+VER;document.head.appendChild(j);}
+  if(on)cargarNuevo();
   const t=document.getElementById("vdp-ui");if(t){t.setAttribute("aria-checked",on?"true":"false");t.querySelector(".lb").textContent=on?"Diseño nuevo":"Diseño actual";}}
+/* Mensajito que sale del interruptor al activar el diseño nuevo */
+function rober(t){let m=document.getElementById("vdp-rober");if(m)m.remove();
+  m=document.createElement("div");m.id="vdp-rober";m.setAttribute("role","status");m.innerHTML='Rober ha pasado por aquí, jeje <span class="e">👋</span>';
+  document.body.appendChild(m);
+  const r=t.querySelector(".sw").getBoundingClientRect(),w=m.offsetWidth,cx=r.left+r.width/2;
+  const left=Math.max(8,Math.min(window.innerWidth-w-8,cx-w+28));
+  m.style.left=left+"px";m.style.top=(r.bottom+10)+"px";m.style.setProperty("--ox",(cx-left)+"px");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.add("on")));
+  setTimeout(()=>{m.classList.add("off");setTimeout(()=>m.remove(),300);},3200);}
 function interruptor(){if(document.getElementById("vdp-ui"))return;
   const on=(()=>{try{return localStorage.getItem(LS_UI)==="nuevo";}catch(e){return false;}})();
   const t=document.createElement("button");t.type="button";t.id="vdp-ui";t.setAttribute("role","switch");t.title="Cambiar entre el diseño actual y el nuevo";
   t.innerHTML='<span class="lb"></span><span class="sw" aria-hidden="true"></span>';
-  t.onclick=()=>{const v=t.getAttribute("aria-checked")!=="true";try{localStorage.setItem(LS_UI,v?"nuevo":"actual");}catch(e){}if(v)aplicarUI(true);else location.reload();};
+  t.onclick=()=>{const v=t.getAttribute("aria-checked")!=="true";try{localStorage.setItem(LS_UI,v?"nuevo":"actual");}catch(e){}
+    if(!v){location.reload();return;}
+    const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+    cargarNuevo().then(()=>{
+      if(document.startViewTransition&&!reduce)document.startViewTransition(()=>aplicarUI(true)).finished.then(()=>rober(t),()=>rober(t));
+      else{aplicarUI(true);rober(t);}});};
   const dest=document.querySelector(".hdr-actions");if(dest)dest.prepend(t);else{t.style.cssText="position:fixed;top:12px;right:12px;z-index:2147482000";document.body.appendChild(t);}
   aplicarUI(on);}
 async function inicio(){

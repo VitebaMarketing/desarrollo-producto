@@ -16,7 +16,7 @@ html[data-ui="nuevo"]:root{
   --n-lima:#D9F06B; --n-lima-h:#CDE757; --n-ambar:#FFF1D2; --n-ambar-t:#7A5A12; --n-cielo:#CFE6FA;
   --n-sombra:0 1px 1px rgba(35,35,35,.04),0 2px 4px rgba(35,35,35,.04),0 8px 16px rgba(35,35,35,.05);
   --n-sombra-h:0 2px 2px rgba(35,35,35,.05),0 6px 12px rgba(35,35,35,.07),0 16px 32px rgba(35,35,35,.08);
-  --n-t:.18s cubic-bezier(.2,.7,.3,1);
+  --n-t:.22s cubic-bezier(.22,1,.36,1); --n-spring:cubic-bezier(.34,1.56,.64,1); --n-ease:cubic-bezier(.22,1,.36,1);
 }
 /* Textura de grano muy suave sobre la superficie */
 html[data-ui="nuevo"] body{background-color:var(--bg);font-family:var(--f-body);font-size:14.5px;letter-spacing:-.005em;
@@ -160,7 +160,73 @@ html[data-ui="nuevo"] .linkbtn,html[data-ui="nuevo"] a{color:#3F4C39}
   html[data-ui="nuevo"] #lanes.lanes{grid-template-columns:repeat(6,calc(100vw - 64px));width:max-content}
   html[data-ui="nuevo"] .brand h1{font-size:20px}
 }
+/* ---------- Movimiento e interacción ---------- */
+/* Transición suave al activar el diseño (View Transitions) */
+::view-transition-old(root){animation:vdp-vt-out .28s var(--n-ease,ease) both}
+::view-transition-new(root){animation:vdp-vt-in .42s cubic-bezier(.22,1,.36,1) both}
+@keyframes vdp-vt-out{to{opacity:0;filter:blur(4px)}}
+@keyframes vdp-vt-in{from{opacity:0;transform:scale(.985);filter:blur(6px)}}
+
+/* Pastilla deslizante en la navegación */
+html[data-ui="nuevo"] nav.tabs{position:relative}
+html[data-ui="nuevo"] nav.tabs .vdp-pill{position:absolute;left:0;top:0;border-radius:999px;background:#232323;pointer-events:none;z-index:0;
+  box-shadow:0 1px 2px rgba(0,0,0,.15),0 4px 10px rgba(35,35,35,.18);
+  transition:transform .42s var(--n-spring),width .42s var(--n-spring),height .3s var(--n-ease),opacity .2s}
+html[data-ui="nuevo"] nav.tabs .vdp-pill.sin-anim{transition:none}
+html[data-ui="nuevo"] nav.tabs a{position:relative;z-index:1}
+html[data-ui="nuevo"] nav.tabs.vdp-pill-on a[aria-current="page"]{background:transparent}
+html[data-ui="nuevo"] nav.tabs a:active{transform:scale(.96)}
+html[data-ui="nuevo"] nav.tabs a{transition:background var(--n-t),color .3s var(--n-ease),transform .15s var(--n-ease)}
+
+/* Cada sección entra con un fundido suave; tarjetas y filas, escalonadas */
+@keyframes vdp-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+html[data-ui="nuevo"] main [data-view]:not([hidden]){animation:vdp-in .38s var(--n-ease) backwards}
+html[data-ui="nuevo"] main.vdp-entra :is(#lanes .card,.box,.tbl tr.row,.grid>*){animation:vdp-in .46s var(--n-ease) backwards;animation-delay:calc(var(--vdp-i,0) * 28ms)}
+html[data-ui="nuevo"] .attn{animation:vdp-in .5s var(--n-ease) backwards}
+
+/* Cabecera: más sombra al desplazarse */
+html[data-ui="nuevo"] header.top{transition:box-shadow .3s var(--n-ease),background .3s}
+html[data-ui="nuevo"].vdp-scrolled header.top{background:rgba(255,255,255,.78);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 6px 20px rgba(35,35,35,.07)}
+
+/* Botones: respuesta táctil al pulsar, elevación en hover */
+html[data-ui="nuevo"] button{transition:background var(--n-t),border-color var(--n-t),box-shadow var(--n-t),transform .18s var(--n-spring)}
+html[data-ui="nuevo"] button:active:not(:disabled){transform:scale(.96)}
+html[data-ui="nuevo"] [data-new="pipeline"]{transition:background var(--n-t),box-shadow var(--n-t),transform .25s var(--n-spring)}
+html[data-ui="nuevo"] [data-new="pipeline"]:hover{transform:translateY(-1px);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 4px 10px rgba(120,150,20,.22),0 14px 28px rgba(120,150,20,.16)}
+html[data-ui="nuevo"] [data-new="pipeline"]:hover::before{transform:rotate(90deg)}
+html[data-ui="nuevo"] [data-new="pipeline"]::before{transition:transform .35s var(--n-spring)}
+html[data-ui="nuevo"] #btn-export:hover::before{animation:vdp-baja .6s var(--n-ease)}
+@keyframes vdp-baja{40%{transform:translateY(3px)}}
+
+/* Tarjetas: hover con muelle y pulsación */
+html[data-ui="nuevo"] #lanes .card{transition:transform .3s var(--n-spring),box-shadow .3s var(--n-ease),border-color var(--n-t)}
+html[data-ui="nuevo"] #lanes .card:active{transform:translateY(0) scale(.985);transition-duration:.1s}
+html[data-ui="nuevo"] #lanes .card::after{transition:opacity .25s var(--n-ease),transform .3s var(--n-spring)}
+
+/* Franja de atención: indicadores que responden */
+html[data-ui="nuevo"] .attn-i{transition:background var(--n-t),transform .25s var(--n-spring)}
+html[data-ui="nuevo"] .attn-i:hover{transform:translateY(-1px)}
+html[data-ui="nuevo"] .attn-i:active{transform:scale(.97)}
+html[data-ui="nuevo"] .attn-i .attn-ico svg{transition:transform .35s var(--n-spring)}
+html[data-ui="nuevo"] .attn-i:hover .attn-ico svg{transform:rotate(-8deg) scale(1.1)}
+
+/* Diálogos: aparecen con escala suave */
+@keyframes vdp-dlg{from{opacity:0;transform:translateY(10px) scale(.97)}}
+@keyframes vdp-fondo{from{opacity:0}}
+html[data-ui="nuevo"] dialog[open]{animation:vdp-dlg .32s var(--n-ease)}
+html[data-ui="nuevo"] dialog[open]::backdrop{animation:vdp-fondo .25s ease}
+
+/* Filas, campos y desplazamiento */
+html[data-ui="nuevo"] tr.row td{transition:background .2s var(--n-ease)}
+html[data-ui="nuevo"] input,html[data-ui="nuevo"] select,html[data-ui="nuevo"] textarea{transition:border-color var(--n-t),box-shadow var(--n-t)}
+html[data-ui="nuevo"] input:focus,html[data-ui="nuevo"] select:focus,html[data-ui="nuevo"] textarea:focus{border-color:#232323;box-shadow:0 0 0 3px rgba(35,35,35,.08);outline:none}
+html[data-ui="nuevo"]{scroll-behavior:smooth}
+html[data-ui="nuevo"] #pl-board.lanes-scroll{scroll-behavior:smooth;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+html[data-ui="nuevo"] #lanes .lane{scroll-snap-align:start;scroll-margin-left:4px}
+
 @media (prefers-reduced-motion:reduce){
+  ::view-transition-old(root),::view-transition-new(root){animation:none}
+  html[data-ui="nuevo"]{scroll-behavior:auto}
   html[data-ui="nuevo"] *{transition:none!important;animation:none!important}
   html[data-ui="nuevo"] #lanes .card:hover{transform:none}
 }
