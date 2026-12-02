@@ -1,12 +1,11 @@
 /* Viteba · Desarrollo de Producto — versión web (demo)
    Sustituye el entorno de Claude (claude.use) para que el código de la app funcione igual fuera de claude.ai.
-   - Acceso: pantalla de login (correo @viteba.com + contraseña). La contraseña descifra los datos.
+   - Acceso: pantalla de login (cualquier correo + contraseña). La contraseña descifra los datos.
    - Datos: copia cifrada (data.enc) de la app de Claude. Los cambios se guardan solo en este navegador.
    - Adjuntos: los documentos subidos en la app de Claude no están en la demo. */
 (function(){
 "use strict";
 const LS_AUTH="vdp_auth",LS_CHG="vdp_cambios";
-const DOMINIO="@viteba.com";
 const te=new TextEncoder(),td=new TextDecoder();
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 
@@ -181,7 +180,7 @@ function pantalla(){
     <section class="paso" data-p="1">
       <h1>Iniciar sesión</h1>
       <label class="sr" for="vdp-email" style="position:absolute;left:-9999px">Correo electrónico</label>
-      <input id="vdp-email" type="email" autocomplete="username" placeholder="Correo electrónico de Viteba" required>
+      <input id="vdp-email" type="email" autocomplete="username" placeholder="Correo electrónico" required>
       <div class="err" role="alert"></div>
       <p class="ayuda">¿No puedes acceder? <button type="button" data-ayuda>Pide acceso</button></p>
       <div class="acciones"><button type="submit" class="prim">Siguiente</button></div>
@@ -204,7 +203,7 @@ function pantalla(){
     </section>
   </form>
   <button type="button" class="opciones" data-opciones aria-expanded="false">${ICO.llave}<span>Opciones de inicio de sesión</span></button>
-  <p class="opc-txt" id="vdp-opc">Accede con tu correo @viteba.com y la contraseña del equipo. Para pedir acceso, escribe a Ana Heredia (aheredia@viteba.com).</p>
+  <p class="opc-txt" id="vdp-opc">Accede con tu correo y la contraseña del equipo. Para pedir acceso, escribe a Ana Heredia (aheredia@viteba.com).</p>
   <div class="pie">Viteba · Desarrollo de Producto · Versión de demostración</div>`;
   document.body.appendChild(w);
   const f=w.querySelector("form"),pasos=[...w.querySelectorAll(".paso")],prog=w.querySelector(".prog");
@@ -220,7 +219,7 @@ function pantalla(){
   w.querySelector("[data-atras]").onclick=()=>{error("",pw);pw.value="";ir(1,true);};
   f.addEventListener("submit",async ev=>{ev.preventDefault();
     if(paso===1){const v=em.value.trim().toLowerCase();
-      if(!v.endsWith(DOMINIO)||v.length<=DOMINIO.length){error("Escribe tu correo de Viteba (nombre@viteba.com).",em);em.focus();return;}
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){error("Escribe una dirección de correo válida.",em);em.focus();return;}
       error("",em);email=v;cargando(true);await new Promise(r=>setTimeout(r,450));cargando(false);ir(2);return;}
     if(paso===2){pass=pw.value;if(!pass){error("Escribe tu contraseña.",pw);pw.focus();return;}
       cargando(true);
