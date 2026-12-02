@@ -13,7 +13,8 @@ La aplicación original vive en Claude: https://claude.ai/artifact/GGqkBpi7gFHin
 | `app/index.html` | Copia exacta del código de la app de Claude. Cada commit es una versión publicada. |
 | `index.html` | La misma app con una sola línea añadida, que carga `runtime.js`. Se genera con `scripts/build_web.py`. |
 | `runtime.js` | Sustituye el entorno de Claude: pantalla de acceso, datos, descargas y adjuntos. |
-| `nuevo.css` | Diseño nuevo de la interfaz. Se activa con el interruptor «Diseño nuevo» de arriba a la derecha. |
+| `nuevo.css`, `nuevo.js` | Diseño nuevo de la interfaz (estilos e iconos Lucide). Solo se cargan con el interruptor «Diseño nuevo» de arriba a la derecha. |
+| `assets/` | Icono de la web e ilustraciones de los estados vacíos. |
 | `data.enc` | Datos de la app cifrados (AES-256-GCM). Solo se descifran con la contraseña de acceso. |
 
 ## Datos y privacidad

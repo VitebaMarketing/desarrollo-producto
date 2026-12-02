@@ -87,71 +87,166 @@ const user={async can(){return true;},get email(){return usuario;},get name(){re
 /* ---------- login ---------- */
 let listo;const ready=new Promise(r=>listo=r);
 async function entrar(email,pass){const seed=await decrypt(pass);cargar(seed);usuario=email;listo();}
-const CSS=`#vdp-login{position:fixed;inset:0;z-index:2147483000;background:#9AA990;display:flex;align-items:center;justify-content:center;padding:24px;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#272727}
-#vdp-login .card{background:#F4F2EE;border-radius:16px;box-shadow:0 2px 6px rgba(39,39,39,.08),0 12px 40px rgba(39,39,39,.12);width:100%;max-width:400px;padding:36px 32px 28px;box-sizing:border-box}
-#vdp-login img.vdp-logo{height:18px!important;width:78px!important;max-width:none!important;display:block;margin-bottom:28px;object-fit:contain}
-#vdp-login h1{font-size:24px;font-weight:500;margin:0 0 4px;letter-spacing:-.01em}
-#vdp-login p{margin:0 0 24px;color:#625E54;font-size:14px}
-#vdp-login label{display:block;font-size:13px;font-weight:600;color:#625E54;margin:0 0 6px}
-#vdp-login input{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:11px 12px;border:1px solid #DAD4C8;border-radius:10px;background:#fff;color:#272727;margin-bottom:16px}
-#vdp-login input:focus{outline:2px solid #5C6854;outline-offset:1px;border-color:#5C6854}
-#vdp-login button{width:100%;font:inherit;font-size:15px;font-weight:600;padding:12px;border:0;border-radius:10px;background:#272727;color:#F4F2EE;cursor:pointer}
+const ICO={
+  flecha:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>',
+  llave:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg>'};
+const CSS=`#vdp-login{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;
+  font-family:"DM Sans",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#232323;overflow:hidden;
+  background:radial-gradient(900px 600px at 12% 18%,rgba(207,230,250,.9),transparent 60%),radial-gradient(800px 600px at 88% 80%,rgba(217,240,107,.55),transparent 60%),
+  radial-gradient(700px 500px at 80% 10%,rgba(154,169,144,.55),transparent 60%),#EFEDE9}
+#vdp-login::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.18 0 0 0 0 0.15 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#vdp-login .blob{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55;pointer-events:none;animation:vdp-flota 18s ease-in-out infinite alternate}
+#vdp-login .b1{width:420px;height:420px;background:#CFE6FA;left:-80px;top:-60px}
+#vdp-login .b2{width:360px;height:360px;background:#D9F06B;right:-60px;bottom:-80px;animation-duration:22s}
+#vdp-login .b3{width:300px;height:300px;background:#B9C6AE;right:18%;top:-90px;animation-duration:26s}
+@keyframes vdp-flota{to{transform:translate(40px,30px) scale(1.08)}}
+#vdp-login .vdp-card{display:block;text-align:left;position:relative;width:100%;max-width:440px;box-sizing:border-box;padding:40px 44px 36px;min-height:338px;overflow:hidden;
+  background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4);
+  border:1px solid rgba(255,255,255,.85);border-radius:20px;
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 1px 2px rgba(35,35,35,.04),0 4px 8px rgba(35,35,35,.04),0 16px 32px rgba(35,35,35,.06),0 32px 64px rgba(35,35,35,.06)}
+#vdp-login .vdp-card::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,0) 40%)}
+#vdp-login .prog{position:absolute;left:0;right:0;top:0;height:3px;overflow:hidden;opacity:0;transition:opacity .2s}
+#vdp-login .prog.on{opacity:1}
+#vdp-login .prog i{position:absolute;top:0;width:6px;height:3px;border-radius:2px;background:#232323;animation:vdp-pts 1.6s infinite cubic-bezier(.4,.0,.2,1)}
+#vdp-login .prog i:nth-child(2){animation-delay:.12s}#vdp-login .prog i:nth-child(3){animation-delay:.24s}#vdp-login .prog i:nth-child(4){animation-delay:.36s}
+@keyframes vdp-pts{0%{left:-6%}45%{left:45%}55%{left:55%}100%{left:106%}}
+#vdp-login img.vdp-logo{height:18px!important;width:78px!important;max-width:none!important;display:block;margin:0 0 22px;object-fit:contain;position:relative;z-index:1}
+#vdp-login .paso{display:block;border:0;padding:0;margin:0;position:relative;z-index:1;transition:transform .32s cubic-bezier(.2,.7,.3,1),opacity .25s}
+#vdp-login .paso[hidden]{display:none}
+#vdp-login .paso.entra{animation:vdp-entra .32s cubic-bezier(.2,.7,.3,1)}
+#vdp-login .paso.vuelve{animation:vdp-vuelve .32s cubic-bezier(.2,.7,.3,1)}
+@keyframes vdp-entra{from{opacity:0;transform:translateX(40px)}}
+@keyframes vdp-vuelve{from{opacity:0;transform:translateX(-40px)}}
+#vdp-login h1{font-size:24px;font-weight:600;margin:0 0 16px;letter-spacing:-.02em}
+#vdp-login .quien{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;font-size:14.5px;background:none;border:0;padding:4px 6px 4px 0;color:#232323;cursor:pointer;border-radius:8px}
+#vdp-login .quien svg{width:16px;height:16px}
+#vdp-login .quien:hover{background:rgba(35,35,35,.05)}
+#vdp-login input{width:100%;box-sizing:border-box;font:inherit;font-size:15.5px;padding:8px 2px;border:0;border-bottom:1px solid #8C877D;border-radius:0;background:transparent;color:#232323;outline:none;transition:border-color .15s}
+#vdp-login input:focus{border-bottom:2px solid #232323;padding-bottom:7px}
+#vdp-login input.mal{border-bottom-color:#993853}
+#vdp-login .err{color:#993853;font-size:13px;min-height:18px;margin:8px 0 0}
+#vdp-login .ayuda{font-size:13px;margin:14px 0 0;color:#5E5A52}
+#vdp-login .ayuda button{background:none;border:0;padding:0;font:inherit;color:#3F4C39;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+#vdp-login .acciones{display:flex;justify-content:flex-end;gap:8px;margin-top:26px}
+#vdp-login .acciones button{min-width:108px;font:inherit;font-size:14.5px;font-weight:600;padding:9px 18px;border-radius:10px;cursor:pointer;transition:background .15s,transform .1s}
+#vdp-login .prim{border:1px solid #232323;background:#232323;color:#fff}
+#vdp-login .prim:hover{background:#3a3a3a}
+#vdp-login .sec{border:1px solid rgba(35,35,35,.14);background:rgba(255,255,255,.7);color:#232323}
+#vdp-login .sec:hover{background:#fff}
+#vdp-login .acciones button:active{transform:scale(.97)}
+#vdp-login button:focus-visible,#vdp-login .opciones:focus-visible{outline:2px solid #232323;outline-offset:2px}
 #vdp-login button:disabled{opacity:.6;cursor:wait}
-#vdp-login .err{color:#993853;font-size:13px;min-height:18px;margin:10px 0 0}
-#vdp-login .pie{margin-top:22px;font-size:12px;color:#625E54}
-#vdp-bar{position:fixed;right:12px;bottom:12px;z-index:2147482000;background:#272727;color:#F4F2EE;font:12.5px Inter,system-ui,sans-serif;border-radius:999px;padding:7px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+#vdp-login .chk{display:flex;align-items:center;gap:8px;font-size:13.5px;margin-top:14px;color:#5E5A52}
+#vdp-login .chk input{width:16px;height:16px;accent-color:#232323;border:0;padding:0}
+#vdp-login .opciones{position:relative;width:100%;max-width:440px;box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:14px 44px;font:inherit;font-size:14.5px;color:#232323;text-align:left;cursor:pointer;
+  background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.8);border-radius:16px;
+  box-shadow:0 1px 2px rgba(35,35,35,.04),0 8px 20px rgba(35,35,35,.05);transition:background .15s}
+#vdp-login .opciones:hover{background:rgba(255,255,255,.75)}
+#vdp-login .opciones svg{width:20px;height:20px;flex:none}
+#vdp-login .opc-txt{display:none;font-size:13px;color:#5E5A52;max-width:440px;text-align:center}
+#vdp-login .opc-txt.on{display:block}
+#vdp-login .pie{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:12px;color:#5E5A52}
+#vdp-bar{position:fixed;right:12px;bottom:12px;z-index:2147482000;background:rgba(35,35,35,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#F4F2EE;font:12.5px "DM Sans",Inter,system-ui,sans-serif;border-radius:999px;padding:7px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.2)}
 #vdp-bar button{background:none;border:0;color:#E2EF8F;font:inherit;font-weight:600;cursor:pointer;padding:0}
 #vdp-ui{display:inline-flex;align-items:center;gap:8px;font:600 13px Inter,system-ui,sans-serif;color:var(--ink,#272727);background:none;border:0;padding:0 6px;cursor:pointer;white-space:nowrap}
 #vdp-ui .sw{position:relative;width:36px;height:20px;border-radius:999px;background:#DAD4C8;transition:background .15s;flex:none}
 #vdp-ui .sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
 #vdp-ui[aria-checked="true"] .sw{background:#272727}
 #vdp-ui[aria-checked="true"] .sw::after{transform:translateX(16px)}
-#vdp-ui:focus-visible{outline:2px solid #5C6854;outline-offset:2px;border-radius:8px}`;
+#vdp-ui:focus-visible{outline:2px solid #5C6854;outline-offset:2px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){#vdp-login *{animation:none!important;transition:none!important}}
+@media (max-width:520px){#vdp-login .vdp-card{padding:32px 26px}#vdp-login .opciones{padding:14px 26px}}`;
+function guardarSesion(email,pass,mantener){const v=JSON.stringify({email,pass});
+  try{localStorage.removeItem(LS_AUTH);sessionStorage.removeItem(LS_AUTH);(mantener?localStorage:sessionStorage).setItem(LS_AUTH,v);}catch(e){}}
 function pantalla(){
-  const st=document.createElement("style");st.textContent=CSS;document.head.appendChild(st);
+  if(!document.getElementById("vdp-fuente")){const f=document.createElement("link");f.id="vdp-fuente";f.rel="stylesheet";f.href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap";document.head.appendChild(f);}
+  const st=document.createElement("style");st.id="vdp-login-css";st.textContent=CSS;document.head.appendChild(st);
   const logo=(document.querySelector(".brand .logo")||{}).src||"";
-  const w=document.createElement("div");w.id="vdp-login";w.innerHTML=`<form class="card" novalidate>
-    ${logo?`<img class="vdp-logo" alt="Viteba" src="${logo}">`:""}<h1>Desarrollo de Producto</h1><p>Accede con tu correo de Viteba.</p>
-    <label for="vdp-email">Correo</label><input id="vdp-email" type="email" autocomplete="username" placeholder="nombre@viteba.com" required>
-    <label for="vdp-pass">Contraseña</label><input id="vdp-pass" type="password" autocomplete="current-password" required>
-    <button type="submit">Entrar</button><div class="err" role="alert"></div>
-    <div class="pie">Versión de demostración. Los cambios que hagas se guardan solo en este navegador.</div></form>`;
+  const w=document.createElement("div");w.id="vdp-login";
+  w.innerHTML=`<span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+  <form class="vdp-card" novalidate autocomplete="on">
+    <div class="prog" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    ${logo?`<img class="vdp-logo" alt="Viteba" src="${logo}">`:""}
+    <section class="paso" data-p="1">
+      <h1>Iniciar sesión</h1>
+      <label class="sr" for="vdp-email" style="position:absolute;left:-9999px">Correo electrónico</label>
+      <input id="vdp-email" type="email" autocomplete="username" placeholder="Correo electrónico de Viteba" required>
+      <div class="err" role="alert"></div>
+      <p class="ayuda">¿No puedes acceder? <button type="button" data-ayuda>Pide acceso</button></p>
+      <div class="acciones"><button type="submit" class="prim">Siguiente</button></div>
+    </section>
+    <section class="paso" data-p="2" hidden>
+      <button type="button" class="quien" data-atras aria-label="Volver y cambiar de correo">${ICO.flecha}<span data-quien></span></button>
+      <h1>Escribir contraseña</h1>
+      <label class="sr" for="vdp-pass" style="position:absolute;left:-9999px">Contraseña</label>
+      <input id="vdp-pass" type="password" autocomplete="current-password" placeholder="Contraseña" required>
+      <div class="err" role="alert"></div>
+      <p class="ayuda"><button type="button" data-ayuda>¿Olvidaste tu contraseña?</button></p>
+      <div class="acciones"><button type="submit" class="prim">Iniciar sesión</button></div>
+    </section>
+    <section class="paso" data-p="3" hidden>
+      <button type="button" class="quien" tabindex="-1"><span data-quien></span></button>
+      <h1>¿Mantener la sesión iniciada?</h1>
+      <p style="margin:0;font-size:14.5px;line-height:1.5">Así no tendrás que volver a iniciar sesión en este navegador.</p>
+      <label class="chk"><input type="checkbox" id="vdp-nomas"> No volver a mostrar</label>
+      <div class="acciones"><button type="button" class="sec" data-mantener="0">No</button><button type="button" class="prim" data-mantener="1">Sí</button></div>
+    </section>
+  </form>
+  <button type="button" class="opciones" data-opciones aria-expanded="false">${ICO.llave}<span>Opciones de inicio de sesión</span></button>
+  <p class="opc-txt" id="vdp-opc">Accede con tu correo @viteba.com y la contraseña del equipo. Para pedir acceso, escribe a Ana Heredia (aheredia@viteba.com).</p>
+  <div class="pie">Viteba · Desarrollo de Producto · Versión de demostración</div>`;
   document.body.appendChild(w);
-  const f=w.querySelector("form"),em=w.querySelector("#vdp-email"),pw=w.querySelector("#vdp-pass"),err=w.querySelector(".err"),btn=w.querySelector("button");
+  const f=w.querySelector("form"),pasos=[...w.querySelectorAll(".paso")],prog=w.querySelector(".prog");
+  const em=w.querySelector("#vdp-email"),pw=w.querySelector("#vdp-pass");
+  let paso=1,email="",pass="";
+  const ir=(n,atras)=>{pasos.forEach(p=>{const on=+p.dataset.p===n;p.hidden=!on;p.classList.remove("entra","vuelve");if(on)p.classList.add(atras?"vuelve":"entra");});paso=n;
+    w.querySelectorAll("[data-quien]").forEach(s=>s.textContent=email);const fo=pasos[n-1].querySelector("input:not([type=checkbox]),button.prim");if(fo)setTimeout(()=>fo.focus(),30);};
+  const error=(t,inp)=>{const e=pasos[paso-1].querySelector(".err");if(e)e.textContent=t||"";if(inp)inp.classList.toggle("mal",!!t);};
+  const cargando=on=>{prog.classList.toggle("on",on);f.querySelectorAll("button").forEach(b=>b.disabled=on);};
   em.focus();
-  f.addEventListener("submit",async ev=>{ev.preventDefault();err.textContent="";
-    const email=em.value.trim().toLowerCase(),pass=pw.value;
-    if(!email.endsWith(DOMINIO)||email.length<=DOMINIO.length){err.textContent="Usa tu correo de Viteba (@viteba.com).";em.focus();return;}
-    if(!pass){err.textContent="Escribe la contraseña.";pw.focus();return;}
-    btn.disabled=true;btn.textContent="Entrando…";
-    try{await entrar(email,pass);try{localStorage.setItem(LS_AUTH,JSON.stringify({email,pass}));}catch(e){}w.remove();barra();interruptor();}
-    catch(e){err.textContent=e&&e.message==="datos"?"No se pudieron cargar los datos. Recarga la página.":"Correo o contraseña incorrectos.";btn.disabled=false;btn.textContent="Entrar";pw.select();}});
+  w.querySelectorAll("[data-ayuda]").forEach(b=>b.onclick=()=>{const o=w.querySelector("#vdp-opc");o.classList.add("on");w.querySelector("[data-opciones]").setAttribute("aria-expanded","true");});
+  w.querySelector("[data-opciones]").onclick=e=>{const o=w.querySelector("#vdp-opc"),on=!o.classList.contains("on");o.classList.toggle("on",on);e.currentTarget.setAttribute("aria-expanded",on?"true":"false");};
+  w.querySelector("[data-atras]").onclick=()=>{error("",pw);pw.value="";ir(1,true);};
+  f.addEventListener("submit",async ev=>{ev.preventDefault();
+    if(paso===1){const v=em.value.trim().toLowerCase();
+      if(!v.endsWith(DOMINIO)||v.length<=DOMINIO.length){error("Escribe tu correo de Viteba (nombre@viteba.com).",em);em.focus();return;}
+      error("",em);email=v;cargando(true);await new Promise(r=>setTimeout(r,450));cargando(false);ir(2);return;}
+    if(paso===2){pass=pw.value;if(!pass){error("Escribe tu contraseña.",pw);pw.focus();return;}
+      cargando(true);
+      try{await decrypt(pass);error("",pw);cargando(false);ir(3);}
+      catch(e){cargando(false);error(e&&e.message==="datos"?"No se pudieron cargar los datos. Recarga la página.":"La contraseña no es correcta. Inténtalo de nuevo.",pw);pw.select();}}});
+  w.querySelectorAll("[data-mantener]").forEach(b=>b.onclick=async()=>{const mantener=b.dataset.mantener==="1";cargando(true);
+    try{await entrar(email,pass);guardarSesion(email,pass,mantener);w.style.transition="opacity .3s";w.style.opacity="0";setTimeout(()=>{w.remove();st.remove();},320);barra();interruptor();}
+    catch(e){cargando(false);ir(2,true);error("No se pudo entrar. Inténtalo de nuevo.",pw);}});
 }
 function barra(){const b=document.createElement("div");b.id="vdp-bar";b.innerHTML=`<span>Demo · ${usuario}</span><button type="button">Cerrar sesión</button>`;
-  b.querySelector("button").onclick=()=>{try{localStorage.removeItem(LS_AUTH);}catch(e){}location.reload();};document.body.appendChild(b);}
-
+  b.querySelector("button").onclick=()=>{try{localStorage.removeItem(LS_AUTH);sessionStorage.removeItem(LS_AUTH);}catch(e){}location.reload();};document.body.appendChild(b);
+  if(!document.getElementById("vdp-ui-css")){const s=document.createElement("style");s.id="vdp-ui-css";s.textContent=CSS.slice(CSS.indexOf("#vdp-bar"));document.head.appendChild(s);}}
 /* ---------- interruptor de diseño: versión actual / nueva ----------
    Con el interruptor activado se añade data-ui="nuevo" a <html> y se carga nuevo.css.
    El código de la app no cambia: el diseño nuevo va entero en nuevo.css. */
 const LS_UI="vdp_ui";
-function aplicarUI(on){document.documentElement.toggleAttribute("data-ui-nuevo",on);document.documentElement.dataset.ui=on?"nuevo":"actual";
-  let l=document.getElementById("vdp-nuevo-css");
-  if(on&&!l){l=document.createElement("link");l.id="vdp-nuevo-css";l.rel="stylesheet";l.href="nuevo.css?v="+Date.now();document.head.appendChild(l);}
-  if(!on&&l)l.remove();
+const VER="20261202c";
+function aplicarUI(on){document.documentElement.dataset.ui=on?"nuevo":"actual";
+  if(on&&!document.getElementById("vdp-nuevo-css")){const l=document.createElement("link");l.id="vdp-nuevo-css";l.rel="stylesheet";l.href="nuevo.css?v="+VER;document.head.appendChild(l);
+    const j=document.createElement("script");j.id="vdp-nuevo-js";j.src="nuevo.js?v="+VER;document.head.appendChild(j);}
   const t=document.getElementById("vdp-ui");if(t){t.setAttribute("aria-checked",on?"true":"false");t.querySelector(".lb").textContent=on?"Diseño nuevo":"Diseño actual";}}
 function interruptor(){if(document.getElementById("vdp-ui"))return;
   const on=(()=>{try{return localStorage.getItem(LS_UI)==="nuevo";}catch(e){return false;}})();
   const t=document.createElement("button");t.type="button";t.id="vdp-ui";t.setAttribute("role","switch");t.title="Cambiar entre el diseño actual y el nuevo";
   t.innerHTML='<span class="lb"></span><span class="sw" aria-hidden="true"></span>';
-  t.onclick=()=>{const v=t.getAttribute("aria-checked")!=="true";try{localStorage.setItem(LS_UI,v?"nuevo":"actual");}catch(e){}aplicarUI(v);};
+  t.onclick=()=>{const v=t.getAttribute("aria-checked")!=="true";try{localStorage.setItem(LS_UI,v?"nuevo":"actual");}catch(e){}if(v)aplicarUI(true);else location.reload();};
   const dest=document.querySelector(".hdr-actions");if(dest)dest.prepend(t);else{t.style.cssText="position:fixed;top:12px;right:12px;z-index:2147482000";document.body.appendChild(t);}
   aplicarUI(on);}
 async function inicio(){
-  let a=null;try{a=JSON.parse(localStorage.getItem(LS_AUTH)||"null");}catch(e){}
-  if(a&&a.email&&a.pass){try{await entrar(a.email,a.pass);barra();interruptor();return;}catch(e){try{localStorage.removeItem(LS_AUTH);}catch(x){}}}
+  let a=null;try{a=JSON.parse(sessionStorage.getItem(LS_AUTH)||localStorage.getItem(LS_AUTH)||"null");}catch(e){}
+  if(a&&a.email&&a.pass){try{await entrar(a.email,a.pass);barra();interruptor();return;}catch(e){try{localStorage.removeItem(LS_AUTH);sessionStorage.removeItem(LS_AUTH);}catch(x){}}}
   pantalla();
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",inicio);else inicio();
+
+/* ---------- icono de la web ---------- */
+[["icon","assets/icono-32.png","32x32"],["apple-touch-icon","assets/icono-180.png","180x180"]].forEach(([r,h,sz])=>{const l=document.createElement("link");l.rel=r;l.href=h;l.sizes=sz;document.head.appendChild(l);});
 
 /* ---------- entorno de Claude ---------- */
 const APIS={db,assets,downloads,user};
