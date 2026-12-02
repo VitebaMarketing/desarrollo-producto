@@ -226,7 +226,7 @@ function barra(){const b=document.createElement("div");b.id="vdp-bar";b.innerHTM
    Con el interruptor activado se añade data-ui="nuevo" a <html> y se carga nuevo.css.
    El código de la app no cambia: el diseño nuevo va entero en nuevo.css. */
 const LS_UI="vdp_ui";
-const VER="20261202c";
+const VER="20261202d";
 function aplicarUI(on){document.documentElement.dataset.ui=on?"nuevo":"actual";
   if(on&&!document.getElementById("vdp-nuevo-css")){const l=document.createElement("link");l.id="vdp-nuevo-css";l.rel="stylesheet";l.href="nuevo.css?v="+VER;document.head.appendChild(l);
     const j=document.createElement("script");j.id="vdp-nuevo-js";j.src="nuevo.js?v="+VER;document.head.appendChild(j);}
