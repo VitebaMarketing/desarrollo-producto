@@ -482,6 +482,13 @@ html,body{overflow-x:clip}
 #lanes .card{width:100%;box-sizing:border-box;padding:14px 16px;gap:8px;border:1px solid color-mix(in srgb,var(--line) 60%,transparent)!important;box-shadow:0 1px 2px rgba(39,39,39,.05)}
 #lanes .card .t{white-space:normal;overflow-wrap:break-word}
 #lanes .card .chip{font-size:11.5px;padding:2px 9px}
+.cerr{margin-top:18px;background:var(--lane);border-radius:12px;padding:16px}
+.cerr-h{display:flex;align-items:center;gap:10px}.cerr-h h3{margin:0;font-size:15.5px;font-weight:700;color:var(--ink)}
+.cerr-h .step{background:var(--panel);color:var(--ink);border-radius:999px;padding:0 8px;font-size:12px;font-weight:600;line-height:20px;min-width:22px;text-align:center}
+.cerr-p{margin:4px 0 12px;font-size:13px;color:var(--on-lane-muted)}.cerr .empty{font-size:13px;color:var(--on-lane-muted)}
+.cerr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.cerr-i{background:var(--panel);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+.cerr-i .cerr-t{font-size:15px;font-weight:600;color:var(--ink);text-align:left;overflow-wrap:anywhere}.cerr-i .m{font-size:13px;color:var(--muted)}.cerr-b{margin-top:auto}
 @media (max-width:640px){
   #pl-board.lanes-scroll{margin-right:-16px;scroll-snap-type:x mandatory;scroll-padding-left:0}
   #lanes.lanes{grid-template-columns:repeat(6,calc(100vw - 64px));width:max-content}
@@ -731,6 +738,7 @@ details.gt-log>summary{cursor:pointer;font-size:14px;font-weight:600}
       <button class="primary w" data-new="pipeline">Nuevo proyecto</button>
     </div>
     <div class="lanes-scroll" id="pl-board"><div class="lanes" id="lanes"></div></div>
+    <div id="pl-cerrados" class="cerr" hidden></div>
     <div id="pl-ficha" hidden></div>
   </section>
 
@@ -939,8 +947,11 @@ const nrmF=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u03
 function faseIdx(v){const n=nrmF(v||"Idea");const i=FASES_DEF.findIndex(f=>nrmF(f.v)===n||nrmF(f.l)===n||f.alias.some(a=>nrmF(a)===n));return i<0?0:i;}
 const faseLabel=v=>FASES_DEF[faseIdx(v)].l;
 const ESTADOS_REV=["Pendiente de revisión","Revisado","Descartado"];
-const ESTADOS_OP=["En curso","En espera","Bloqueado","Pausado","Cancelado"];
-const OP_CLS={"En curso":"ok","En espera":"media","Bloqueado":"alta","Pausado":"baja","Cancelado":"baja"};
+const ESTADOS_OP=["En curso","En espera","Bloqueado","Pausado","Cancelado","Descartado"];
+/* Proyectos cerrados: salen del tablero y se listan en «Cancelados y descartados», con toda su ficha. Conservan su fase para poder recuperarlos. */
+const ESTADOS_CERRADO=["Cancelado","Descartado"];
+const esCerrado=p=>ESTADOS_CERRADO.includes(p.estado_operativo);
+const OP_CLS={"En curso":"ok","En espera":"media","Bloqueado":"alta","Pausado":"baja","Cancelado":"baja","Descartado":"baja"};
 const EQUIPO=["Gianluca Galimberti","Ana Heredia","Ana Mañas","Chiara Bianchi"];
 
 const LINEAS=["Antiedad","Bienestar articular","Bienestar de la mujer","Fundamentales","Nueva línea"];
@@ -1158,13 +1169,13 @@ function renderHeader(){
 }
 function renderPipeline(){
   const pr=proj&&data.pipeline.find(p=>p.id===proj.id);
-  $("pl-board").hidden=!!pr;$("pl-ficha").hidden=!pr;$("attn-wrap").hidden=!!pr;
+  $("pl-board").hidden=!!pr;$("pl-cerrados").hidden=!!pr;$("pl-ficha").hidden=!pr;$("attn-wrap").hidden=!!pr;
   renderAttn();
   document.querySelector("#v-pipeline > .bar").hidden=!!pr;
   if(pr){if(proj.tab==="concepto"&&proj.concEdit){concPending=true;return;}{const ae=document.activeElement;if(proj.tab==="formulacion"&&ae&&$("pl-ficha").contains(ae)&&/^(TEXTAREA|INPUT)$/.test(ae.tagName)){fzPending=true;return;}}const ae=document.activeElement;if((proj.tab==="fabricacion")&&(concHold||(ae&&$("pl-ficha").contains(ae)&&/^(TEXTAREA|INPUT|SELECT)$/.test(ae.tagName)))){concPending=true;return;}
     renderFicha(pr);return;}
   const lanes=$("lanes");lanes.replaceChildren();
-  FASES_DEF.forEach((F,i)=>{const items=data.pipeline.filter(p=>faseIdx(p.fase)===i).sort((a,b)=>(a.nombre||"").localeCompare(b.nombre||""));
+  FASES_DEF.forEach((F,i)=>{const items=data.pipeline.filter(p=>!esCerrado(p)&&faseIdx(p.fase)===i).sort((a,b)=>(a.nombre||"").localeCompare(b.nombre||""));
     lanes.append(h("div",{class:"lane"+(items.length?"":" vacia")},
       h("h3",null,h("span",null,F.l),h("span",{class:"step",title:"Fase "+(i+1)+" · "+items.length+(items.length===1?" proyecto":" proyectos")},items.length)),
       h("p",{class:"lane-obj"},F.corto),
@@ -1177,6 +1188,26 @@ function renderPipeline(){
         h("span",{class:"m next"},(()=>{const nx=nextPaso(p);return p.lanzado?"Lanzado"+(p.fecha_lanzamiento?" el "+fdate(p.fecha_lanzamiento):""):nx?"Pendiente: "+nx.texto:"Fase lista para validar";})()),
         p.responsable&&!/^ana heredia$/i.test(p.responsable.trim())?h("span",{class:"m"},p.responsable):null))
       :h("div",{class:"empty"},loaded.pipeline?"Sin proyectos en esta fase":"Cargando…")));});
+  renderCerrados();
+}
+/* Cancelados y descartados: fuera del tablero, sin perder información */
+function renderCerrados(){
+  const box=$("pl-cerrados");box.replaceChildren();
+  const items=data.pipeline.filter(esCerrado).sort((a,b)=>(b.cerrado_fecha||"").localeCompare(a.cerrado_fecha||"")||(a.nombre||"").localeCompare(b.nombre||""));
+  ap(box,h("div",{class:"cerr-h"},h("h3",null,"Cancelados y descartados"),h("span",{class:"step"},items.length)),
+    h("p",{class:"cerr-p"},"Conservan toda su ficha. Al recuperarlos vuelven al tablero, en la fase en la que estaban."),
+    items.length?h("div",{class:"cerr-grid"},items.map(p=>h("div",{class:"cerr-i"},
+      h("button",{type:"button",class:"linkbtn cerr-t",title:"Abrir la ficha",onclick:()=>openProject(p.id,"resumen")},p.nombre||"Sin nombre"),
+      h("div",{class:"chips"},p.linea?h("span",{class:"chip "+lineaCls(p.linea)},p.linea):null,h("span",{class:"chip baja"},p.estado_operativo)),
+      h("div",{class:"m"},"Fase: "+faseLabel(p.fase)+(p.cerrado_fecha?" · "+p.estado_operativo.toLowerCase()+" el "+fdate(p.cerrado_fecha):"")),
+      h("button",{type:"button",class:"w cerr-b",onclick:e=>recuperarProyecto(p,e.currentTarget)},"Recuperar"))))
+    :h("div",{class:"empty"},loaded.pipeline?"Ninguno. Para traer un proyecto aquí, abre su ficha, pulsa «Editar datos» y pon el estado operativo en Cancelado o Descartado.":"Cargando…"));
+}
+async function recuperarProyecto(p,btn){
+  if(!db||!canWrite)return;if(btn)btn.disabled=true;
+  try{await db.collection("pipeline").doc(p.id).update({estado_operativo:"En curso",cerrado_fecha:"",actualizado:todayISO(),actualizado_por:"app"});
+    logHist("pipeline",p.id,"recuperar",["estado_operativo"]);alertMsg("«"+p.nombre+"» vuelve al tablero, en la fase "+faseLabel(p.fase)+".");}
+  catch(e){if(btn)btn.disabled=false;alertMsg("No se pudo recuperar el proyecto. Inténtalo de nuevo.");}
 }
 function fillSelect(sel,values,label){const cur=sel.value;sel.replaceChildren(h("option",{value:""},label),...values.map(v=>h("option",{value:v},v)));if(values.includes(cur))sel.value=cur;}
 /* Pestañas del radar: competencia y referencias propias de Viteba (marca = Viteba) */
@@ -1531,7 +1562,7 @@ const ICO={
 const icon=k=>{const sp=h("span",{class:"attn-ico","aria-hidden":"true"});sp.innerHTML='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICO[k]+'</svg>';return sp;};
 const addDays=(iso,n)=>{const d=new Date(iso+"T12:00:00");d.setDate(d.getDate()+n);return d.toISOString().slice(0,10);};
 function attnData(){
-  const ok=c=>!!loaded[c];const P=data.pipeline;const today=todayISO(),lim=addDays(today,14);
+  const ok=c=>!!loaded[c];const P=data.pipeline.filter(p=>!esCerrado(p));const today=todayISO(),lim=addDays(today,14);
   /* 1. Bloqueados: solo el estado operativo, no los criterios del stage-gate */
   const bloq=P.filter(p=>p.estado_operativo==="Bloqueado");
   /* 2. Hitos: pendientes (no completados) con fecha hasta dentro de 14 días; los vencidos también cuentan */
@@ -1866,6 +1897,7 @@ function renderFicha(p){
     h("button",{type:"button",class:"pf-back",onclick:closeProject},"← Volver al pipeline"),
     h("div",{class:"pf-head"},h("div",null,h("h2",null,p.nombre),h("div",{class:"sub"},[p.linea==="Nueva línea"&&(p.linea_nueva||"").trim()?p.linea_nueva:p.linea,p.responsable].filter(Boolean).join(" · "))),
       h("div",{class:"acts"},h("span",{class:"chip",title:"Fase"},(faseIdx(p.fase)+1)+". "+faseLabel(p.fase)),p.estado_operativo?h("span",{class:"chip op "+(OP_CLS[p.estado_operativo]||""),title:"Estado operativo"},p.estado_operativo):null,h("button",{type:"button",class:"w",onclick:()=>openForm("pipeline",p)},"Editar datos"),
+        esCerrado(p)?h("button",{type:"button",class:"w",onclick:e=>recuperarProyecto(p,e.currentTarget)},"Recuperar proyecto"):null,
         h("button",{type:"button",class:"w",onclick:()=>agendaFrom("pipeline",p)},"Llevar al comité"))),
     tabs,sec));
 }
@@ -2892,7 +2924,9 @@ $("frm").addEventListener("submit",async e=>{e.preventDefault();if(!db||!canWrit
       const orig=editing.orig||{};const norm=v=>JSON.stringify(v===undefined||v===""?null:Array.isArray(v)&&!v.length?null:v);
       const changes={};
       for(const f of s.fields){if(f.lockEdit)continue;if(norm(out[f.k])!==norm(orig[f.k]))changes[f.k]=out[f.k];}
-      if(Object.keys(changes).length){const campos=Object.keys(changes);changes.actualizado=today;changes.actualizado_por="app";
+      if(Object.keys(changes).length){const campos=Object.keys(changes);
+        if(editing.col==="pipeline"&&"estado_operativo" in changes&&esCerrado(changes)!==esCerrado(orig))changes.cerrado_fecha=esCerrado(changes)?today:"";
+        changes.actualizado=today;changes.actualizado_por="app";
         await db.collection(editing.col).doc(editing.id).update(changes);logHist(editing.col,editing.id,"editar",campos);}
     }else{
       Object.assign(out,editing.extra||{});
